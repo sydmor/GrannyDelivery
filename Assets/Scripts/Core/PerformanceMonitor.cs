@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Profiling;
 
 public class PerformanceMonitor : MonoBehaviour
 {
@@ -9,7 +8,6 @@ public class PerformanceMonitor : MonoBehaviour
 
     private int _frameCount = 0;
     private float _timer = 0f;
-
 
     void Update()
     {

@@ -1,7 +1,5 @@
-using System;
 using TMPro;
 using UnityEngine;
-
 
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class FPSDisplayer : MonoBehaviour
@@ -25,9 +23,7 @@ public class FPSDisplayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         _tmpText.text = FPSLabel + _performanceMonitor.CurrentFPS.ToString();
     }
-
 
 }
