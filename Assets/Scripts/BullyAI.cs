@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Animations;
 
 public class BullyAI : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class BullyAI : MonoBehaviour
     public AIState currentState = AIState.Patrol;
 
     [Header("Movement Settings")]
-    public GameObject[] waypoints;    
+    public GameObject[] waypoints;
     public Transform player;
     public Transform exitPoint;
     public float waypointWaitTime = 4f;
@@ -20,8 +21,12 @@ public class BullyAI : MonoBehaviour
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-        anim = GetComponent<Animator>();
-        agent.baseOffset = 0.75f;
+        anim = GetComponentInChildren<Animator>();
+
+        agent.updatePosition = true;
+        agent.updateRotation = true;
+
+        //agent.baseOffset = 0.75f;
         SetNextWaypoint();
     }
 
@@ -49,6 +54,11 @@ public class BullyAI : MonoBehaviour
 
         float speedPercent = agent.velocity.magnitude / agent.speed;
         anim.SetFloat("Speed", speedPercent);
+
+        Debug.Log("on Nav: " + agent.isOnNavMesh
+            + " | HasPath: " + agent.hasPath
+            + " | Renaming: " + agent.remainingDistance
+            + " | Vel: " + agent.velocity.magnitude);
     }
 
     void SetNextWaypoint()
@@ -62,17 +72,18 @@ public class BullyAI : MonoBehaviour
     void UpdatePatrol()
     {
         // check if he reaches current waypoint, idle for 4s at waypoint
-        if (!agent.pathPending && agent.remainingDistance < 0.5f)
+        if (agent.hasPath && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             waitTimer += Time.deltaTime;
             //after 4s move to next
-            if(waitTimer >= waypointWaitTime)
+            if (waitTimer >= waypointWaitTime)
             {
                 SetNextWaypoint();
-                waitTimer = 0; 
+                waitTimer = 0;
             }
-            
         }
+
+        agent.speed = 1f;
 
         //switch to intercept if player gets into the range
         if (Vector3.Distance(transform.position, player.position) < 7f)
@@ -86,7 +97,14 @@ public class BullyAI : MonoBehaviour
     {
         // move towards predicted location, not player location, look ahead 1s based on player destination
         Vector3 predictedPos = player.position + (player.forward * 2.0f);
-        agent.SetDestination(predictedPos);
+        NavMeshHit hit;
+
+        agent.speed = 3f;
+
+        if (NavMesh.SamplePosition(predictedPos, out hit, 2.0f, NavMesh.AllAreas))
+        {
+            agent.SetDestination(hit.position);
+        }        
 
         //if player runs off, go back to patrol
         if (Vector3.Distance(transform.position, player.position) > 10f)
@@ -94,7 +112,6 @@ public class BullyAI : MonoBehaviour
             currentState = AIState.Patrol;
             SetNextWaypoint();
         }
-
     }
 
     void UpdateFlee()
@@ -102,26 +119,31 @@ public class BullyAI : MonoBehaviour
         if (!agent.pathPending && agent.remainingDistance < 0.5f) //when bully outruns player, he will taunt
         {
             currentState = AIState.Taunt;
-            anim.SetTrigger("onTaunt");
+            agent.ResetPath();
+
+            anim.SetBool("IsTaunting", true);
         }
     }
 
     void UpdateTaunt()
     {
         //if bully outruns player, he will taunt and flee(disappear), see UpdateFleeMap()
-        if (!anim.GetCurrentAnimatorStateInfo(0).IsName("Taunt") &&
-            anim.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f) //once taunt is almost done, run off the map
+
+        AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
+        
+        if (state.IsName("Taunt") && state.normalizedTime >= 0.95f)
         {
+            anim.SetBool("IsTaunting", false);
             currentState = AIState.FleeMap;
             agent.speed = 6f;
-            agent.SetDestination(exitPoint.position);
+            agent.SetDestination(exitPoint.position); 
         }
     }
 
     void UpdateFleeMap()
     {
         //after taunting the player, the bully disappears, end of life cycle
-        if(!agent.pathPending && agent.remainingDistance < 0.5f)
+        if (!agent.pathPending && agent.remainingDistance < 0.5f)
         {
             Destroy(gameObject);
         }
@@ -131,9 +153,10 @@ public class BullyAI : MonoBehaviour
     {
         //if bully catches the player, he'll grab the package and flee
         if (collision.gameObject.CompareTag("Player"))
-        {            
+        {
             currentState = AIState.Flee;
             agent.speed = 6f;
+            anim.SetBool("IsTaunting", false);
             agent.SetDestination(exitPoint.position);
         }
     }
@@ -144,7 +167,7 @@ public class BullyAI : MonoBehaviour
         //trigger is in peel's script
         anim.SetTrigger("onSlipped");
         agent.isStopped = true;
-        Invoke("Recover", 3.0f); // stay on the ground for 2s
+        Invoke("Recover", 3.0f); // stay on the ground for 3s
     }
 
     void Recover() => agent.isStopped = false;
@@ -157,4 +180,13 @@ public class BullyAI : MonoBehaviour
         agent.speed = 3.5f;
         SetNextWaypoint();
     }
+
+    void OnAnimatorMove()
+    {
+        if (agent == null) return;
+
+        transform.position = agent.nextPosition;
+    }
+
+
 }
