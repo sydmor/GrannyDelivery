@@ -2656,6 +2656,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1988009668438337299, guid: 1d626378e09ec1c40850e4bcf01d073b, type: 3}
+      propertyPath: m_AngularSpeed
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 1988009668438337299, guid: 1d626378e09ec1c40850e4bcf01d073b, type: 3}
+      propertyPath: m_StoppingDistance
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2786130359690128262, guid: 1d626378e09ec1c40850e4bcf01d073b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.26
