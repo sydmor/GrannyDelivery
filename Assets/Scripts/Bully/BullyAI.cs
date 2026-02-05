@@ -27,7 +27,7 @@ public class BullyAI : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();
 
-        agent.updatePosition = true;
+        agent.updatePosition = false;
         agent.updateRotation = true;
         agent.isStopped = false;
 
@@ -59,8 +59,16 @@ public class BullyAI : MonoBehaviour
                 break;
         }
 
-        float speedPercent = agent.velocity.magnitude;
-        anim.SetFloat("Speed", speedPercent);
+        float forwardSpeed = agent.velocity.magnitude;
+        anim.SetFloat("move_forward", forwardSpeed);
+
+        Vector3 localVelocity = transform.InverseTransformDirection(agent.velocity);
+        float turnvalue = localVelocity.x;
+        float currTurn = anim.GetFloat("turn");
+        float smoothTurn = Mathf.Lerp(currTurn, turnvalue, Time.deltaTime * 5f);
+
+        anim.SetFloat("turn", smoothTurn);
+
 
         Debug.Log("on Nav: " + agent.isOnNavMesh
             + " | HasPath: " + agent.hasPath
@@ -194,4 +202,9 @@ public class BullyAI : MonoBehaviour
         SetNextWaypoint();
     }
 
+    private void OnAnimatorMove()
+    {
+        transform.position += anim.deltaPosition;
+        agent.nextPosition = transform.position;
+    }
 }
