@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Interactor : MonoBehaviour
 {
+    // TODO: Create different Raycast types. For example, raycast cone in front of 
+    // game object to simulate eye sight.
 
     public float RaycastDistance = 1f;
 
