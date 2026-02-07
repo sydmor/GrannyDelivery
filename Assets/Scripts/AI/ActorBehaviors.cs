@@ -1,4 +1,4 @@
-public static class AgentBehaviors
+public static class ActorBehaviors
 {
     public static SelectorNode PickupCarryable()
     {
@@ -13,7 +13,7 @@ public static class AgentBehaviors
         SequenceNode moveAndLiftCarryableSeq = new("MoveAndLiftCarryable");
         moveAndLiftCarryableSeq.AddChild(new PickClosestCarryPoseTask());
         moveAndLiftCarryableSeq.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());
-        moveAndLiftCarryableSeq.AddChild(new MoveToTargetTask());
+        moveAndLiftCarryableSeq.AddChild(new MoveAgentToTargetTask());
         moveAndLiftCarryableSeq.AddChild(new RotateToTargetDirectionTask());
         moveAndLiftCarryableSeq.AddChild(new PlaceHandsOnCarryPoseTargets());
         moveAndLiftCarryableSeq.AddChild(new LiftCarryableToCarryAnchor());

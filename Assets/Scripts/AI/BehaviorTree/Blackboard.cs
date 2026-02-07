@@ -14,11 +14,11 @@ public class Blackboard
 {
 
     public enum Scope { GLOBAL, TASK }
-    public GameObject Agent { get; }
+    public GameObject Actor { get; }
 
     public Blackboard(GameObject agent)
     {
-        Agent = agent;
+        Actor = agent;
     }
 
     private readonly Dictionary<string, object> _globalData = new();

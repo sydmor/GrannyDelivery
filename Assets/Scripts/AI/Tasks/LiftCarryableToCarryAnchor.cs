@@ -4,7 +4,7 @@ using UnityEngine;
 The purpose of this task is to lift the box.  There are a few challenges.
 
 1. Lift the box to the same position as Carrior.CarryAnchor.
-2. Rotate the box so Carryable.transform.forward == Agent.transform.forward. 
+2. Rotate the box so Carryable.transform.forward == Actor.transform.forward. 
 3. Lift the hands along with the box by keeping hands in the Carryable.PreferredCarryPose's 
 LeftHandPlacement and RightHandPlacement transforms.
 
@@ -17,7 +17,7 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
 
     public override NodeStatus Tick(Blackboard blackboard)
     {
-        Carrior carrior = blackboard.Agent.GetComponent<Carrior>();
+        Carrior carrior = blackboard.Actor.GetComponent<Carrior>();
         Carryable carryable = blackboard.Get<Carryable>(CARRYABLE_KEY);
         Quaternion carryPoseRotation = carryable.PreferredCarryPose.ForwardRotation;
         Transform carryAnchor = carrior.CarryAnchor;
@@ -25,7 +25,7 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
         // Interpolate the position of the the carryable to the Carrior.CarryAnchor so that the carryable can be smoothly lifted up.
         Vector3 carryableLerpPos = Vector3.Lerp(carryable.transform.position, carryAnchor.position, Time.deltaTime * carrior.LiftSpeed);
         // Interpolate the rotation fo the carryable to the rotation set on the Carry Pose.  If rotation is not applied,
-        // then the collider can wedge into the agent and cause jittering.
+        // then the collider can wedge into the actor and cause jittering.
         Quaternion targetRotation = carryAnchor.rotation * carryPoseRotation;
         Quaternion carryableLerpRot = Quaternion.Slerp(carryable.transform.rotation, targetRotation, Time.deltaTime * carrior.LiftSpeed);
 
@@ -49,12 +49,12 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
 
     public void OnAnimatorIK(Blackboard blackboard)
     {
-        Animator anim = blackboard.Agent.GetComponent<Animator>();
+        Animator anim = blackboard.Actor.GetComponent<Animator>();
         Carryable carryable = blackboard.Get<Carryable>(CARRYABLE_KEY);
         CarryPose carryPose = carryable.PreferredCarryPose;
 
-        // Leverage IK to keep the agent's hands placed on the carry poses hand placements.
-        // This will make it look like the agent is lifting the box.
+        // Leverage IK to keep the actor's hands placed on the carry poses hand placements.
+        // This will make it look like the actor is lifting the box.
         anim.SetIKPositionWeight(AvatarIKGoal.LeftHand, 1f);
         anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, 1f);
         anim.SetIKPosition(AvatarIKGoal.LeftHand, carryPose.LeftHandPlacement.position);

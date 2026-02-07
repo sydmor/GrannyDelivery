@@ -25,7 +25,7 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
 
     public override void Enter(Blackboard blackboard)
     {
-        Carrior carrior = blackboard.Agent.GetComponent<Carrior>();
+        Carrior carrior = blackboard.Actor.GetComponent<Carrior>();
         Carryable carryable = blackboard.Get<Carryable>("carryable");
         CarryPose carryPose = carryable.PreferredCarryPose;
 
@@ -37,7 +37,7 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
         float leftHandReach = Vector3.Distance(carrior.LeftHand.transform.position, carryPose.LeftHandPlacement.transform.position);
         float rightHandReach = Vector3.Distance(carrior.RightHand.transform.position, carryPose.RightHandPlacement.transform.position);
 
-        // If agent is not close enough to carry pose, then the task should fail.
+        // If actor is not close enough to carry pose, then the task should fail.
         bool isOutOfReach = leftHandReach > carrior.MaxReachDist || rightHandReach > carrior.MaxReachDist;
         blackboard.Set(IS_OUT_OF_REACH_KEY, isOutOfReach);
     }
@@ -49,7 +49,7 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
             Debug.Log("Carryable is out of reach.  Failing Task.");
             return NodeStatus.FAILURE;
         }
-        Carrior carrior = blackboard.Agent.GetComponent<Carrior>();
+        Carrior carrior = blackboard.Actor.GetComponent<Carrior>();
         Carryable carryable = blackboard.Get<Carryable>(CARRYABLE_KEY);
         CarryPose carryPose = carryable.PreferredCarryPose;
 
@@ -90,7 +90,7 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
 
     public void OnAnimatorIK(Blackboard blackboard)
     {
-        Animator anim = blackboard.Agent.GetComponent<Animator>();
+        Animator anim = blackboard.Actor.GetComponent<Animator>();
 
         Vector3 leftHandIKPos = blackboard.Get<Vector3>(LEFT_HAND_IK_POS, anim.GetIKPosition(AvatarIKGoal.LeftHand), Blackboard.Scope.TASK);
         Vector3 rightHandIKPos = blackboard.Get<Vector3>(RIGHT_HAND_IK_POS, anim.GetIKPosition(AvatarIKGoal.RightHand), Blackboard.Scope.TASK);

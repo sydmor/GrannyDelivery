@@ -18,14 +18,8 @@ The available behaviors can be found in `Scripts/AI/AgentBehaviors.cs`
 For information regarding BehaviorTree, please refer to the documentation
 in `Scripts/AI/BehaviorTree/BehaviorTree`.
 */
-[RequireComponent(typeof(NavMeshAgent))]
 public class Behavior : MonoBehaviour
 {
-    [SerializeField]
-    private bool IsNPC = true;
-
-    private NavMeshAgent _agent;
-
     private BehaviorTree _behaviorTree;
     private Blackboard _blackboard;
 
@@ -35,9 +29,6 @@ public class Behavior : MonoBehaviour
 
     void Awake()
     {
-        _agent = GetComponent<NavMeshAgent>();
-        if (!_agent)
-            Debug.Log(name + " needs to have the NavMeshAgent component.");
         _blackboard = new Blackboard(this.gameObject);
     }
 
@@ -45,15 +36,6 @@ public class Behavior : MonoBehaviour
     {
         if (_behaviorTree != null)
         {
-            if (!IsNPC && _behaviorTree.Status == NodeStatus.NOT_STARTED)
-            {
-                /* 
-                Since the player will leverage the behavior tree, the NavMeshAgent
-                must be enabled since behaviors are reliant on the NavMeshAgent.
-                */
-                _agent.enabled = true;
-            }
-
             _behaviorTree.Tick();
 
             if (_behaviorTree.Status == NodeStatus.SUCCESS || _behaviorTree.Status == NodeStatus.FAILURE)
@@ -63,13 +45,6 @@ public class Behavior : MonoBehaviour
                     _onSuccess?.Invoke();
                 else
                     _onFailure?.Invoke();
-
-                if (!IsNPC)
-                    /* 
-                    The NavMeshAgent must be disabled for the player once the behavior is completed
-                    To ensure player is given back control.
-                    */
-                    _agent.enabled = false;
                 Reset();
             }
         }
@@ -99,7 +74,7 @@ public class Behavior : MonoBehaviour
     {
         Debug.Log("Starting PickupCarryable behavior for " + name);
         _blackboard.Set("carryable", carryable);
-        SetBehaviorTree(AgentBehaviors.PickupCarryable(), onSuccess, onFailure);
+        SetBehaviorTree(ActorBehaviors.PickupCarryable(), onSuccess, onFailure);
     }
 
     /// <summary>

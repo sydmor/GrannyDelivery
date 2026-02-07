@@ -58,7 +58,8 @@ public class BehaviorTree
         catch (System.SystemException e)
         {
             Debug.LogError(e.Message);
-            Status = NodeStatus.FAILURE;
+            _root.Exit(_blackboard, Status);
+            _root = null;
         }
 
     }
