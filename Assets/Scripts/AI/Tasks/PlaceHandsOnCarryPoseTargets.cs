@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.AI;
 
 /*
 The purpose of this task is to use inverse kinematics (IK) to place the left and right hands
@@ -17,7 +16,6 @@ it can be invoked appropriately in the Behavior component.
 public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
 {
     private const string CARRYABLE_KEY = "carryable";
-    private const string IS_OUT_OF_REACH_KEY = "isOutOfReach";
     private const string LEFT_HAND_IK_POS = "leftHandIKPos";
     private const string RIGHT_HAND_IK_POS = "rightHandIKPos";
     private const string LEFT_HAND_IK_ROT = "leftHandIKRot";
@@ -26,29 +24,14 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
     public override void Enter(Blackboard blackboard)
     {
         Carrior carrior = blackboard.Actor.GetComponent<Carrior>();
-        Carryable carryable = blackboard.Get<Carryable>("carryable");
-        CarryPose carryPose = carryable.PreferredCarryPose;
-
         blackboard.Set(LEFT_HAND_IK_POS, carrior.LeftHand.position, Blackboard.Scope.TASK);
         blackboard.Set(RIGHT_HAND_IK_POS, carrior.RightHand.position, Blackboard.Scope.TASK);
         blackboard.Set(LEFT_HAND_IK_ROT, carrior.LeftHand.rotation, Blackboard.Scope.TASK);
         blackboard.Set(RIGHT_HAND_IK_ROT, carrior.RightHand.rotation, Blackboard.Scope.TASK);
-
-        float leftHandReach = Vector3.Distance(carrior.LeftHand.transform.position, carryPose.LeftHandPlacement.transform.position);
-        float rightHandReach = Vector3.Distance(carrior.RightHand.transform.position, carryPose.RightHandPlacement.transform.position);
-
-        // If actor is not close enough to carry pose, then the task should fail.
-        bool isOutOfReach = leftHandReach > carrior.MaxReachDist || rightHandReach > carrior.MaxReachDist;
-        blackboard.Set(IS_OUT_OF_REACH_KEY, isOutOfReach);
     }
 
     public override NodeStatus Tick(Blackboard blackboard)
     {
-        if (blackboard.Get<bool>(IS_OUT_OF_REACH_KEY))
-        {
-            Debug.Log("Carryable is out of reach.  Failing Task.");
-            return NodeStatus.FAILURE;
-        }
         Carrior carrior = blackboard.Actor.GetComponent<Carrior>();
         Carryable carryable = blackboard.Get<Carryable>(CARRYABLE_KEY);
         CarryPose carryPose = carryable.PreferredCarryPose;

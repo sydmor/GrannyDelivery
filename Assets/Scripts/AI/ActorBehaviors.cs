@@ -10,7 +10,7 @@ public static class ActorBehaviors
     }
     private static SequenceNode LiftCarryableYesMovement()
     {
-        SequenceNode moveAndLiftCarryableSeq = new("MoveAndLiftCarryable");
+        SequenceNode moveAndLiftCarryableSeq = new("LiftCarryableYesMovement");
         moveAndLiftCarryableSeq.AddChild(new PickClosestCarryPoseTask());
         moveAndLiftCarryableSeq.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());
         moveAndLiftCarryableSeq.AddChild(new MoveAgentToTargetTask());
@@ -21,8 +21,9 @@ public static class ActorBehaviors
     }
     private static SequenceNode LiftCarryableNoMovement()
     {
-        SequenceNode liftCarryableSeq = new("LiftCarryable");
+        SequenceNode liftCarryableSeq = new("LiftCarryableNoMovement");
         liftCarryableSeq.AddChild(new PickClosestCarryPoseTask());
+        liftCarryableSeq.AddChild(new IsCarryableWithinCarriorReachTask());
         liftCarryableSeq.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());
         liftCarryableSeq.AddChild(new RotateToTargetDirectionTask());
         liftCarryableSeq.AddChild(new PlaceHandsOnCarryPoseTargets());
