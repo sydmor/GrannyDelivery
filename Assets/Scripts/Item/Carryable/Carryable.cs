@@ -21,7 +21,10 @@ public class Carryable : MonoBehaviour
     public void Update()
     {
         if (_rb != null)
+        {
             _rb.isKinematic = !IsPickedUp;
+            _rb.useGravity = !IsPickedUp;
+        }
         if (_collider != null)
             _collider.enabled = !IsPickedUp;
     }

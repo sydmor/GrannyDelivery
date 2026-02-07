@@ -17,6 +17,7 @@ it can be invoked appropriately in the Behavior component.
 public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
 {
     private const string CARRYABLE_KEY = "carryable";
+    private const string IS_OUT_OF_REACH_KEY = "isOutOfReach";
     private const string LEFT_HAND_IK_POS = "leftHandIKPos";
     private const string RIGHT_HAND_IK_POS = "rightHandIKPos";
     private const string LEFT_HAND_IK_ROT = "leftHandIKRot";
@@ -25,22 +26,38 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
     public override void Enter(Blackboard blackboard)
     {
         Carrior carrior = blackboard.Agent.GetComponent<Carrior>();
-        blackboard.Set(LEFT_HAND_IK_POS, carrior.LeftHand.position);
-        blackboard.Set(RIGHT_HAND_IK_POS, carrior.RightHand.position);
-        blackboard.Set(LEFT_HAND_IK_ROT, carrior.LeftHand.rotation);
-        blackboard.Set(RIGHT_HAND_IK_ROT, carrior.RightHand.rotation);
+        Carryable carryable = blackboard.Get<Carryable>("carryable");
+        CarryPose carryPose = carryable.PreferredCarryPose;
+
+        blackboard.Set(LEFT_HAND_IK_POS, carrior.LeftHand.position, Blackboard.Scope.TASK);
+        blackboard.Set(RIGHT_HAND_IK_POS, carrior.RightHand.position, Blackboard.Scope.TASK);
+        blackboard.Set(LEFT_HAND_IK_ROT, carrior.LeftHand.rotation, Blackboard.Scope.TASK);
+        blackboard.Set(RIGHT_HAND_IK_ROT, carrior.RightHand.rotation, Blackboard.Scope.TASK);
+
+        float leftHandReach = Vector3.Distance(carrior.LeftHand.transform.position, carryPose.LeftHandPlacement.transform.position);
+        float rightHandReach = Vector3.Distance(carrior.RightHand.transform.position, carryPose.RightHandPlacement.transform.position);
+
+        // If agent is not close enough to carry pose, then the task should fail.
+        bool isOutOfReach = leftHandReach > carrior.MaxReachDist || rightHandReach > carrior.MaxReachDist;
+        blackboard.Set(IS_OUT_OF_REACH_KEY, isOutOfReach);
+
     }
 
     public override NodeStatus Tick(Blackboard blackboard)
     {
+        if (blackboard.Get<bool>(IS_OUT_OF_REACH_KEY))
+        {
+            Debug.Log("Carryable is out of reach.  Failing Task.");
+            return NodeStatus.FAILURE;
+        }
         Carrior carrior = blackboard.Agent.GetComponent<Carrior>();
-        Carryable carryable = blackboard.Get<Carryable>("carryable");
+        Carryable carryable = blackboard.Get<Carryable>(CARRYABLE_KEY);
         CarryPose carryPose = carryable.PreferredCarryPose;
 
-        Vector3 leftHandIKPos = blackboard.Get<Vector3>(LEFT_HAND_IK_POS);
-        Vector3 rightHandIKPos = blackboard.Get<Vector3>(RIGHT_HAND_IK_POS);
-        Quaternion leftHandIKRot = blackboard.Get<Quaternion>(LEFT_HAND_IK_ROT);
-        Quaternion rightHandIKRot = blackboard.Get<Quaternion>(RIGHT_HAND_IK_ROT);
+        Vector3 leftHandIKPos = blackboard.Get<Vector3>(LEFT_HAND_IK_POS, Blackboard.Scope.TASK);
+        Vector3 rightHandIKPos = blackboard.Get<Vector3>(RIGHT_HAND_IK_POS, Blackboard.Scope.TASK);
+        Quaternion leftHandIKRot = blackboard.Get<Quaternion>(LEFT_HAND_IK_ROT, Blackboard.Scope.TASK);
+        Quaternion rightHandIKRot = blackboard.Get<Quaternion>(RIGHT_HAND_IK_ROT, Blackboard.Scope.TASK);
 
         // Interpolate the position and rotation of the hands.  The target position and rotation are provided by 
         // the LeftHandPlacement and RightHandPlacement exposed by Carryable.PreferredCarryPose.
@@ -50,10 +67,10 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
         rightHandIKRot = Quaternion.Slerp(rightHandIKRot, carryPose.RightHandPlacement.rotation, Time.deltaTime * carrior.GrabSpeed);
 
         // Store the newly interpolated position and rotations so that they can be used in OnAnimatorIK
-        blackboard.Set(LEFT_HAND_IK_POS, leftHandIKPos);
-        blackboard.Set(RIGHT_HAND_IK_POS, rightHandIKPos);
-        blackboard.Set(LEFT_HAND_IK_ROT, leftHandIKRot);
-        blackboard.Set(RIGHT_HAND_IK_ROT, rightHandIKRot);
+        blackboard.Set(LEFT_HAND_IK_POS, leftHandIKPos, Blackboard.Scope.TASK);
+        blackboard.Set(RIGHT_HAND_IK_POS, rightHandIKPos, Blackboard.Scope.TASK);
+        blackboard.Set(LEFT_HAND_IK_ROT, leftHandIKRot, Blackboard.Scope.TASK);
+        blackboard.Set(RIGHT_HAND_IK_ROT, rightHandIKRot, Blackboard.Scope.TASK);
 
         // Once the left hands and right position and rotations are close enough to the LeftHandPlacement and RightHandPlacement 
         // on the PreferredCarryPose, then complete the task.
@@ -79,10 +96,10 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
     {
         Animator anim = blackboard.Agent.GetComponent<Animator>();
 
-        Vector3 leftHandIKPos = blackboard.Get<Vector3>(LEFT_HAND_IK_POS, anim.GetIKPosition(AvatarIKGoal.LeftHand));
-        Vector3 rightHandIKPos = blackboard.Get<Vector3>(RIGHT_HAND_IK_POS, anim.GetIKPosition(AvatarIKGoal.RightHand));
-        Quaternion leftHandIKRot = blackboard.Get<Quaternion>(LEFT_HAND_IK_ROT, anim.GetIKRotation(AvatarIKGoal.LeftHand));
-        Quaternion rightHandIKRot = blackboard.Get<Quaternion>(RIGHT_HAND_IK_ROT, anim.GetIKRotation(AvatarIKGoal.RightHand));
+        Vector3 leftHandIKPos = blackboard.Get<Vector3>(LEFT_HAND_IK_POS, anim.GetIKPosition(AvatarIKGoal.LeftHand), Blackboard.Scope.TASK);
+        Vector3 rightHandIKPos = blackboard.Get<Vector3>(RIGHT_HAND_IK_POS, anim.GetIKPosition(AvatarIKGoal.RightHand), Blackboard.Scope.TASK);
+        Quaternion leftHandIKRot = blackboard.Get<Quaternion>(LEFT_HAND_IK_ROT, anim.GetIKRotation(AvatarIKGoal.LeftHand), Blackboard.Scope.TASK);
+        Quaternion rightHandIKRot = blackboard.Get<Quaternion>(RIGHT_HAND_IK_ROT, anim.GetIKRotation(AvatarIKGoal.RightHand), Blackboard.Scope.TASK);
 
         // Since interpolation is occurring after each frame, the hand should move to the position and rotation
         // that was calculated.  That is why PositionWeight and RotationWeight must be set at 1.

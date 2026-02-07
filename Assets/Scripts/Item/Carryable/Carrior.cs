@@ -15,6 +15,7 @@ public class Carrior : MonoBehaviour
 
     public float LiftSpeed = 0.5f;
     public float GrabSpeed = 5f;
+    public float MaxReachDist = 0.5f;
 
     private Carryable _pendingCarryable;
 
@@ -32,13 +33,9 @@ public class Carrior : MonoBehaviour
 
     void Update()
     {
-        if (CurrentCarryable)
-        {
-            CurrentCarryable.transform.SetParent(CarryAnchor);
-            CurrentCarryable.transform.localPosition = Vector3.zero;
-            CurrentCarryable.transform.localRotation = Quaternion.identity;
-        }
+
     }
+
     void OnAnimatorIK(int layerIndex)
     {
         // The following block of code leverages Inverse Kinematics (IK) to ensure that the left
@@ -71,6 +68,10 @@ public class Carrior : MonoBehaviour
         CurrentCarryable = _pendingCarryable;
         CurrentCarryable.OnPickUp();
         _pendingCarryable = null;
+
+        CurrentCarryable.transform.SetParent(CarryAnchor);
+        CurrentCarryable.transform.localPosition = Vector3.zero;
+        CurrentCarryable.transform.localRotation = CurrentCarryable.PreferredCarryPose.ForwardRotation;
     }
 
     private void OnPickupFailure()

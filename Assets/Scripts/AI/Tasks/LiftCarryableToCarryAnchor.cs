@@ -35,9 +35,10 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
 
         // Once the carryable's rotation and position is close enough to the rotation and position
         // of the Carrior.CarryAnchor, then complete the task.
+
         bool closeEnough = (
             Vector3.Distance(carryable.transform.position, carryAnchor.position) < 0.0075f &&
-            Quaternion.Angle(carryable.transform.rotation * carryable.PreferredCarryPose.ForwardRotation, carryAnchor.rotation) < 1f
+            Quaternion.Angle(carryable.transform.rotation, targetRotation) < 1f
         );
 
         if (closeEnough)

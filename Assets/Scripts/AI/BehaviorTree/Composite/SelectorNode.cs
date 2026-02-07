@@ -22,25 +22,24 @@ public class SelectorNode : CompositeNode
         Name = name;
     }
 
-    protected override NodeStatus HandleChildStatus(Blackboard blackboard, NodeStatus status, string childName)
+    protected override NodeStatus HandleChildStatus(Blackboard blackboard, NodeStatus childNodeStatus, string childName)
     {
-        switch (status)
+        switch (childNodeStatus)
         {
             case NodeStatus.RUNNING:
                 return NodeStatus.RUNNING;
-
             case NodeStatus.FAILURE:
-                Debug.Log(childName + " FAILED.  Continuing Selector: " + Name);
                 CurrentIndex += 1;
-                break;
-
+                Debug.Log(childName + " FAILED.  Continuing Selector: " + Name);
+                return NodeStatus.RUNNING;
             case NodeStatus.SUCCESS:
                 Debug.Log(childName + " SUCCEEDED.  Completing Selector: " + Name);
                 Exit(blackboard, NodeStatus.SUCCESS);
                 return NodeStatus.SUCCESS;
+            default:
+                return NodeStatus.FAILURE;
         }
-        CurrentIndex = 0;
-        return NodeStatus.FAILURE;
+
     }
 
     public override void Exit(Blackboard blackboard, NodeStatus status)
@@ -51,6 +50,7 @@ public class SelectorNode : CompositeNode
 
     protected override NodeStatus OnCompletionOfAllChildren(Blackboard blackboard)
     {
+        Debug.Log("No more children exist.  Failing Selector: " + Name);
         Exit(blackboard, NodeStatus.FAILURE);
         return NodeStatus.FAILURE;
     }

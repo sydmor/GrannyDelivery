@@ -27,7 +27,6 @@ public abstract class CompositeNode : Node
     public override void Enter(Blackboard blackboard)
     {
         Debug.Log("Entering " + GetType().Name + ": " + Name);
-        CurrentIndex = 0;
         HasEntered = true;
     }
 
@@ -39,6 +38,7 @@ public abstract class CompositeNode : Node
 
             if (!child.HasEntered)
             {
+                blackboard.Reset(Blackboard.Scope.TASK); // Clear the task scoped data in blackboard
                 Debug.Log("Entering Task: " + child.GetType().Name);
                 child.Enter(blackboard);
                 child.HasEntered = true;

@@ -1,14 +1,32 @@
 public static class AgentBehaviors
 {
-    public static SequenceNode PickupCarryable()
+    public static SelectorNode PickupCarryable()
     {
-        var sequence = new SequenceNode("PickupCarryable");
-        sequence.AddChild(new PickClosestCarryPoseTask());
-        sequence.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());
-        sequence.AddChild(new MoveToTargetTask());
-        sequence.AddChild(new RotateToTargetDirectionTask());
-        sequence.AddChild(new PlaceHandsOnCarryPoseTargets());
-        sequence.AddChild(new LiftCarryableToCarryAnchor());
-        return sequence;
+
+        SelectorNode selector = new SelectorNode("PickupCarryable");
+        selector.AddChild(LiftCarryableNoMovement());
+        selector.AddChild(LiftCarryableYesMovement());
+        return selector;
+    }
+    private static SequenceNode LiftCarryableYesMovement()
+    {
+        SequenceNode moveAndLiftCarryableSeq = new("MoveAndLiftCarryable");
+        moveAndLiftCarryableSeq.AddChild(new PickClosestCarryPoseTask());
+        moveAndLiftCarryableSeq.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());
+        moveAndLiftCarryableSeq.AddChild(new MoveToTargetTask());
+        moveAndLiftCarryableSeq.AddChild(new RotateToTargetDirectionTask());
+        moveAndLiftCarryableSeq.AddChild(new PlaceHandsOnCarryPoseTargets());
+        moveAndLiftCarryableSeq.AddChild(new LiftCarryableToCarryAnchor());
+        return moveAndLiftCarryableSeq;
+    }
+    private static SequenceNode LiftCarryableNoMovement()
+    {
+        SequenceNode liftCarryableSeq = new("LiftCarryable");
+        liftCarryableSeq.AddChild(new PickClosestCarryPoseTask());
+        liftCarryableSeq.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());
+        liftCarryableSeq.AddChild(new RotateToTargetDirectionTask());
+        liftCarryableSeq.AddChild(new PlaceHandsOnCarryPoseTargets());
+        liftCarryableSeq.AddChild(new LiftCarryableToCarryAnchor());
+        return liftCarryableSeq;
     }
 }

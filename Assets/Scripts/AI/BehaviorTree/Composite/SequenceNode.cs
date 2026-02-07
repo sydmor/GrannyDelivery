@@ -29,19 +29,17 @@ public class SequenceNode : CompositeNode
         {
             case NodeStatus.RUNNING:
                 return NodeStatus.RUNNING;
-
             case NodeStatus.FAILURE:
-                Debug.Log(childName + " FAILED.  Completing Sequence: " + Name);
+                Debug.Log(childName + " FAILED.  Failing Sequence: " + Name);
                 return NodeStatus.FAILURE;
-
             case NodeStatus.SUCCESS:
                 Debug.Log(childName + " SUCCEEDED.  Continuing Sequence: " + Name);
                 Exit(blackboard, NodeStatus.SUCCESS);
                 CurrentIndex += 1;
                 return NodeStatus.RUNNING;
+            default:
+                return NodeStatus.FAILURE;
         }
-        CurrentIndex = 0;
-        return NodeStatus.FAILURE;
     }
 
     public override void Exit(Blackboard blackboard, NodeStatus status)
@@ -52,6 +50,7 @@ public class SequenceNode : CompositeNode
 
     protected override NodeStatus OnCompletionOfAllChildren(Blackboard blackboard)
     {
+        Debug.Log("No more children exist.  Completing Selector: " + Name);
         Exit(blackboard, NodeStatus.SUCCESS);
         return NodeStatus.SUCCESS;
     }

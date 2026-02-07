@@ -23,8 +23,7 @@ Existing agent behaviors can be found
 For more information regarding Behavior Trees, refer to the following page:
 https://www.gamedeveloper.com/programming/behavior-trees-for-ai-how-they-work
 */
-using System;
-
+using UnityEngine;
 public class BehaviorTree
 {
     public NodeStatus Status { get; private set; } = NodeStatus.NOT_STARTED;
@@ -49,10 +48,16 @@ public class BehaviorTree
 
             Status = _root.Tick(_blackboard);
             _currentNode = _root.GetRunningNode();
+
+            if (Status == NodeStatus.SUCCESS || Status == NodeStatus.FAILURE)
+            {
+                _root.Exit(_blackboard, Status);
+                _root = null;
+            }
         }
-        catch (SystemException e)
+        catch (System.SystemException e)
         {
-            UnityEngine.Debug.LogError(e.Message);
+            Debug.LogError(e.Message);
             Status = NodeStatus.FAILURE;
         }
 
