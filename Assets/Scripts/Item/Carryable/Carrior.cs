@@ -66,12 +66,8 @@ public class Carrior : MonoBehaviour
     {
         Debug.Log(gameObject.name + " successfully picked up " + _pendingCarryable.name);
         CurrentCarryable = _pendingCarryable;
-        CurrentCarryable.OnPickUp();
         _pendingCarryable = null;
-
-        CurrentCarryable.transform.SetParent(CarryAnchor);
-        CurrentCarryable.transform.localPosition = Vector3.zero;
-        CurrentCarryable.transform.localRotation = CurrentCarryable.PreferredCarryPose.ForwardRotation;
+        CurrentCarryable.OnPickUp(this);
     }
 
     private void OnPickupFailure()

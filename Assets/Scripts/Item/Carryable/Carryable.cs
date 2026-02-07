@@ -1,41 +1,44 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Carryable : MonoBehaviour
 {
     public List<CarryPose> CarryPoses;
     public CarryPose PreferredCarryPose;
-    public bool IsPickedUp = false;
-
     private Rigidbody _rb;
     private Collider _collider;
+    private NavMeshObstacle _obstacle;
 
     public void Awake()
     {
         _rb = GetComponent<Rigidbody>();
         _collider = GetComponent<Collider>();
+        _obstacle = GetComponent<NavMeshObstacle>();
         if (CarryPoses == null)
             Debug.Log(name + "does not have any carry poses set!");
     }
 
-    public void Update()
+    public void OnGrab()
     {
-        if (_rb != null)
-        {
-            _rb.isKinematic = !IsPickedUp;
-            _rb.useGravity = !IsPickedUp;
-        }
-        if (_collider != null)
-            _collider.enabled = !IsPickedUp;
+        _rb.isKinematic = true;
+        _rb.useGravity = false;
+        _collider.enabled = false;
+        _obstacle.enabled = false;
     }
 
-    public void OnPickUp()
+    public void OnPickUp(Carrior carrior)
     {
-        IsPickedUp = true;
+        transform.SetParent(carrior.CarryAnchor);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = PreferredCarryPose.ForwardRotation;
     }
 
     public void OnDrop()
     {
-        IsPickedUp = false;
+        _rb.isKinematic = false;
+        _rb.useGravity = true;
+        _collider.enabled = true;
+        _obstacle.enabled = true;
     }
 }

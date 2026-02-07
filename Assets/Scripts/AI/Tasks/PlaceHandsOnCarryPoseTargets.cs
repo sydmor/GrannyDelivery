@@ -40,7 +40,6 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
         // If agent is not close enough to carry pose, then the task should fail.
         bool isOutOfReach = leftHandReach > carrior.MaxReachDist || rightHandReach > carrior.MaxReachDist;
         blackboard.Set(IS_OUT_OF_REACH_KEY, isOutOfReach);
-
     }
 
     public override NodeStatus Tick(Blackboard blackboard)
@@ -82,10 +81,7 @@ public class PlaceHandsOnCarryPoseTargets : Node, IIKNode
 
         if (leftCloseEnough && rightCloseEnough)
         {
-            // Once hands are on box, disable carving on NavMeshObstacle
-            // Other NPC's should see this obstacle before being grabbed.
-            NavMeshObstacle navMeshObstacle = carryable.GetComponent<NavMeshObstacle>();
-            navMeshObstacle.enabled = false;
+            carryable.OnGrab();
             return NodeStatus.SUCCESS;
         }
         else
