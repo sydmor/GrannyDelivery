@@ -15,7 +15,7 @@ public class Carrior : MonoBehaviour
 
     public float LiftSpeed = 0.5f;
     public float GrabSpeed = 5f;
-    public float LowerArmSpeed = 5f;
+    public float LowerHandSpeed = 5f;
     public float MaxReachDist = 0.5f;
 
     private Carryable _pendingCarryable;

@@ -10,7 +10,8 @@ public class ResetHandsTask : Node, IIKNode
 
     public override NodeStatus Tick(Blackboard blackboard)
     {
-        float lowerHandSpeed = 1f;
+
+        float lowerHandSpeed = blackboard.Actor.GetComponent<Carrior>().LowerHandSpeed;
         float ikWeight = blackboard.Get<float>(IK_WEIGHT_KEY, 1, Blackboard.Scope.TASK);
         float interpolatedIKWeight = Mathf.Lerp(ikWeight, 0, lowerHandSpeed * 10 * Time.deltaTime);
         blackboard.Set(IK_WEIGHT_KEY, interpolatedIKWeight, Blackboard.Scope.TASK);
