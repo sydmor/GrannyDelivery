@@ -1,5 +1,9 @@
 using UnityEngine;
-
+/*
+The purpose of this task is to ensure smooth animation of arms from initial state to current animation state.
+It works by LERPing the IKWeight from 1 to 0.  1 means that IK fully controls position of IKTarget (hand in this case)
+and 0 means that animation fully controls position of the IKTarget.
+*/
 public class ResetHandsTask : Node, IIKNode
 {
     private const string IK_WEIGHT_KEY = "IKWeight";
@@ -10,13 +14,20 @@ public class ResetHandsTask : Node, IIKNode
 
     public override NodeStatus Tick(Blackboard blackboard)
     {
-
         float lowerHandSpeed = blackboard.Actor.GetComponent<Carrior>().LowerHandSpeed;
+        /*
+        To smoothly reset the hand position from IK target to current animation, we will LERP
+        the IKWeight.  This will initially be 1 to allow for IK to fully control hand position.
+        As IKWeight approaches 0, the animation will position the hands instead of IK.
+        */
         float ikWeight = blackboard.Get<float>(IK_WEIGHT_KEY, 1, Blackboard.Scope.TASK);
         float interpolatedIKWeight = Mathf.Lerp(ikWeight, 0, lowerHandSpeed * 10 * Time.deltaTime);
         blackboard.Set(IK_WEIGHT_KEY, interpolatedIKWeight, Blackboard.Scope.TASK);
+        
+        // Once the hands are close enough, then complete the task.
         if (interpolatedIKWeight < 0.01)
             return NodeStatus.SUCCESS;
+            
         return NodeStatus.RUNNING;
     }
 
