@@ -34,8 +34,10 @@ public class Carryable : MonoBehaviour
         transform.localRotation = PreferredCarryPose.ForwardRotation;
     }
 
-    public void OnDrop()
+    public void OnRelease()
     {
+        transform.SetParent(null);
+        PreferredCarryPose = null;
         _rb.isKinematic = false;
         _rb.useGravity = true;
         _collider.enabled = true;

@@ -1,0 +1,38 @@
+using UnityEngine;
+
+public class ResetHandsTask : Node, IIKNode
+{
+    private const string IK_WEIGHT_KEY = "IKWeight";
+    private const string LEFT_HAND_INIT_POS_KEY = "leftHandInitPos";
+    private const string RIGHT_HAND_INIT_POS_KEY = "rightHandInitPos";
+    private const string LEFT_HAND_INIT_ROT_KEY = "leftHandInitRot";
+    private const string RIGHT_HAND_INIT_ROT_KEY = "rightHandInitRot";
+
+    public override NodeStatus Tick(Blackboard blackboard)
+    {
+        float lowerHandSpeed = 1f;
+        float ikWeight = blackboard.Get<float>(IK_WEIGHT_KEY, 1, Blackboard.Scope.TASK);
+        float interpolatedIKWeight = Mathf.Lerp(ikWeight, 0, lowerHandSpeed * Time.deltaTime);
+        blackboard.Set(IK_WEIGHT_KEY, interpolatedIKWeight, Blackboard.Scope.TASK);
+        Debug.Log(interpolatedIKWeight);
+        if (interpolatedIKWeight < 0.01)
+            return NodeStatus.SUCCESS;
+        return NodeStatus.RUNNING;
+    }
+
+    public void OnAnimatorIK(Blackboard blackboard)
+    {
+        Animator anim = blackboard.Actor.GetComponent<Animator>();
+        float ikWeight = blackboard.Get<float>(IK_WEIGHT_KEY, 1, Blackboard.Scope.TASK);
+
+        anim.SetIKPosition(AvatarIKGoal.LeftHand, blackboard.Get<Vector3>(LEFT_HAND_INIT_POS_KEY));
+        anim.SetIKPosition(AvatarIKGoal.RightHand, blackboard.Get<Vector3>(RIGHT_HAND_INIT_POS_KEY));
+        anim.SetIKRotation(AvatarIKGoal.LeftHand, blackboard.Get<Quaternion>(LEFT_HAND_INIT_ROT_KEY));
+        anim.SetIKRotation(AvatarIKGoal.RightHand, blackboard.Get<Quaternion>(RIGHT_HAND_INIT_ROT_KEY));
+
+        anim.SetIKPositionWeight(AvatarIKGoal.LeftHand, ikWeight);
+        anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, ikWeight);
+        anim.SetIKPositionWeight(AvatarIKGoal.RightHand, ikWeight);
+        anim.SetIKRotationWeight(AvatarIKGoal.RightHand, ikWeight);
+    }
+}
