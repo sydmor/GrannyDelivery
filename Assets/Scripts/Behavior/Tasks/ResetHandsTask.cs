@@ -12,9 +12,8 @@ public class ResetHandsTask : Node, IIKNode
     {
         float lowerHandSpeed = 1f;
         float ikWeight = blackboard.Get<float>(IK_WEIGHT_KEY, 1, Blackboard.Scope.TASK);
-        float interpolatedIKWeight = Mathf.Lerp(ikWeight, 0, lowerHandSpeed * Time.deltaTime);
+        float interpolatedIKWeight = Mathf.Lerp(ikWeight, 0, lowerHandSpeed * 10 * Time.deltaTime);
         blackboard.Set(IK_WEIGHT_KEY, interpolatedIKWeight, Blackboard.Scope.TASK);
-        Debug.Log(interpolatedIKWeight);
         if (interpolatedIKWeight < 0.01)
             return NodeStatus.SUCCESS;
         return NodeStatus.RUNNING;
