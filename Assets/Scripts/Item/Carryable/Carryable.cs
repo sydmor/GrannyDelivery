@@ -19,6 +19,7 @@ public class Carryable : MonoBehaviour
             Debug.Log(name + "does not have any carry poses set!");
     }
 
+    // To be invoked when Carrior successfully grabs Carryable
     public void OnGrab()
     {
         _rb.isKinematic = true;
@@ -27,6 +28,7 @@ public class Carryable : MonoBehaviour
         _obstacle.enabled = false;
     }
 
+    // To be invoked when Carrior successfully pickups Carryable.
     public void OnPickUp(Carrior carrior)
     {
         transform.SetParent(carrior.CarryAnchor);
@@ -34,8 +36,11 @@ public class Carryable : MonoBehaviour
         transform.localRotation = PreferredCarryPose.ForwardRotation;
     }
 
-    public void OnDrop()
+    // To be invoked when Carrior releases Carryable.
+    public void OnRelease()
     {
+        transform.SetParent(null);
+        PreferredCarryPose = null;
         _rb.isKinematic = false;
         _rb.useGravity = true;
         _collider.enabled = true;

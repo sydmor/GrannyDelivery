@@ -11,12 +11,18 @@ public class Interactor : MonoBehaviour
 
     public void Interact()
     {
+        Carrior carrior = GetComponent<Carrior>();
+        // If Carrior is carrying a carryable, then drop instead of interact.
+        if (carrior.CurrentCarryable != null)
+        {
+            carrior.Drop();
+        }
+
         if (interactable != null)
         {
             Debug.Log(gameObject.name + "is interacting with " + interactable.Name);
 
             Carryable carryable = interactable.GetComponent<Carryable>();
-            Carrior carrior = GetComponent<Carrior>();
 
             if (carryable != null && carrior != null)
             {

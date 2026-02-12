@@ -77,6 +77,12 @@ public class Behavior : MonoBehaviour
         SetBehaviorTree(ActorBehaviors.PickupCarryable(), onSuccess, onFailure);
     }
 
+    public void DropCarryable()
+    {
+        Debug.Log("Starting DropCarryable behavior for " + name);
+        SetBehaviorTree(ActorBehaviors.ReleaseCarryable());
+    }
+
     /// <summary>
     /// Invocation will cause the agent stop its current behavior.
     /// </summary>
@@ -89,6 +95,11 @@ public class Behavior : MonoBehaviour
         }
         Debug.Log("Stopping behavior for " + name);
         Reset();
+    }
+
+    private void SetBehaviorTree(Node rootNode)
+    {
+        SetBehaviorTree(rootNode, null, null);
     }
 
     private void SetBehaviorTree(Node rootNode, Action onSuccess, Action onFailure)

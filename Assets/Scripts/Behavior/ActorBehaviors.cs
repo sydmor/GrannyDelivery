@@ -30,4 +30,14 @@ public static class ActorBehaviors
         liftCarryableSeq.AddChild(new LiftCarryableToCarryAnchor());
         return liftCarryableSeq;
     }
+
+    public static SequenceNode ReleaseCarryable()
+    {
+        SequenceNode placeCarryableSeq = new("ReleaseCarryable");
+        // Release carryable
+        placeCarryableSeq.AddChild(new ReleaseCarryableTask());
+        // Set Arms back to normal position
+        placeCarryableSeq.AddChild(new ResetHandsTask());
+        return placeCarryableSeq;
+    }
 }

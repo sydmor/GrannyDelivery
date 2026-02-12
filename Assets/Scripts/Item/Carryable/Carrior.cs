@@ -15,6 +15,7 @@ public class Carrior : MonoBehaviour
 
     public float LiftSpeed = 0.5f;
     public float GrabSpeed = 5f;
+    public float LowerHandSpeed = 5f;
     public float MaxReachDist = 0.5f;
 
     private Carryable _pendingCarryable;
@@ -58,8 +59,8 @@ public class Carrior : MonoBehaviour
     public void Pickup(Carryable carryable)
     {
         _pendingCarryable = carryable;
-        Behavior agent = GetComponent<Behavior>();
-        agent.PickupCarryable(carryable, OnPickupSuccess, OnPickupFailure);
+        Behavior actor = GetComponent<Behavior>();
+        actor.PickupCarryable(carryable, OnPickupSuccess, OnPickupFailure);
     }
 
     private void OnPickupSuccess()
@@ -78,6 +79,7 @@ public class Carrior : MonoBehaviour
 
     public void Drop()
     {
-        CurrentCarryable = null;
+        Behavior actor = GetComponent<Behavior>();
+        actor.DropCarryable();
     }
 }
