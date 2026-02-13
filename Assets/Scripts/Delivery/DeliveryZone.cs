@@ -1,21 +1,23 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class DeliveryZone : MonoBehaviour
 {
 
     [SerializeField]
     private bool CarryableInZone = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb == null)
+        {
+            Debug.LogWarning(name + "does not have a RigidBody component attached. "
+            + " In order to detect carryable trigger, it must have a RigidBody Component");
+            return;
+        }
+        rb.isKinematic = true;
+        rb.useGravity = false;
     }
 
     void OnTriggerEnter(Collider other)
