@@ -1,6 +1,9 @@
-using System;
 using UnityEngine;
 
+/*
+DeliverySession class is responsible for managing the lifecycle of the 
+current delivery.  
+*/
 public class DeliverySession : MonoBehaviour
 {
 
@@ -12,7 +15,6 @@ public class DeliverySession : MonoBehaviour
 
     public DeliveryStatus Status = DeliveryStatus.IN_PROGRESS;
 
-    // Display Delivery Recap Canvas
     public void OnDeliveryCompleted()
     {
         Status = DeliveryStatus.COMPLETED;

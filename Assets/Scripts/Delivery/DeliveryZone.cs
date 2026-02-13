@@ -23,6 +23,7 @@ public class DeliveryZone : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        // If carryable is placed in delivery zone, then emit DeliveryCompletedEvent
         Carryable carryable = other.GetComponent<Carryable>();
         if (carryable != null)
         {
