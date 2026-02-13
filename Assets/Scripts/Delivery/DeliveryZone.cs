@@ -1,11 +1,12 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody))]
 public class DeliveryZone : MonoBehaviour
 {
 
-    [SerializeField]
-    private bool CarryableInZone = false;
+    public UnityEvent DeliveryCompletedEvent;
 
     void Awake()
     {
@@ -25,7 +26,7 @@ public class DeliveryZone : MonoBehaviour
         Carryable carryable = other.GetComponent<Carryable>();
         if (carryable != null)
         {
-            CarryableInZone = true;
+            DeliveryCompletedEvent?.Invoke();
         }
     }
 }
