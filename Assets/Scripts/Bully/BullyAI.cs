@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations;
+using UnityEngine.Rendering.Universal.Internal;
 
 public class BullyAI : MonoBehaviour
 {
-    public enum AIState { Patrol, Intercept, Flee, Taunt, FleeMap, Fall }
+    public enum AIState { Patrol, Intercept, Flee, Fall }
     public AIState currentState = AIState.Patrol;
 
     [Header("Movement Settings")]
@@ -12,10 +13,11 @@ public class BullyAI : MonoBehaviour
     public Transform player;
     public Transform exitPoint;
     public float waypointWaitTime = 2f;
-    public float detectRange = 5f;
-    public float catchDist = 1f;
+    public float detectRange = 8f;
+    public float catchDist = 2f;
     public float fallRecoveryTime = 2f;
-    public float stopRange = 0.5f;
+    public float stopRange = 2f;
+    public float brakeDistance = 3f;
 
     private int currWaypoint = -1;
     private NavMeshAgent agent;
@@ -48,28 +50,24 @@ public class BullyAI : MonoBehaviour
             case AIState.Flee:
                 UpdateFlee();
                 break;
-            case AIState.Taunt:
-                UpdateTaunt();
-                break;
-            case AIState.FleeMap:
-                UpdateFleeMap();
-                break;
             case AIState.Fall:
                 // handled by Recover()
                 break;
         }
 
+        //movement and braking
         float forwardSpeed = agent.velocity.magnitude;
+        forwardSpeed = Brake(forwardSpeed);
         anim.SetFloat("move_forward", forwardSpeed);
 
+        //smooth turning
         Vector3 localVelocity = transform.InverseTransformDirection(agent.velocity);
         float turnvalue = localVelocity.x;
         float currTurn = anim.GetFloat("turn");
         float smoothTurn = Mathf.Lerp(currTurn, turnvalue, Time.deltaTime * 5f);
-
         anim.SetFloat("turn", smoothTurn);
 
-
+        //debug logging
         Debug.Log("on Nav: " + agent.isOnNavMesh
             + " | HasPath: " + agent.hasPath
             + " | Renaming: " + agent.remainingDistance
@@ -138,38 +136,28 @@ public class BullyAI : MonoBehaviour
 
     void UpdateFlee()
     {
-        //when bully outruns player, he will taunt
-        if (!agent.pathPending && agent.remainingDistance < 0.5f) 
+        //running to exit
+        if (agent.destination != exitPoint.position)
         {
-            currentState = AIState.Taunt;
-            agent.ResetPath();
-            anim.SetBool("IsTaunting", true);
+            agent.SetDestination(exitPoint.position);
+            agent.speed = 5.0f;
+        }
+        //check if player catches up
+        float distToPlayer = Vector3.Distance(transform.position, player.position);
+        if(distToPlayer < 1.5f)
+        {
+            PackageRetrieved();
+            return;
+        }
+
+        //check if reached exit
+        if(!agent.pathPending && agent.remainingDistance < stopRange)
+        {
+            Debug.Log("Bully escaped with package!");
+            Destroy(gameObject);
         }
 
         // if bully is hit by banana peel, he falls and get_up, then continue to flee
-    }
-
-    void UpdateTaunt()
-    {
-        //if bully outruns player, he will taunt and flee map(disappear), see UpdateFleeMap()
-        AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
-        
-        if (state.IsName("Taunt") && state.normalizedTime >= 0.95f)
-        {
-            anim.SetBool("IsTaunting", false);
-            currentState = AIState.FleeMap;
-            agent.speed = 6f;
-            agent.SetDestination(exitPoint.position); 
-        }
-    }
-
-    void UpdateFleeMap()
-    {
-        //after taunting the player, the bully disappears, end of life cycle
-        if (!agent.pathPending && agent.remainingDistance < 0.5f)
-        {
-            Destroy(gameObject);
-        }
     }
 
     public void GetTripped()
@@ -200,6 +188,24 @@ public class BullyAI : MonoBehaviour
         currentState = AIState.Patrol;
         agent.speed = 1.5f;
         SetNextWaypoint();
+    }
+
+    // helper function to slow down and avoid orbiting
+    float Brake(float currSpeed)
+    { 
+        // only brake when he patrols
+        if (currentState != AIState.Patrol) return currSpeed;
+
+        if (agent.pathPending) return currSpeed;
+
+        if(agent.remainingDistance < brakeDistance)
+        {
+            float stopFactor = 1f - (agent.remainingDistance / brakeDistance);
+
+            return Mathf.Lerp(currSpeed, 0f, stopFactor);
+        }
+
+        return currSpeed;
     }
 
     private void OnAnimatorMove()
