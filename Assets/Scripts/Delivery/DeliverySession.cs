@@ -6,6 +6,7 @@ current delivery.
 */
 public class DeliverySession : MonoBehaviour
 {
+    [SerializeField] private int completionReward = 10;
 
     public enum DeliveryStatus
     {
@@ -17,6 +18,20 @@ public class DeliverySession : MonoBehaviour
 
     public void OnDeliveryCompleted()
     {
+        if (Status == DeliveryStatus.COMPLETED)
+        {
+            return;
+        }
+
         Status = DeliveryStatus.COMPLETED;
+
+        if (PlayerWallet.Instance != null)
+        {
+            PlayerWallet.Instance.AddMoney(completionReward);
+        }
+        else
+        {
+            Debug.LogWarning("Delivery completed, but PlayerWallet.Instance was not found.");
+        }
     }
 }
