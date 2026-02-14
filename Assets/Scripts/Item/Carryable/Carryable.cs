@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(Collider))]
 public class Carryable : MonoBehaviour
 {
     public List<CarryPose> CarryPoses;
