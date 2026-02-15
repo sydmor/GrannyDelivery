@@ -1,10 +1,12 @@
 using UnityEngine;
+using TMPro;
 
 public class ShopManager : MonoBehaviour
 {
     [Header("UI References")]
     [SerializeField] private CanvasGroup shopCanvasGroup;
     [SerializeField] private GameObject minimapCanvas;
+    [SerializeField] private TextMeshProUGUI shopTitleText;
 
     private bool isOpen = false;
 
@@ -13,9 +15,11 @@ public class ShopManager : MonoBehaviour
         CloseShopImmediate();
     }
 
-    public void OpenShop()
+    public void OpenShop(ShopData shopData)
     {
         if (isOpen) return;
+
+        shopTitleText.text = shopData.shopName;
 
         shopCanvasGroup.alpha = 1f;
         shopCanvasGroup.interactable = true;
