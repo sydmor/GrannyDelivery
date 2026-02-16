@@ -223,7 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   icon: {fileID: 4813160473010264451}
-  iconHeight: 29
+  iconHeight: 25
   followPosition: 1
 --- !u!1 &3789367169521099310
 GameObject:
