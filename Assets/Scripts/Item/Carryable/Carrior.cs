@@ -69,6 +69,7 @@ public class Carrior : MonoBehaviour
         CurrentCarryable = _pendingCarryable;
         _pendingCarryable = null;
         CurrentCarryable.OnPickUp(this);
+        CurrentCarryable.GetComponent<MinimapFollow>().HideIcon();
     }
 
     private void OnPickupFailure()
@@ -81,5 +82,6 @@ public class Carrior : MonoBehaviour
     {
         Behavior actor = GetComponent<Behavior>();
         actor.DropCarryable();
+        CurrentCarryable.GetComponent<MinimapFollow>().ShowIcon();
     }
 }

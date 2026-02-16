@@ -2,11 +2,16 @@ using UnityEngine;
 
 public class MinimapCam : MonoBehaviour
 {
-    public GameObject player;
-    public float camHeight = 30f;
+    [SerializeField] private Transform target;
+    [SerializeField] private float height = 30f;
 
-    void LateUpdate()
+    private void LateUpdate()
     {
-        transform.position = new Vector3(player.transform.position.x, camHeight, player.transform.position.z);
+        if (!target) return;
+
+        Vector3 targetPosition = target.position;
+        targetPosition.y = height;
+
+        transform.position = targetPosition;
     }
 }
