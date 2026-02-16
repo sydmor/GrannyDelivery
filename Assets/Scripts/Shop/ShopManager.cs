@@ -7,6 +7,8 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private CanvasGroup shopCanvasGroup;
     [SerializeField] private GameObject minimapCanvas;
     [SerializeField] private TextMeshProUGUI shopTitleText;
+    [SerializeField] private Transform itemsContainer;
+    [SerializeField] private GameObject itemUIPrefab;
 
     private bool isOpen = false;
 
@@ -20,6 +22,21 @@ public class ShopManager : MonoBehaviour
         if (isOpen) return;
 
         shopTitleText.text = shopData.shopName;
+
+        // Clear previous items
+        foreach (Transform child in itemsContainer)
+        {
+            Destroy(child.gameObject);
+        }
+
+        // Populate inventory
+        foreach (ShopItem item in shopData.inventory)
+        {
+            GameObject newItem = Instantiate(itemUIPrefab, itemsContainer);
+
+            ShopItemUI ui = newItem.GetComponent<ShopItemUI>();
+            ui.Setup(item);
+        }
 
         shopCanvasGroup.alpha = 1f;
         shopCanvasGroup.interactable = true;

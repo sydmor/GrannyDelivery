@@ -7,8 +7,10 @@ public class ShopTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider col)
     {
+        Debug.Log("Collision!\n");
         if (col.CompareTag("Player"))
         {
+            Debug.Log("Opening Shop\n");
             shopManager.OpenShop(shopData);
         }
     }
