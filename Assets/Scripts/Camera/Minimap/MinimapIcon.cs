@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MinimapIconLockRotation : MonoBehaviour
+public class MinimapIcon : MonoBehaviour
 {
     // lock rotation of icons on the map
     void LateUpdate()
