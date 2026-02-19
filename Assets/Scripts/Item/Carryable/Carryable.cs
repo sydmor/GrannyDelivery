@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(Collider))]
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(NavMeshObstacle))]
+[RequireComponent(typeof(Interactable))]
 public class Carryable : MonoBehaviour
 {
     public List<CarryPose> CarryPoses;
@@ -32,6 +35,7 @@ public class Carryable : MonoBehaviour
     // To be invoked when Carrior successfully pickups Carryable.
     public void OnPickUp(Carrior carrior)
     {
+        Debug.Log("ONPICKUP called");
         transform.SetParent(carrior.CarryAnchor);
         transform.localPosition = Vector3.zero;
         transform.localRotation = PreferredCarryPose.ForwardRotation;
