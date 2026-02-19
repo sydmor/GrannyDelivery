@@ -5,6 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovementRootMotion : MonoBehaviour
 {
+    [Header("Camera Relative Movement")]
+    [SerializeField] private Transform cameraTransform;
 
     private Animator _anim;
     private Rigidbody _rb;
@@ -21,6 +23,17 @@ public class PlayerMovementRootMotion : MonoBehaviour
         _anim = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
         _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
+
+        // Camera jitter is common when following a non-interpolated Rigidbody.
+        if (_rb.interpolation == RigidbodyInterpolation.None)
+        {
+            _rb.interpolation = RigidbodyInterpolation.Interpolate;
+        }
+
+        if (cameraTransform == null && Camera.main != null)
+        {
+            cameraTransform = Camera.main.transform;
+        }
     }
 
     // Update is called once per frame
@@ -29,7 +42,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
         if (_playerInputMovementHandler.enabled)
         {
             movementInput = _playerInputMovementHandler.Movement;
-            directionInput = _playerInputMovementHandler.Direction;
+            directionInput = GetCameraRelativeDirection(movementInput);
         }
     }
 
@@ -49,6 +62,10 @@ public class PlayerMovementRootMotion : MonoBehaviour
             float normalizedTurn = Mathf.Clamp(angleBetweenCurrAndTargetDirections / 180f, -1f, 1f);
             _anim.SetFloat("turn", normalizedTurn);
         }
+        else
+        {
+            _anim.SetFloat("turn", 0f);
+        }
 
     }
 
@@ -64,5 +81,23 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
         // Apply root motion
         _rb.MovePosition(_rb.position + _anim.deltaPosition * rootMovementSpeed);
+    }
+
+    private Vector3 GetCameraRelativeDirection(Vector2 input)
+    {
+        if (input.sqrMagnitude <= 0.0001f)
+        {
+            return Vector3.zero;
+        }
+
+        // Fallback to world-relative movement if camera reference is missing.
+        if (cameraTransform == null)
+        {
+            return new Vector3(input.x, 0f, input.y).normalized;
+        }
+
+        Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+        Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
+        return (camForward * input.y + camRight * input.x).normalized;
     }
 }
