@@ -14,6 +14,9 @@ public class ThirdPersonCamera : MonoBehaviour
     public float pitchDegrees = 35f;
     public float minPitchDegrees = 15f;
     public float maxPitchDegrees = 75f;
+    public float minDistance = 4f;
+    public float maxDistance = 12f;
+    public float zoomStep = 2f;
     public float targetLookHeightOffset = 1.5f;
 
     [Header("Target Follow")]
@@ -31,6 +34,7 @@ public class ThirdPersonCamera : MonoBehaviour
     public float rotatingPositionSmoothTime = 0.04f;
     public float rotationSmoothTime = 0.10f;
     public float orbitSmoothTime = 0.06f;
+    public float zoomSmoothTime = 0.08f;
     public bool keepTargetCentered = true;
 
     [Header("Collision")]
@@ -43,8 +47,10 @@ public class ThirdPersonCamera : MonoBehaviour
     float smoothedTargetY;
     float yawVel;
     float pitchVel;
+    float distanceVel;
     float targetYaw;
     float targetPitch;
+    float targetDistance;
     bool isRotating;
     bool hasInitializedTargetY;
 
@@ -52,6 +58,8 @@ public class ThirdPersonCamera : MonoBehaviour
     {
         targetYaw = yawDegrees;
         targetPitch = pitchDegrees;
+        targetDistance = Mathf.Clamp(distance, minDistance, maxDistance);
+        distance = targetDistance;
     }
 
     void LateUpdate()
@@ -72,6 +80,8 @@ public class ThirdPersonCamera : MonoBehaviour
             smoothedTargetY = Mathf.SmoothDamp(smoothedTargetY, targetPoint.y, ref targetYVel, targetVerticalSmoothTime);
             targetPoint.y = smoothedTargetY;
         }
+
+        distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVel, zoomSmoothTime);
 
         // Build desired offset using orbit yaw/pitch around the target point
         Quaternion orbit = Quaternion.Euler(pitchDegrees, yawDegrees, 0f);
@@ -116,16 +126,19 @@ public class ThirdPersonCamera : MonoBehaviour
     {
         bool rightMouseHeld = false;
         Vector2 lookDelta = Vector2.zero;
+        float scrollDelta = 0f;
 
         #if ENABLE_INPUT_SYSTEM
         if (Mouse.current != null)
         {
             rightMouseHeld = Mouse.current.rightButton.isPressed;
             lookDelta = Mouse.current.delta.ReadValue();
+            scrollDelta = Mouse.current.scroll.ReadValue().y;
         }
         #elif ENABLE_LEGACY_INPUT_MANAGER
         rightMouseHeld = Input.GetMouseButton(1);
         lookDelta = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 15f;
+        scrollDelta = Input.mouseScrollDelta.y;
         #endif
 
         isRotating = rotateOnlyWhileRightMouseHeld ? rightMouseHeld : true;
@@ -142,6 +155,12 @@ public class ThirdPersonCamera : MonoBehaviour
             targetYaw += lookDelta.x * mouseSensitivity;
             targetPitch -= lookDelta.y * mouseSensitivity;
             targetPitch = Mathf.Clamp(targetPitch, minPitchDegrees, maxPitchDegrees);
+        }
+
+        if (Mathf.Abs(scrollDelta) > 0.001f)
+        {
+            targetDistance -= Mathf.Sign(scrollDelta) * zoomStep;
+            targetDistance = Mathf.Clamp(targetDistance, minDistance, maxDistance);
         }
 
         // Always converge to target angles for stable settle behavior.
