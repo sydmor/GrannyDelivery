@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(Collider))]
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(NavMeshObstacle))]
+[RequireComponent(typeof(Interactable))]
 public class Carryable : MonoBehaviour
 {
     public List<CarryPose> CarryPoses;
