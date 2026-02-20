@@ -71,42 +71,46 @@ public class Interactor : MonoBehaviour
         _interactActionBinding = interactButtonBinding;
         if (Interactable != null)
         {
-            UpdateHint(Interactable);
+            UpdateHint();
         }
     }
 
     private void SetInteractable(Interactable interactable)
     {
         Interactable = interactable;
-        UpdateHint(interactable);
+        UpdateHint();
     }
 
-    private void UpdateHint(Interactable interactable)
-    {
-        if (DisplayButtonHints)
-        {
-            String buttonHintTemplate = interactable.HintTemplate;
-            string buttonHintText = buttonHintTemplate.Replace("[BUTTON]", _interactActionBinding);
-            DisplayButtonHintEvent.Invoke(buttonHintText);
-        }
-    }
 
     private void UpdateHint()
     {
         if (DisplayButtonHints)
         {
-            ClearButtonHintEvent.Invoke();
+            if (Interactable == null)
+            {
+                ClearButtonHintEvent.Invoke();
+            }
+            else
+            {
+                string buttonHintTemplate = Interactable.HintTemplate;
+                string buttonHintText = buttonHintTemplate.Replace("[BUTTON]", _interactActionBinding);
+                DisplayButtonHintEvent.Invoke(buttonHintText);
+            }
         }
     }
 
     private void ClearInteractable()
     {
         Interactable = null;
+        // Ensures button hint is updated once 
+        // Interactable is not longer able to be interacted with.
         UpdateHint();
     }
 
     private bool ShouldListenForInteractables()
     {
+        // If Interactor is already carrying a deliverable, then they should
+        // not be able to interact with anything.
         Carrior carrior = GetComponent<Carrior>();
         return carrior.CurrentCarryable == null;
     }

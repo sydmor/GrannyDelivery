@@ -84,7 +84,4 @@ public class Carrior : MonoBehaviour
         actor.DropCarryable();
         CurrentCarryable.GetComponent<MinimapFollow>()?.ShowIcon();
     }
-
-    // Right, y 180, x -90
-    // Left y 180, x 90
 }
