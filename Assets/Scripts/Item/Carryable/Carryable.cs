@@ -35,7 +35,6 @@ public class Carryable : MonoBehaviour
     // To be invoked when Carrior successfully pickups Carryable.
     public void OnPickUp(Carrior carrior)
     {
-        Debug.Log("ONPICKUP called");
         transform.SetParent(carrior.CarryAnchor);
         transform.localPosition = Vector3.zero;
         transform.localRotation = PreferredCarryPose.ForwardRotation;
