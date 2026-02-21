@@ -1,13 +1,18 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Interactor : MonoBehaviour
 {
-    // TODO: Create different Raycast types. For example, raycast cone in front of 
-    // game object to simulate eye sight.
-
     public float RaycastDistance = 1f;
 
-    public Interactable interactable;
+    public Interactable Interactable;
+
+    public bool DisplayButtonHints = false;
+    public UnityEvent<string> DisplayButtonHintEvent;
+    public UnityEvent ClearButtonHintEvent;
+
+    private string _interactActionBinding;
 
     public void Interact()
     {
@@ -18,32 +23,95 @@ public class Interactor : MonoBehaviour
             carrior.Drop();
         }
 
-        if (interactable != null)
+        if (Interactable != null)
         {
-            Debug.Log(gameObject.name + "is interacting with " + interactable.Name);
+            Debug.Log(gameObject.name + "is interacting with " + Interactable.Name);
 
-            Carryable carryable = interactable.GetComponent<Carryable>();
+            Carryable carryable = Interactable.GetComponent<Carryable>();
 
             if (carryable != null && carrior != null)
             {
+                ClearInteractable();
                 carrior.Pickup(carryable);
             }
         }
-        interactable = null;
     }
 
     void Update()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, RaycastDistance);
-
-        foreach (var hit in hits)
+        if (ShouldListenForInteractables())
         {
-            interactable = hit.GetComponent<Interactable>();
-            if (interactable == null) continue;
+            Collider[] hits = Physics.OverlapSphere(transform.position, RaycastDistance);
 
-            // TODO: Display Hint on UI
+            Interactable found = null;
 
-            return;
+            foreach (var hit in hits)
+            {
+                found = hit.GetComponent<Interactable>();
+                if (found == null) continue;
+                if (found != null) break;
+            }
+
+            if (found != Interactable)
+            {
+                if (found == null)
+                {
+                    ClearInteractable();
+                }
+                else
+                {
+                    SetInteractable(found);
+                }
+            }
         }
+    }
+
+    public void UpdateInteractButtonBinding(string interactButtonBinding)
+    {
+        _interactActionBinding = interactButtonBinding;
+        if (Interactable != null)
+        {
+            UpdateHint();
+        }
+    }
+
+    private void SetInteractable(Interactable interactable)
+    {
+        Interactable = interactable;
+        UpdateHint();
+    }
+
+
+    private void UpdateHint()
+    {
+        if (DisplayButtonHints)
+        {
+            if (Interactable == null)
+            {
+                ClearButtonHintEvent.Invoke();
+            }
+            else
+            {
+                string buttonHintTemplate = Interactable.HintTemplate;
+                string buttonHintText = buttonHintTemplate.Replace("[BUTTON]", _interactActionBinding);
+                DisplayButtonHintEvent.Invoke(buttonHintText);
+            }
+        }
+    }
+
+    private void ClearInteractable()
+    {
+        Interactable = null;
+        // Ensures button hint is updated once 
+        // Interactable is not longer able to be interacted with.
+        UpdateHint();
+    }
+
+    private bool ShouldListenForInteractables()
+    {
+        // If Interactor is already carrying a deliverable, then they should
+        // not be able to interact with anything.
+        Carrior carrior = GetComponent<Carrior>();
+        return carrior.CurrentCarryable == null;
     }
 }

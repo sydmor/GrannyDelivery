@@ -68,10 +68,10 @@ public class BullyAI : MonoBehaviour
         anim.SetFloat("turn", smoothTurn);
 
         //debug logging
-        Debug.Log("on Nav: " + agent.isOnNavMesh
-            + " | HasPath: " + agent.hasPath
-            + " | Renaming: " + agent.remainingDistance
-            + " | Vel: " + agent.velocity.magnitude);
+        // Debug.Log("on Nav: " + agent.isOnNavMesh
+        //     + " | HasPath: " + agent.hasPath
+        //     + " | Renaming: " + agent.remainingDistance
+        //     + " | Vel: " + agent.velocity.magnitude);
     }
 
     void SetNextWaypoint()
