@@ -1,0 +1,30 @@
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+
+public class ShopItemUI : MonoBehaviour
+{
+    public TextMeshProUGUI nameText;
+    public TextMeshProUGUI priceText;
+    public Button buyButton;
+
+    private ShopItem itemData;
+    private ShopManager shopManager;
+
+    public void Setup(ShopItem data, ShopManager manager)
+    {
+        itemData = data;
+        shopManager = manager;
+
+        nameText.text = data.itemName;
+        priceText.text = "$" + data.price;
+
+        buyButton.onClick.RemoveAllListeners();
+        buyButton.onClick.AddListener(OnBuyClicked);
+    }
+
+    private void OnBuyClicked()
+    {
+        shopManager.BuyItem(itemData);
+    }
+}

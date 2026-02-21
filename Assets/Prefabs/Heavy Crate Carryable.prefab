@@ -363,8 +363,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c0c38cb5672840fcbfb450fb48fe36d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Name: Crate
-  Hint: Press X to pick up Crate
+  Name: Heavy Crate
+  HintTemplate: Press [BUTTON] to pick up Heavy Crate
 --- !u!114 &1679649542728464636
 MonoBehaviour:
   m_ObjectHideFlags: 0

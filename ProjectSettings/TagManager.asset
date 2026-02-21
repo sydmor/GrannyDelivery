@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - PlayerSpawn
+  - Carryable
+  - Bully
+  - ShopItem
   layers:
   - Default
   - TransparentFX
