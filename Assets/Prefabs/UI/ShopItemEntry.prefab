@@ -51,8 +51,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 728191a50dd9a604bbe18134471c687f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemNameText: {fileID: 7127211777413579746}
+  nameText: {fileID: 7127211777413579746}
   priceText: {fileID: 6863686910383936542}
+  buyButton: {fileID: 4467474795066428444}
 --- !u!1 &2874948273131591524
 GameObject:
   m_ObjectHideFlags: 0

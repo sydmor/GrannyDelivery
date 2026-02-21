@@ -10,6 +10,9 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private Transform itemsContainer;
     [SerializeField] private GameObject itemUIPrefab;
 
+    // Player info (wallet/inventory)
+    [SerializeField] private PlayerWallet playerInventory;
+
     private bool isOpen = false;
 
     private void Start()
@@ -35,7 +38,7 @@ public class ShopManager : MonoBehaviour
             GameObject newItem = Instantiate(itemUIPrefab, itemsContainer);
 
             ShopItemUI ui = newItem.GetComponent<ShopItemUI>();
-            ui.Setup(item);
+            ui.Setup(item, this);
         }
 
         shopCanvasGroup.alpha = 1f;
@@ -87,5 +90,17 @@ public class ShopManager : MonoBehaviour
         Cursor.visible = false;
 
         isOpen = false;
+    }
+
+    public void BuyItem(ShopItem item) {
+        if (playerInventory.SpendMoney(item.price))
+        {
+            Debug.Log("Purchased " + item.itemName);
+            playerInventory.addToInventory(item);
+        }
+        else {
+            // Just here for debugging purposes!
+            Debug.Log("Could not afford " + item.itemName);
+        }
     }
 }

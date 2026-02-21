@@ -1,6 +1,7 @@
 
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -17,6 +18,10 @@ public class PlayerWallet : MonoBehaviour
 
     public int CurrentMoney => currentMoney;
     public event Action<int> OnMoneyChanged;
+
+    // Inventory of items purchased
+    public List<ShopItem> inventory = new List<ShopItem>();
+    private int inventoryCap = 10;
 
     private void Awake()
     {
@@ -47,10 +52,23 @@ public class PlayerWallet : MonoBehaviour
     public bool SpendMoney(int amount)
     {
         if (!CanAfford(amount)) return false;
+
+        // See if the user has space in their bag for a new item
+        if (inventory.Count == inventoryCap) return false;
         currentMoney -= amount;
         Save();
         OnMoneyChanged?.Invoke(currentMoney);
         return true;
+    }
+
+    public void addToInventory(ShopItem item) { 
+        if (inventory.Count == inventoryCap) return;
+        inventory.Add(item);
+
+        // Check to see if item increases inventory size
+        if (item.itemName == "Biggie Bag") {
+            inventoryCap += 10;
+        }
     }
 
     private void Save()
