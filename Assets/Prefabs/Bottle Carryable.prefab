@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3951680947546117223}
   - component: {fileID: 1280407797127378875}
   - component: {fileID: 303313564144657305}
+  - component: {fileID: 7223449292433182618}
   m_Layer: 0
   m_Name: Bottle Carryable
   m_TagString: Untagged
@@ -150,6 +151,23 @@ MonoBehaviour:
     RightHandPlacement: {fileID: 0}
     FeetPlacement: {fileID: 0}
     ForwardRotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &7223449292433182618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241899029939312018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909937bbdc7d24519bba367b8987a6e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  RotationSpeed: 10
+  StabilizeDelay: 0.5
+  VelocityThreshold: 0.05
+  AngularThreshold: 0.05
+  UprightAngleThreshold: 10
 --- !u!1 &395216139230691172
 GameObject:
   m_ObjectHideFlags: 0

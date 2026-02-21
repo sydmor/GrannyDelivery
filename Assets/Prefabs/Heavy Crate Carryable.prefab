@@ -277,6 +277,7 @@ GameObject:
   - component: {fileID: 1679649542728464636}
   - component: {fileID: 3364854680450418139}
   - component: {fileID: 1415571229516475342}
+  - component: {fileID: 8445399577257000630}
   m_Layer: 0
   m_Name: Heavy Crate Carryable
   m_TagString: Carryable
@@ -429,6 +430,23 @@ MonoBehaviour:
   icon: {fileID: 2154981207907645002}
   iconHeight: 29
   followPosition: 1
+--- !u!114 &8445399577257000630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2168826850045709248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909937bbdc7d24519bba367b8987a6e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  RotationSpeed: 10
+  StabilizeDelay: 0.5
+  VelocityThreshold: 0.05
+  AngularThreshold: 0.05
+  UprightAngleThreshold: 10
 --- !u!1 &2949322074015894979
 GameObject:
   m_ObjectHideFlags: 0
