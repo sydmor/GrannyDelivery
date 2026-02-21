@@ -200,6 +200,7 @@ GameObject:
   - component: {fileID: 4888637914741132302}
   - component: {fileID: 1741119811953006180}
   - component: {fileID: 181149325055031483}
+  - component: {fileID: 6621315617709088658}
   m_Layer: 0
   m_Name: Milkshake Carryable
   m_TagString: Untagged
@@ -337,6 +338,23 @@ MonoBehaviour:
     RightHandPlacement: {fileID: 0}
     FeetPlacement: {fileID: 0}
     ForwardRotation: {x: 0, y: 0, z: 0, w: 1}
+--- !u!114 &6621315617709088658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2577620827470876444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909937bbdc7d24519bba367b8987a6e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  RotationSpeed: 10
+  StabilizeDelay: 0.5
+  VelocityThreshold: 0.05
+  AngularThreshold: 0.05
+  UprightAngleThreshold: 10
 --- !u!1 &3544777231743812240
 GameObject:
   m_ObjectHideFlags: 0

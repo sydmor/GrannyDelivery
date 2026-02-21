@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 /*
 This component controls agent behavior through means of a Behavior Tree.
 
@@ -27,9 +28,12 @@ public class Behavior : MonoBehaviour
     private Action _onSuccess;
     private Action _onFailure;
 
+    private PlayerInputMovementHandler _playerInputMovementHandler;
+
     void Awake()
     {
         _blackboard = new Blackboard(this.gameObject);
+        _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
     }
 
     void Update()
@@ -116,6 +120,10 @@ public class Behavior : MonoBehaviour
 
     private void Reset()
     {
+        if (_playerInputMovementHandler)
+        {
+            _playerInputMovementHandler.DisableInput = false;
+        }
         _behaviorTree = null;
         _onFailure = null;
         _onSuccess = null;
