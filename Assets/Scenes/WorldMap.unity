@@ -521,6 +521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingMoney: 0
   persistWithPlayerPrefs: 1
+  inventory: []
 --- !u!4 &47467870
 Transform:
   m_ObjectHideFlags: 0
@@ -5102,6 +5103,7 @@ MonoBehaviour:
   shopTitleText: {fileID: 1716824763}
   itemsContainer: {fileID: 1225285332}
   itemUIPrefab: {fileID: 388983483656889456, guid: de8b1657e2e569a48bb41ad5499ebd45, type: 3}
+  playerInventory: {fileID: 47467869}
 --- !u!1 &980810956
 GameObject:
   m_ObjectHideFlags: 0
@@ -5915,6 +5917,7 @@ MonoBehaviour:
   shopTitleText: {fileID: 0}
   itemsContainer: {fileID: 0}
   itemUIPrefab: {fileID: 0}
+  playerInventory: {fileID: 0}
 --- !u!1001 &1117209972
 PrefabInstance:
   m_ObjectHideFlags: 0
