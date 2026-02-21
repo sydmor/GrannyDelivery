@@ -14,8 +14,6 @@ public class Carryable : MonoBehaviour
     private Collider _collider;
     private NavMeshObstacle _obstacle;
 
-    public bool CanBePickedUp { private set; get; }
-
     public void Awake()
     {
         _rb = GetComponent<Rigidbody>();
@@ -23,12 +21,6 @@ public class Carryable : MonoBehaviour
         _obstacle = GetComponent<NavMeshObstacle>();
         if (CarryPoses == null)
             Debug.Log(name + "does not have any carry poses set!");
-    }
-
-    public void Update()
-    {
-        float tiltAngle = Vector3.Angle(transform.up, Vector3.up);
-        CanBePickedUp = tiltAngle > 1f ? false : true;
     }
 
     // To be invoked when Carrior successfully grabs Carryable
