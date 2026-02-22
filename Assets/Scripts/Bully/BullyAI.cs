@@ -13,21 +13,26 @@ public class BullyAI : MonoBehaviour
     public Transform player;
     public Transform exitPoint;
     public float waypointWaitTime = 2f;
-    public float detectRange = 8f;
+
+    [Header("Intercept Settings")]
     public float catchDist = 2f;
-    public float fallRecoveryTime = 2f;
     public float stopRange = 2f;
     public float brakeDistance = 3f;
+    public int moneyStolen = 10;
 
+    private float fallRecoveryTime = 2f;
     private int currWaypoint = -1;
     private NavMeshAgent agent;
     private Animator anim;
     private float waitTimer = 0f;
+    private FieldOfView fov;
+    private float fleeGracePeriod = 0f;
 
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();
+        fov = GetComponent<FieldOfView>();
 
         agent.updatePosition = false;
         agent.updateRotation = true;
@@ -98,8 +103,8 @@ public class BullyAI : MonoBehaviour
 
         agent.speed = 1.5f;
 
-        //switch to intercept if player gets into the range
-        if (Vector3.Distance(transform.position, player.position) < detectRange)
+        //switch to intercept if player gets into field of view
+        if (fov.canSeePlayer)
         {
             currentState = AIState.Intercept;
             waitTimer = 0; //reset wait time if chasing
@@ -115,19 +120,20 @@ public class BullyAI : MonoBehaviour
 
         float dist = Vector3.Distance(transform.position, player.position);
 
-        // steal the package if he's close enough
+        // steal the money if he's close enough
         if(dist < catchDist)
         {
-            Debug.Log("Stealing package! Switching to Flee.");
+            Debug.Log("Stealing Money! Switching to Flee.");
+            PlayerWallet.Instance.LoseMoney(moneyStolen);
+
             currentState = AIState.Flee;
+            fleeGracePeriod = 2.0f;
             agent.speed = 5.0f;
             agent.SetDestination(exitPoint.position);
         }
-
-        //if player runs off, go back to patrol
-        if(dist > 10f)
+        else if (!fov.canSeePlayer)  //if player runs off, go back to patrol
         {
-            Debug.Log("Player ran off! Back to patrol.");
+            Debug.Log("Player hid! Back to patrol.");
             currentState = AIState.Patrol;
             agent.speed = 1.5f;
             SetNextWaypoint();
@@ -136,6 +142,10 @@ public class BullyAI : MonoBehaviour
 
     void UpdateFlee()
     {
+        if(fleeGracePeriod > 0)
+        {
+            fleeGracePeriod -= Time.deltaTime;
+        }
         //running to exit
         if (agent.destination != exitPoint.position)
         {
@@ -144,7 +154,7 @@ public class BullyAI : MonoBehaviour
         }
         //check if player catches up
         float distToPlayer = Vector3.Distance(transform.position, player.position);
-        if(distToPlayer < 1.5f)
+        if(distToPlayer < 1.5f && fleeGracePeriod <= 0)
         {
             PackageRetrieved();
             return;
