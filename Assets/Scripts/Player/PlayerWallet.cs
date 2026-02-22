@@ -10,7 +10,7 @@ using UnityEngine.InputSystem;
 public class PlayerWallet : MonoBehaviour
 {
     public static PlayerWallet Instance { get; private set; }
-    [SerializeField] private int startingMoney = 0;
+    [SerializeField] private int startingMoney = 50;
     [SerializeField] private bool persistWithPlayerPrefs = true;
 
     private const string SaveKey = "PlayerMoney";
@@ -59,6 +59,15 @@ public class PlayerWallet : MonoBehaviour
         Save();
         OnMoneyChanged?.Invoke(currentMoney);
         return true;
+    }
+
+    //When caught by Bully, Player will lose money
+    public void LoseMoney(int amount)
+    {
+        currentMoney -= amount;
+        if(currentMoney < 0) currentMoney = 0;
+        Save();
+        OnMoneyChanged?.Invoke(currentMoney);
     }
 
     public void addToInventory(ShopItem item) { 
