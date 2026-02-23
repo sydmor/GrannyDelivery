@@ -66,9 +66,15 @@ public class PlayerWallet : MonoBehaviour
         return true;
     }
 
-    public void addToInventory(ShopItem item) { 
+    public void addToInventory(ShopItem item) {
         if (inventory.Count == inventoryCap) return;
         inventory.Add(item);
+
+        // Check for win condition
+        if (item.isDog) {
+            // TODO: Add credit roll here/end game
+            Debug.Log("You win!");
+        }
 
         // Check to see if item increases inventory size
         // Switch statement to check for powerups

@@ -10343,6 +10343,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1871337195}
     m_Modifications:
+    - target: {fileID: 120566338558982863, guid: b7146613193e75845915f831a822de5f, type: 3}
+      propertyPath: inventory.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 120566338558982863, guid: b7146613193e75845915f831a822de5f, type: 3}
+      propertyPath: 'inventory.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: afd67657841187845bb7b32259c5152f, type: 2}
+    - target: {fileID: 120566338558982863, guid: b7146613193e75845915f831a822de5f, type: 3}
+      propertyPath: 'inventory.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 70043c19719236647bc1f0c431ebb8cf, type: 2}
+    - target: {fileID: 120566338558982863, guid: b7146613193e75845915f831a822de5f, type: 3}
+      propertyPath: 'inventory.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ecb1fb16ccea27e4590ea46957ddd499, type: 2}
+    - target: {fileID: 120566338558982863, guid: b7146613193e75845915f831a822de5f, type: 3}
+      propertyPath: 'inventory.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4d6ab80dc675e414cb5cd6a346762383, type: 2}
     - target: {fileID: 1311940137102236884, guid: b7146613193e75845915f831a822de5f, type: 3}
       propertyPath: m_Name
       value: PetShop
