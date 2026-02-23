@@ -22,6 +22,7 @@ public static class ActorBehaviors
     private static SequenceNode LiftCarryableNoMovement()
     {
         SequenceNode liftCarryableSeq = new("LiftCarryableNoMovement");
+        liftCarryableSeq.AddChild(new DisablePlayerMovementInputTask());
         liftCarryableSeq.AddChild(new PickClosestCarryPoseTask());
         liftCarryableSeq.AddChild(new IsCarryableWithinCarriorReachTask());
         liftCarryableSeq.AddChild(new CalcTargetPosAndRotFromCarryPoseTask());

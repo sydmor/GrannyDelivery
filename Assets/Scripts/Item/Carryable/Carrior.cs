@@ -66,7 +66,6 @@ public class Carrior : MonoBehaviour
     private void OnPickupSuccess()
     {
         Debug.Log(gameObject.name + " successfully picked up " + _pendingCarryable.name);
-        CurrentCarryable = _pendingCarryable;
         _pendingCarryable = null;
         CurrentCarryable.OnPickUp(this);
         CurrentCarryable.GetComponent<MinimapFollow>()?.HideIcon();
