@@ -91,7 +91,7 @@ NavMeshProjectSettings:
       m_Flags: 0
   - serializedVersion: 3
     agentTypeID: 1479372276
-    agentRadius: 1.02
+    agentRadius: 0.25
     agentHeight: 6.04
     agentSlope: 1
     agentClimb: 0.1
