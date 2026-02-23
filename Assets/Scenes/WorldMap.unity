@@ -4705,21 +4705,6 @@ MonoBehaviour:
   icon: {fileID: 1616892570}
   iconHeight: 29
   followPosition: 1
---- !u!114 &954754349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 326164993}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1db61e441b024128aa521e935bd4a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  startingMoney: 50
-  persistWithPlayerPrefs: 1
-  inventory: []
 --- !u!1 &957973913
 GameObject:
   m_ObjectHideFlags: 0
@@ -9896,9 +9881,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6887286721454646265, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 954754338}
-    - targetCorrespondingSourceObject: {fileID: 6887286721454646265, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 954754349}
   m_SourcePrefab: {fileID: 100100000, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
 --- !u!1001 &1897900530
 PrefabInstance:
