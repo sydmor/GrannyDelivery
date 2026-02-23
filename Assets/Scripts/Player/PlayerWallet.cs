@@ -3,9 +3,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 public class PlayerWallet : MonoBehaviour
 {
@@ -45,6 +42,13 @@ public class PlayerWallet : MonoBehaviour
     {
         if (amount <= 0) return;
         currentMoney += amount;
+        Save();
+        OnMoneyChanged?.Invoke(currentMoney);
+    }
+
+    public void SetMoney(int amount)
+    {
+        currentMoney = Mathf.Max(0, amount);
         Save();
         OnMoneyChanged?.Invoke(currentMoney);
     }
