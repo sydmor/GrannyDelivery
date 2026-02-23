@@ -42,7 +42,11 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
         );
 
         if (closeEnough)
+        {
+            // Set Carryable on Carrior
+            carrior.CurrentCarryable = carryable;
             return NodeStatus.SUCCESS;
+        }
         else
             return NodeStatus.RUNNING;
     }
