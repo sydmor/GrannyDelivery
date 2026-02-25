@@ -3,14 +3,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 public class PlayerWallet : MonoBehaviour
 {
     public static PlayerWallet Instance { get; private set; }
-    [SerializeField] private int startingMoney = 0;
+    [SerializeField] private int startingMoney = 50;
     [SerializeField] private bool persistWithPlayerPrefs = true;
 
     private const string SaveKey = "PlayerMoney";
@@ -54,6 +51,13 @@ public class PlayerWallet : MonoBehaviour
         OnMoneyChanged?.Invoke(currentMoney);
     }
 
+    public void SetMoney(int amount)
+    {
+        currentMoney = Mathf.Max(0, amount);
+        Save();
+        OnMoneyChanged?.Invoke(currentMoney);
+    }
+
     public bool SpendMoney(int amount)
     {
         if (!CanAfford(amount)) return false;
@@ -66,7 +70,16 @@ public class PlayerWallet : MonoBehaviour
         return true;
     }
 
-    public void addToInventory(ShopItem item) {
+    //When caught by Bully, Player will lose money
+    public void LoseMoney(int amount)
+    {
+        currentMoney -= amount;
+        if(currentMoney < 0) currentMoney = 0;
+        Save();
+        OnMoneyChanged?.Invoke(currentMoney);
+    }
+
+    public void addToInventory(ShopItem item) { 
         if (inventory.Count == inventoryCap) return;
         inventory.Add(item);
 
