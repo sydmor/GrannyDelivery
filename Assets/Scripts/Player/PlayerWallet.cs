@@ -20,6 +20,9 @@ public class PlayerWallet : MonoBehaviour
     public List<ShopItem> inventory = new List<ShopItem>();
     private int inventoryCap = 10;
 
+    // Here so we can boost speed
+    [SerializeField] private PlayerMovementRootMotion playerMovement;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -34,6 +37,8 @@ public class PlayerWallet : MonoBehaviour
             : startingMoney;
 
         OnMoneyChanged?.Invoke(currentMoney);
+
+        // set player
     }
 
     public bool CanAfford(int amount) => amount >= 0 && currentMoney >= amount;
@@ -78,9 +83,27 @@ public class PlayerWallet : MonoBehaviour
         if (inventory.Count == inventoryCap) return;
         inventory.Add(item);
 
+        // Check for win condition
+        if (item.isDog) {
+            // TODO: Add credit roll here/end game
+            Debug.Log("You win!");
+        }
+
         // Check to see if item increases inventory size
-        if (item.itemName == "Biggie Bag") {
-            inventoryCap += 10;
+        // Switch statement to check for powerups
+        switch (item.itemName) {
+            case "Biggie Bag":
+                inventoryCap += 10;
+                Debug.Log("Increasing inventory by 10");
+                break;
+            case "Speedy Soda":
+                playerMovement.ActivateSpeedBoost(1.5f, 30f);
+                Debug.Log("Activating 30 second speed boost");
+                break;
+            case "Super Shoes":
+                playerMovement.SetSpeed(1.5f);
+                Debug.Log("Activating permamnet 1.5 speed boost");
+                break;
         }
     }
 

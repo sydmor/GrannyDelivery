@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c80e2304962b564459de29d9fd3a33a8, type: 3}
-  m_Name: HoverboardItem
+  m_Name: ShoesItem
   m_EditorClassIdentifier: 
-  itemName: Hoverboard
+  itemName: Super Shoes
   price: 20
   item: {fileID: 0}
   description: Provides permanent speed boost.

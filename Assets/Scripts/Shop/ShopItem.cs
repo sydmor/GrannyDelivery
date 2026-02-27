@@ -7,4 +7,5 @@ public class ShopItem : ScriptableObject
     public int price;
     public GameObject item;
     public string description;
+    public bool isDog;
 }

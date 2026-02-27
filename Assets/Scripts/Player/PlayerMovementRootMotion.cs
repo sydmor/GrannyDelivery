@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(PlayerInputMovementHandler))]
 [RequireComponent(typeof(Animator))]
@@ -17,6 +18,10 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
+
+    // Variables used for speed boost
+    private float originalSpeed;
+    private Coroutine speedBoostCoroutine;
 
     void Awake()
     {
@@ -99,5 +104,34 @@ public class PlayerMovementRootMotion : MonoBehaviour
         Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
         Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
         return (camForward * input.y + camRight * input.x).normalized;
+    }
+
+    // Coroutine used for speed boost
+    private IEnumerator SpeedBoostRoutine(float multiplier, float duration)
+    {
+        originalSpeed = rootMovementSpeed;
+
+        rootMovementSpeed *= multiplier;
+
+        yield return new WaitForSeconds(duration);
+
+        rootMovementSpeed = originalSpeed;
+        speedBoostCoroutine = null;
+    }
+
+    public void SetSpeed(float mult) {
+        rootMovementSpeed *= mult;
+    }
+
+    // Item gives speed boost to character - calls this function
+    public void ActivateSpeedBoost(float multiplier, float duration)
+    {
+        // If already boosted, reset timer instead of stacking
+        if (speedBoostCoroutine != null)
+        {
+            StopCoroutine(speedBoostCoroutine);
+        }
+
+        speedBoostCoroutine = StartCoroutine(SpeedBoostRoutine(multiplier, duration));
     }
 }
