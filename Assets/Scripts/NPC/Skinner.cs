@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Skinner : MonoBehaviour
 {
@@ -7,13 +8,15 @@ public class Skinner : MonoBehaviour
         ActivateRandomSkin();
     }
 
+    /// <summary>
+    /// Activate a random skin in the NPC variant prefab.
+    /// </summary>
     void ActivateRandomSkin()
     {
         int childCount = transform.childCount;
 
-        // Collect valid skins (ignore "Root")
-        System.Collections.Generic.List<GameObject> skins =
-            new System.Collections.Generic.List<GameObject>();
+        // collect valid skins in the npc variant but ignore 'Root'
+        List<GameObject> skins = new List<GameObject>();
 
         for (int i = 0; i < childCount; i++)
         {
@@ -26,9 +29,7 @@ public class Skinner : MonoBehaviour
         if (skins.Count == 0)
             return;
 
-        int randomIndex = Random.Range(0, skins.Count);
-
         for (int i = 0; i < skins.Count; i++)
-            skins[i].SetActive(i == randomIndex);
+            skins[i].SetActive(i == Random.Range(0, skins.Count));
     }
 }
