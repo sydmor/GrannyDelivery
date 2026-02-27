@@ -9386,7 +9386,7 @@ PrefabInstance:
     - target: {fileID: 1793351040133122970, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 23800000, guid: 28c729e302efc41a3870024d9c12c920, type: 2}
     - target: {fileID: 5792212061957673434, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.059
@@ -27856,7 +27856,7 @@ PrefabInstance:
     - target: {fileID: 4375094892951499711, guid: e68eb7fa2675d4f058566627657e324e, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 23800000, guid: 3d491f88e47594c538a51b45fca053cf, type: 2}
     - target: {fileID: 4871680176378418934, guid: e68eb7fa2675d4f058566627657e324e, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -36438,7 +36438,7 @@ PrefabInstance:
     - target: {fileID: 4375094892951499711, guid: e68eb7fa2675d4f058566627657e324e, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 23800000, guid: c0eb73e694c764e17b028f7f581e6b4c, type: 2}
     - target: {fileID: 4414904956160797886, guid: e68eb7fa2675d4f058566627657e324e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -42808,7 +42808,7 @@ PrefabInstance:
     - target: {fileID: 8038811071735073642, guid: fbc18e26817ce47559dcf95cc102cc73, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 23800000, guid: c7e047e3987e140afbb4bea8569dd8d8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -57988,7 +57988,7 @@ PrefabInstance:
     - target: {fileID: 1793351040133122970, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 23800000, guid: c2cea827c5a6e4f49a7edc08bb7e8bc9, type: 2}
     - target: {fileID: 2529621581810217233, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -58601,7 +58601,7 @@ PrefabInstance:
     - target: {fileID: 8038811071735073642, guid: fbc18e26817ce47559dcf95cc102cc73, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 23800000, guid: 376417ab27e63466e9f27318635baf33, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
