@@ -122,7 +122,7 @@ public class Behavior : MonoBehaviour
     {
         if (_playerInputMovementHandler)
         {
-            _playerInputMovementHandler.DisableInput = false;
+            _playerInputMovementHandler.EnableInput();
         }
         _behaviorTree = null;
         _onFailure = null;

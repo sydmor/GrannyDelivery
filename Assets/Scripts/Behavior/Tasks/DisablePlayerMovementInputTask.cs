@@ -4,7 +4,7 @@ public class DisablePlayerMovementInputTask : Node
     {
         PlayerInputMovementHandler playerInputMovementHandler = blackboard.Actor.GetComponent<PlayerInputMovementHandler>();
         if (playerInputMovementHandler)
-            playerInputMovementHandler.DisableInput = true;
+            playerInputMovementHandler.DisableInput();
     }
 
     public override NodeStatus Tick(Blackboard blackboard)
