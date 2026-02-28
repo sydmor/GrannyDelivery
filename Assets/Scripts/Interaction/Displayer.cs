@@ -1,16 +1,15 @@
+using System;
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerUIInteractionHandler))]
 public class Displayer : MonoBehaviour
 {
+    public Displayable Displayable;
 
     private PlayerUIInteractionHandler _playerUIInteractionHandler;
 
-    public Displayable Displayable;
-
-    public Vector2 pendingDirection = Vector2.zero;
-    public bool pendingSubmit = false;
-
+    private Vector2 pendingDirection = Vector2.zero;
+    private bool pendingSubmit = false;
+    private bool pendingClose = false;
 
     private float nextAllowedMoveTime = 0f;
     [SerializeField] private float navigateCooldown = 0.3f;
@@ -26,6 +25,7 @@ public class Displayer : MonoBehaviour
     {
         pendingDirection = _playerUIInteractionHandler.Direction;
         pendingSubmit = _playerUIInteractionHandler.Submit;
+        pendingClose = _playerUIInteractionHandler.Close;
     }
 
     void LateUpdate()
@@ -36,7 +36,7 @@ public class Displayer : MonoBehaviour
         {
             if (Time.unscaledTime >= nextAllowedMoveTime)
             {
-                Displayable.Navigate(pendingDirection);
+                Displayable.NavigateEvent.Invoke(pendingDirection);
 
                 nextAllowedMoveTime = Time.unscaledTime + navigateCooldown;
             }
@@ -44,25 +44,25 @@ public class Displayer : MonoBehaviour
 
         if (pendingSubmit)
         {
-            Displayable.Submit();
+            Displayable.SubmitEvent.Invoke();
             _playerUIInteractionHandler.ConsumeSubmit();
+        }
+
+        if (pendingClose)
+        {
+            Displayable.CloseEvent.Invoke();
+            _playerUIInteractionHandler.ConsumeClose();
+            _playerUIInteractionHandler.Disable();
         }
     }
 
     public void Display(Displayable displayable)
     {
-        Debug.Log("THIS IS A TEST");
         Displayable = displayable;
         _playerUIInteractionHandler.Enable();
-        Displayable.Display();
+        Action OnClose = () => _playerUIInteractionHandler.Disable();
+        Displayable.DisplayEvent.Invoke(OnClose);
     }
 
-    public void HideDisplay()
-    {
-        Displayable.gameObject.SetActive(false);
-        Displayable = null;
-
-        _playerUIInteractionHandler.Disable();
-    }
 
 }

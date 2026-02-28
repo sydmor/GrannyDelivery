@@ -55,6 +55,11 @@ public class PlayerUIInteractionHandler : MonoBehaviour
         Close = true;
     }
 
+    public void ConsumeClose()
+    {
+        Close = false;
+    }
+
     public void OnSubmit(InputValue value)
     {
         Debug.Log("Submitted");
