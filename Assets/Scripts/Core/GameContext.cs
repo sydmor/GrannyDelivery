@@ -22,6 +22,7 @@ public class GameContext : MonoBehaviour
         option1.deliverableName = "Fruit Basket";
         option1.icon = SpriteManager.GetSprite("Basket");
         option1.restriction = "None";
+        option1.destination = new Vector3(-90.8f, 0, -67.9f);
 
         option2.time = "2:30";
         option2.rewards = 300;
@@ -29,6 +30,7 @@ public class GameContext : MonoBehaviour
         option2.deliverableName = "Heavy Crate";
         option2.icon = SpriteManager.GetSprite("Box");
         option2.restriction = "Move Slower While Carrying";
+        option2.destination = new Vector3(-127.2f, 0, 88.8f);
 
         option3.time = "3:50";
         option3.rewards = 200;
@@ -36,6 +38,7 @@ public class GameContext : MonoBehaviour
         option3.deliverableName = "Fragile Bottle";
         option3.icon = SpriteManager.GetSprite("Bottle");
         option3.restriction = "Damage If Dropped";
+        option3.destination = new Vector3(49, 0, 31.7f);
 
 
         return new[] { option1, option2, option3 };

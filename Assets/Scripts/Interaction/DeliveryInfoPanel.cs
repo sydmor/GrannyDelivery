@@ -16,6 +16,7 @@ public class DeliveryDetails
     public int rewards;
     public string restriction;
     public string time;
+    public Vector3 destination;
 }
 
 public class DeliveryInfoPanel : MonoBehaviour
@@ -30,8 +31,16 @@ public class DeliveryInfoPanel : MonoBehaviour
     public GameObject MedDifficultyBadge;
     public GameObject HardDifficultyBadge;
 
+    [SerializeField] private Transform playerPin;
+    [SerializeField] private Transform destinationPin;
+
     public void RenderDeliverDetails(DeliveryDetails deliveryDetails)
     {
+        destinationPin.position = new Vector3(
+            deliveryDetails.destination.x,
+            destinationPin.position.y,
+            deliveryDetails.destination.z
+        );
 
         icon.sprite = deliveryDetails.icon;
         deliverableTitle.text = deliveryDetails.deliverableName;
