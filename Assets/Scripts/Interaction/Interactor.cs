@@ -34,6 +34,13 @@ public class Interactor : MonoBehaviour
                 ClearInteractable();
                 carrior.Pickup(carryable);
             }
+
+            DeliveryPopup uiDisplayer = Interactable.GetComponent<DeliveryPopup>();
+
+            if (uiDisplayer != null && CompareTag("Player"))
+            {
+                uiDisplayer.Show();
+            }
         }
     }
 
