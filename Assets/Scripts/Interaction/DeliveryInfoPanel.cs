@@ -26,6 +26,10 @@ public class DeliveryInfoPanel : MonoBehaviour
     public TextMeshProUGUI restrictionText;
     public TextMeshProUGUI timeText;
 
+    public GameObject EasyDifficultyBadge;
+    public GameObject MedDifficultyBadge;
+    public GameObject HardDifficultyBadge;
+
     public void RenderDeliverDetails(DeliveryDetails deliveryDetails)
     {
 
@@ -34,6 +38,32 @@ public class DeliveryInfoPanel : MonoBehaviour
         rewardText.text = "$ " + deliveryDetails.rewards;
         restrictionText.text = deliveryDetails.restriction;
         timeText.text = deliveryDetails.time;
+        RenderDifficultyBadge(deliveryDetails.difficulty);
+    }
+
+    // TODO: Move this to Helper
+    private void RenderDifficultyBadge(Difficulty difficulty)
+    {
+        EasyDifficultyBadge.SetActive(false);
+        MedDifficultyBadge.SetActive(false);
+        HardDifficultyBadge.SetActive(false);
+
+        if (Difficulty.EASY == difficulty)
+        {
+            EasyDifficultyBadge.SetActive(true);
+        }
+        else if (Difficulty.MED == difficulty)
+        {
+            MedDifficultyBadge.SetActive(true);
+        }
+        else if (Difficulty.HARD == difficulty)
+        {
+            HardDifficultyBadge.SetActive(true);
+        }
+        else
+        {
+            Debug.Log("A difficult was not set. Difficulty Badge will not be added");
+        }
     }
 
 }
