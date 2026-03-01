@@ -1,11 +1,21 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class SpriteManager : MonoBehaviour
 {
+    public static SpriteManager Instance { get; private set; }
 
     private Dictionary<string, Sprite> _sprites = new();
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
 
     void Start()
     {

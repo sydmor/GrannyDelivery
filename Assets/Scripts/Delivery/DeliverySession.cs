@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 /*
@@ -14,20 +15,39 @@ public class DeliverySession : MonoBehaviour
         COMPLETED
     }
 
-    public DeliveryStatus Status = DeliveryStatus.IN_PROGRESS;
+    public DeliveryStatus Status = DeliveryStatus.COMPLETED;
+    public DeliveryDetails CurrDelivery { get; private set; }
+
+    public void OnDeliveryStart(DeliveryDetails deliveryDetails)
+    {
+        Status = DeliveryStatus.IN_PROGRESS;
+        CurrDelivery = deliveryDetails;
+    }
 
     public void OnDeliveryCompleted()
     {
-        if (Status == DeliveryStatus.COMPLETED)
-        {
-            return;
-        }
-
+        AddMoneyToPlayerWallet(CurrDelivery.rewards);
+        IncreaseRating(1);
         Status = DeliveryStatus.COMPLETED;
+        CurrDelivery = null;
+    }
 
+
+    private void IncreaseRating(int amount)
+    {
+        // TODO: Implement Rating Increase Here
+    }
+
+    private void DecreaseRating(int amount)
+    {
+
+    }
+
+    private void AddMoneyToPlayerWallet(int rewardAmount)
+    {
         if (PlayerWallet.Instance != null)
         {
-            PlayerWallet.Instance.AddMoney(completionReward);
+            PlayerWallet.Instance.AddMoney(rewardAmount);
         }
         else
         {
