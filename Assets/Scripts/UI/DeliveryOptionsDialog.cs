@@ -1,10 +1,12 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DeliveryOptionsDialog : MonoBehaviour
 {
     [SerializeField] private DeliveryInfoPanel deliveryInfoPanel;
     [SerializeField] private DeliveryOptionCard[] deliveryCards;
+    [SerializeField] private Button submitButton;
 
     [SerializeField] private GameContext _gameContext;
 
@@ -62,8 +64,8 @@ public class DeliveryOptionsDialog : MonoBehaviour
             currIndex += 1;
         }
 
-        currIndex = Mathf.Clamp(currIndex, 0, deliveryCards.Length - 1);
-        //_playerUIInteractionHandler.Disable();
+        // currIndex is clamped between 0 and 3 because elements 0 - 2 are delivery cards and element 3 is submit button
+        currIndex = Mathf.Clamp(currIndex, 0, deliveryCards.Length - 1 + 1);
 
         UpdateSelection();
     }
@@ -88,17 +90,24 @@ public class DeliveryOptionsDialog : MonoBehaviour
             {
                 deliveryCards[i].UpdateOutlineColor("#5E4A86");
             }
+        }
 
+        Animator submitButtonAnim = submitButton.GetComponent<Animator>();
+        if (currIndex == deliveryCards.Length)
+        {
+            submitButtonAnim.SetTrigger("Highlighted");
+        }
+        else
+        {
+            submitButtonAnim.SetTrigger("Normal");
         }
     }
-
 
     private void UpdateActive()
     {
         for (int i = 0; i < deliveryCards.Length; i++)
         {
             bool isActive = i == activeIndex;
-
 
             if (isActive)
             {
@@ -107,6 +116,13 @@ public class DeliveryOptionsDialog : MonoBehaviour
                 deliveryInfoPanel.RenderDeliverDetails(deliveryDetails);
             }
         }
+
+        if (currIndex == deliveryCards.Length)
+        {
+            Close();
+            return;
+        }
+
     }
 
 }

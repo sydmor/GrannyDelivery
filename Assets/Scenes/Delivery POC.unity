@@ -17330,6 +17330,7 @@ MonoBehaviour:
   - {fileID: 494439295}
   - {fileID: 1333139093}
   - {fileID: 705250755}
+  submitButton: {fileID: 2109371129}
   _gameContext: {fileID: 1518061128}
 --- !u!1001 &521958397
 PrefabInstance:
@@ -71056,6 +71057,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6195843650085260398, guid: fb2862f0aabcb4d2096d65a55c73367c, type: 3}
   m_PrefabInstance: {fileID: 2103762019}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2109371129 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6635675487607264642, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
+  m_PrefabInstance: {fileID: 1942781614}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2110544013
 PrefabInstance:
   m_ObjectHideFlags: 0
