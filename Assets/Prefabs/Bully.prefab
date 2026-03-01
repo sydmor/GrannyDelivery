@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.003315
+      value: -18.29
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalPosition.y
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -80.5
+      value: -87.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalRotation.w
@@ -110,7 +110,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 2
   m_Acceleration: 20
   avoidancePriority: 50
   m_AngularSpeed: 500
@@ -145,8 +145,8 @@ MonoBehaviour:
   exitPoint: {fileID: 0}
   waypointWaitTime: 2
   catchDist: 2
-  stopRange: 2
-  brakeDistance: 3
+  stopRange: 3
+  brakeDistance: 5
   moneyStolen: 10
 --- !u!114 &5074408943946405977
 MonoBehaviour:

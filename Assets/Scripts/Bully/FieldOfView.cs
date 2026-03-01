@@ -50,21 +50,23 @@ public class FieldOfView:MonoBehaviour
 
     private void FieldOfViewCheck()
     {
-        //Look for target within the range
+        //Look for target within the range, elevate the origin to chest level to detect cars
+        Vector3 origin = transform.position + Vector3.up * 1f;
         Collider[] rangeChecks = Physics.OverlapSphere(transform.position, radius, targetMask);
 
         if (rangeChecks.Length != 0)
         {
             Transform target = rangeChecks[0].transform;
-            Vector3 directionToTarget = (target.position - transform.position).normalized;
+            Vector3 targetCenter = target.position + Vector3.up * 1f;
+            Vector3 directionToTarget = (targetCenter - origin).normalized;
 
             //check if target is inside the view angle
             if (Vector3.Angle(transform.forward, directionToTarget) < angle / 2)
             {
-                float distanceToTarget = Vector3.Distance(transform.position, target.position);
+                float distanceToTarget = Vector3.Distance(origin, targetCenter);
 
                 //raycast to see if obstacle blocks the view
-                if(!Physics.Raycast(transform.position, directionToTarget, distanceToTarget, obstructionMask))
+                if(!Physics.Raycast(origin, directionToTarget, distanceToTarget, obstructionMask))
                 {
                     canSeePlayer = true;
                 }
@@ -152,9 +154,10 @@ public class FieldOfView:MonoBehaviour
     ViewCastInfo ViewCast(float globalAngle)
     {
         Vector3 dir = DirFromAngle(globalAngle, true);
+        Vector3 origin = transform.position + Vector3.up * 1f;
         RaycastHit hit;
 
-        if(Physics.Raycast(transform.position, dir, out hit, radius, obstructionMask))
+        if(Physics.Raycast(origin, dir, out hit, radius, obstructionMask))
         {
             return new ViewCastInfo(true, hit.point, hit.distance, globalAngle);
         }
