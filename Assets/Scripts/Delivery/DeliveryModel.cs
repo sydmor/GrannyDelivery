@@ -7,7 +7,7 @@ public class DeliveryModel
     public DeliveryItemType ItemType;
     public int RewardAmount;
     public Difficulty Difficulty;
-    public float InitialTimeLimit;
+    public int InitialTimeLimit;
     public float TimeRemaining;
     public float CompletionTime;
 }

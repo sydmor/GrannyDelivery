@@ -31,17 +31,29 @@ public class DeliveryZone : MonoBehaviour
         Carryable carryable = other.GetComponent<Carryable>();
         if (carryable != null)
         {
+            GameContext.Instance.DeliveryService.CompleteDelivery();
             DeliveryCompletedEvent?.Invoke();
         }
     }
 
-    public void SetAsDeliveryLocation()
+    public void Enable()
     {
-        _fullmapIcon.transform.localPosition = new Vector3(transform.position.x, 0, transform.position.z);
+        gameObject.SetActive(true);
+    }
+
+    public void Disable()
+    {
+        gameObject.SetActive(false);
+    }
+
+    public void DisplayMapMarkers()
+    {
+        _fullmapIcon.transform.position = new Vector3(
+            transform.position.x, _fullmapIcon.transform.position.y, transform.position.z);
         _fullmapIcon.gameObject.SetActive(true);
     }
 
-    public void UnsetAsDeliveryLocation()
+    public void HideMapMarkers()
     {
         _fullmapIcon.gameObject.SetActive(false);
     }

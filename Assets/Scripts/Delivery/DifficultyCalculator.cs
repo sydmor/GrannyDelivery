@@ -21,22 +21,6 @@ public class DifficultyCalculator
         return score;
     }
 
-    public Difficulty AssessDifficulty(float score)
-    {
-        // if (score < _mediumThreshold)
-        // {
-        //     return Difficulty.EASY;
-        // }
-        // else if (score >= _mediumThreshold && score < _hardThreshold)
-        // {
-        //     return Difficulty.MED;
-        // }
-        // else
-        // {
-            return Difficulty.HARD;
-        // }
-    }
-
     private float GetDifficultyScoreForDeliveryItem(DeliveryItemType deliveryItemType)
     {
         if (deliveryItemType == DeliveryItemType.Box)
@@ -64,6 +48,6 @@ public class DifficultyCalculator
 
     private float GetDifficultyScoreForDistance(float distance)
     {
-        return _distanceDifficultyScaleFactor * _distanceDifficultyScaleFactor;
+        return distance * _distanceDifficultyScaleFactor;
     }
 }

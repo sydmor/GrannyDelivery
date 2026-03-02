@@ -25,12 +25,12 @@ public class DeliveryGenerator
 
         float distance = CalculateDistanceForDelivery(deliveryZone);
         float difficultyScore = _difficultyCalc.CalculateDifficulty(deliveryItemType, distance);
-        //float timeLimit = CalculateTimeLimit(distance, deliveryItemType, difficultyScore);
+        int timeLimit = CreateTimeLimit(distance);
         int reward = _rewardCalc.CalculateReward(difficultyScore);
 
         deliveryModel.ItemType = deliveryItemType;
         deliveryModel.DeliveryLocation = deliveryZone;
-        //deliveryModel.InitialTimeLimit = timeLimit;
+        deliveryModel.InitialTimeLimit = timeLimit;
         deliveryModel.RewardAmount = reward;
         deliveryModel.Difficulty = difficulty;
         return deliveryModel;
@@ -40,15 +40,17 @@ public class DeliveryGenerator
     {
         Vector3 startPos = _deliveryItemSpawner.GetClosestSpawnPosition();
         Vector3 endPos = deliveryZone.transform.position;
-        
+
         return NavMeshUtils.CalculatePathLength(startPos, endPos);
     }
 
-    private float CreateTimeLimit(float distance)
+    private int CreateTimeLimit(float distance)
     {
         float playerBaseSpeed = _player.GetComponent<PlayerMovementRootMotion>().BaseRootMovementSpeed;
-        float expectedTime = distance / playerBaseSpeed * 2;
-        return 0;
+        float expectedTime = distance / playerBaseSpeed * 2f;
+        expectedTime = Mathf.Ceil(expectedTime / 10f) * 10f;
+
+        return (int)expectedTime;
     }
 
 

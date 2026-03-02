@@ -19,7 +19,7 @@ public class DeliveryOptionCard : MonoBehaviour
         icon.sprite = deliveryHelper.GetDeliveryItemSprite(delivery.ItemType);
         deliverableTitle.text = deliveryHelper.GetDeliveryItemName(delivery.ItemType);
         rewardText.text = "$ " + delivery.RewardAmount;
-        timeText.text = delivery.InitialTimeLimit.ToString();
+        timeText.text = TimeUtils.FormatTimer(delivery.InitialTimeLimit);
         RenderDifficultyBadge(delivery.Difficulty);
     }
 

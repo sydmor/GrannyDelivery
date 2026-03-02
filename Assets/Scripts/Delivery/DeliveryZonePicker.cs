@@ -4,7 +4,7 @@ public class DeliveryZonePicker : MonoBehaviour
 {
 
     public static DeliveryZonePicker Instance;
-    private DeliveryZone[] _deliveryZones;
+    [SerializeField] private DeliveryZone[] _deliveryZones;
 
     void Awake()
     {
@@ -16,8 +16,6 @@ public class DeliveryZonePicker : MonoBehaviour
         {
             Instance = this;
         }
-
-        _deliveryZones = FindObjectsByType<DeliveryZone>(FindObjectsSortMode.None);
     }
 
     public DeliveryZone PickRandomDeliveryZone()

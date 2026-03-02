@@ -19,13 +19,19 @@ public static class NavMeshUtils
         if (!NavMesh.SamplePosition(endPos, out NavMeshHit endHit, offset, NavMesh.AllAreas))
             return Mathf.Infinity;
 
+        NavMeshQueryFilter filter = new NavMeshQueryFilter
+        {
+            agentTypeID = 0,
+            areaMask = NavMesh.AllAreas
+        };
+
         NavMeshPath path = new NavMeshPath();
-        NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, path);
+        NavMesh.CalculatePath(startHit.position, endHit.position, filter, path);
 
         if (!NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, path))
             return Mathf.Infinity;
 
-        if (path.status != NavMeshPathStatus.PathComplete)
+        if (path.status == NavMeshPathStatus.PathInvalid)
             return Mathf.Infinity;
 
         float distance = 0;

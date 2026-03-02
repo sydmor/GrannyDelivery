@@ -13,12 +13,14 @@ public class DeliverySession
     {
         _currentDelivery = deliveryModel;
         _currentDelivery.Status = DeliveryStatus.IN_PROGRESS;
+        _currentDelivery.DeliveryLocation.Enable();
     }
 
     public DeliveryModel Complete()
     {
         _currentDelivery.Status = DeliveryStatus.COMPLETED;
         DeliveryModel completedDelivery = _currentDelivery;
+        _currentDelivery.DeliveryLocation.Disable();
         Clear();
         return completedDelivery;
     }
@@ -27,6 +29,7 @@ public class DeliverySession
     {
         _currentDelivery.Status = DeliveryStatus.CANCELLED;
         DeliveryModel cancelledDelivery = _currentDelivery;
+        _currentDelivery.DeliveryLocation.Disable();
         Clear();
         return cancelledDelivery;
     }

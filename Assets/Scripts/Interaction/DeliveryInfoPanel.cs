@@ -43,7 +43,7 @@ public class DeliveryInfoPanel : MonoBehaviour
         deliverableTitle.text = _deliveryHelper.GetDeliveryItemName(delivery.ItemType);
         rewardText.text = "$ " + delivery.RewardAmount;
         restrictionText.text = _deliveryHelper.GetDeliveryItemRestrictionText(delivery.ItemType);
-        timeText.text = delivery.InitialTimeLimit.ToString();
+        timeText.text = TimeUtils.FormatTimer(delivery.InitialTimeLimit);
         RenderDifficultyBadge(delivery.Difficulty);
     }
 
