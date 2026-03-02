@@ -8,6 +8,9 @@ public class DeliveryZone : MonoBehaviour
 
     public UnityEvent DeliveryCompletedEvent;
 
+    private MinimapFollow _minimapIcon;
+    [SerializeField] private GameObject _fullmapIcon;
+
     void Awake()
     {
         Rigidbody rb = GetComponent<Rigidbody>();
@@ -21,6 +24,7 @@ public class DeliveryZone : MonoBehaviour
         rb.useGravity = false;
     }
 
+
     void OnTriggerEnter(Collider other)
     {
         // If carryable is placed in delivery zone, then emit DeliveryCompletedEvent
@@ -29,5 +33,16 @@ public class DeliveryZone : MonoBehaviour
         {
             DeliveryCompletedEvent?.Invoke();
         }
+    }
+
+    public void SetAsDeliveryLocation()
+    {
+        _fullmapIcon.transform.localPosition = new Vector3(transform.position.x, 0, transform.position.z);
+        _fullmapIcon.gameObject.SetActive(true);
+    }
+
+    public void UnsetAsDeliveryLocation()
+    {
+        _fullmapIcon.gameObject.SetActive(false);
     }
 }

@@ -2,15 +2,36 @@ using UnityEngine;
 
 public class GameContext : MonoBehaviour
 {
+    public static GameContext Instance;
+    [SerializeField] public SpriteManager SpriteManager { get; private set; }
+    [SerializeField] public DeliveryService DeliveryService { get; private set; }
+    [SerializeField] public DeliveryHelper DeliveryHelper { get; private set; }
+    [SerializeField] public TimerService TimerService { get; private set; }
 
-    public SpriteManager SpriteManager { get; private set; }
 
     void Awake()
     {
-        SpriteManager = FindFirstObjectByType<SpriteManager>();
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        SpriteManager = GetComponentInChildren<SpriteManager>();
+        if (SpriteManager == null)
+            Debug.LogError("SpriteManager was not found.  Be sure there is a SpriteManager in scene.");
+        DeliveryService = GetComponentInChildren<DeliveryService>();
+        if (DeliveryService == null)
+            Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in scene.");
+        TimerService = GetComponentInChildren<TimerService>();
+        if (TimerService == null)
+            Debug.LogError("TimerService was not found.  Be sure there is a TimerService in scene.");
+
+        DeliveryHelper = new DeliveryHelper(SpriteManager);
     }
 
-    public DeliveryDetails[] GetCurrentDeliveryOptions()
+        public DeliveryDetails[] GetCurrentDeliveryOptions()
     {
         DeliveryDetails option1 = new();
         DeliveryDetails option2 = new();

@@ -5,53 +5,43 @@ using UnityEngine;
 DeliverySession class is responsible for managing the lifecycle of the 
 current delivery.  
 */
-public class DeliverySession : MonoBehaviour
+public class DeliverySession
 {
-    [SerializeField] private int completionReward = 10;
+    private DeliveryModel _currentDelivery;
 
-    public enum DeliveryStatus
+    public void Start(DeliveryModel deliveryModel)
     {
-        IN_PROGRESS,
-        COMPLETED
+        _currentDelivery = deliveryModel;
+        _currentDelivery.Status = DeliveryStatus.IN_PROGRESS;
     }
 
-    public DeliveryStatus Status = DeliveryStatus.COMPLETED;
-    public DeliveryDetails CurrDelivery { get; private set; }
-
-    public void OnDeliveryStart(DeliveryDetails deliveryDetails)
+    public DeliveryModel Complete()
     {
-        Status = DeliveryStatus.IN_PROGRESS;
-        CurrDelivery = deliveryDetails;
+        _currentDelivery.Status = DeliveryStatus.COMPLETED;
+        DeliveryModel completedDelivery = _currentDelivery;
+        Clear();
+        return completedDelivery;
     }
 
-    public void OnDeliveryCompleted()
+    public DeliveryModel Cancel()
     {
-        AddMoneyToPlayerWallet(CurrDelivery.rewards);
-        IncreaseRating(1);
-        Status = DeliveryStatus.COMPLETED;
-        CurrDelivery = null;
+        _currentDelivery.Status = DeliveryStatus.CANCELLED;
+        DeliveryModel cancelledDelivery = _currentDelivery;
+        Clear();
+        return cancelledDelivery;
     }
 
-
-    private void IncreaseRating(int amount)
+    public DeliveryStatus GetStatus()
     {
-        // TODO: Implement Rating Increase Here
-    }
-
-    private void DecreaseRating(int amount)
-    {
-
-    }
-
-    private void AddMoneyToPlayerWallet(int rewardAmount)
-    {
-        if (PlayerWallet.Instance != null)
+        if (_currentDelivery == null)
         {
-            PlayerWallet.Instance.AddMoney(rewardAmount);
+            return DeliveryStatus.NOT_STARTED;
         }
-        else
-        {
-            Debug.LogWarning("Delivery completed, but PlayerWallet.Instance was not found.");
-        }
+        return _currentDelivery.Status;
+    }
+
+    private void Clear()
+    {
+        _currentDelivery = null;
     }
 }

@@ -9,12 +9,25 @@ public static class NavMeshUtils
     /// <param name="startPos">The starting position the agent will be moving from</param>
     /// <param name="endPos">The ending position the agent will be moving to</param>
     /// <returns>The distance between the startPos and endPos on the NavMesh</returns>
-    public static float CalculatePathLength(Vector3 startPos, Vector3 endPos)
+    public static float CalculatePathLength(Vector3 startPos, Vector3 endPos, float offset = 10f)
     {
+        // Snap start to NavMesh
+        if (!NavMesh.SamplePosition(startPos, out NavMeshHit startHit, offset, NavMesh.AllAreas))
+            return Mathf.Infinity;
+
+        // Snap end to NavMesh
+        if (!NavMesh.SamplePosition(endPos, out NavMeshHit endHit, offset, NavMesh.AllAreas))
+            return Mathf.Infinity;
+
         NavMeshPath path = new NavMeshPath();
-        NavMesh.CalculatePath(startPos, endPos, NavMesh.AllAreas, path);
- 
- 
+        NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, path);
+
+        if (!NavMesh.CalculatePath(startHit.position, endHit.position, NavMesh.AllAreas, path))
+            return Mathf.Infinity;
+
+        if (path.status != NavMeshPathStatus.PathComplete)
+            return Mathf.Infinity;
+
         float distance = 0;
         for (int i = 1; i < path.corners.Length; ++i)
         {

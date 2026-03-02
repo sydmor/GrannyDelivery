@@ -23,8 +23,12 @@ public class PlayerMovementRootMotion : MonoBehaviour
     private float originalSpeed;
     private Coroutine speedBoostCoroutine;
 
+    // Do not change this to change character speed.  It is used to determine appropriate time length for delivery.
+    public float BaseRootMovementSpeed { get; private set; }
+
     void Awake()
     {
+        BaseRootMovementSpeed = rootMovementSpeed;
         _anim = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
         _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
@@ -119,7 +123,8 @@ public class PlayerMovementRootMotion : MonoBehaviour
         speedBoostCoroutine = null;
     }
 
-    public void SetSpeed(float mult) {
+    public void SetSpeed(float mult)
+    {
         rootMovementSpeed *= mult;
     }
 

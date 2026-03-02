@@ -13,12 +13,14 @@ public class DeliveryOptionCard : MonoBehaviour
     [SerializeField] private GameObject MedDifficultyBadge;
     [SerializeField] private GameObject HardDifficultyBadge;
 
-    public void RenderDeliveryCard(DeliveryDetails deliveryDetails)
+    public void RenderDeliveryCard(DeliveryModel delivery)
     {
-        icon.sprite = deliveryDetails.icon;
-        deliverableTitle.text = deliveryDetails.deliverableName;
-        rewardText.text = "$ " + deliveryDetails.rewards;
-        timeText.text = deliveryDetails.time;
+        DeliveryHelper deliveryHelper = GameContext.Instance.DeliveryHelper;
+        icon.sprite = deliveryHelper.GetDeliveryItemSprite(delivery.ItemType);
+        deliverableTitle.text = deliveryHelper.GetDeliveryItemName(delivery.ItemType);
+        rewardText.text = "$ " + delivery.RewardAmount;
+        timeText.text = delivery.InitialTimeLimit.ToString();
+        RenderDifficultyBadge(delivery.Difficulty);
     }
 
     public void UpdateOutlineColor(string hex)

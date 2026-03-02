@@ -3,10 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum Difficulty
-{
-    EASY, MED, HARD
-}
 
 public class DeliveryDetails
 {
@@ -34,23 +30,23 @@ public class DeliveryInfoPanel : MonoBehaviour
     [SerializeField] private Transform playerPin;
     [SerializeField] private Transform destinationPin;
 
-    public void RenderDeliverDetails(DeliveryDetails deliveryDetails)
+    public void RenderDeliverDetails(DeliveryModel delivery)
     {
+        DeliveryHelper _deliveryHelper = GameContext.Instance.DeliveryHelper;
         destinationPin.position = new Vector3(
-            deliveryDetails.destination.x,
+            delivery.DeliveryLocation.transform.position.x,
             destinationPin.position.y,
-            deliveryDetails.destination.z
+            delivery.DeliveryLocation.transform.position.z
         );
 
-        icon.sprite = deliveryDetails.icon;
-        deliverableTitle.text = deliveryDetails.deliverableName;
-        rewardText.text = "$ " + deliveryDetails.rewards;
-        restrictionText.text = deliveryDetails.restriction;
-        timeText.text = deliveryDetails.time;
-        RenderDifficultyBadge(deliveryDetails.difficulty);
+        icon.sprite = _deliveryHelper.GetDeliveryItemSprite(delivery.ItemType);
+        deliverableTitle.text = _deliveryHelper.GetDeliveryItemName(delivery.ItemType);
+        rewardText.text = "$ " + delivery.RewardAmount;
+        restrictionText.text = _deliveryHelper.GetDeliveryItemRestrictionText(delivery.ItemType);
+        timeText.text = delivery.InitialTimeLimit.ToString();
+        RenderDifficultyBadge(delivery.Difficulty);
     }
 
-    // TODO: Move this to Helper
     private void RenderDifficultyBadge(Difficulty difficulty)
     {
         EasyDifficultyBadge.SetActive(false);
