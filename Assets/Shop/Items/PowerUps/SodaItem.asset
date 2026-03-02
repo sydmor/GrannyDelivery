@@ -16,3 +16,12 @@ MonoBehaviour:
   price: 5
   item: {fileID: 129530, guid: 94ee31a3d58997f4788e26bcab5a03dc, type: 3}
   description: Provides temporary speed boost.
+  isDog: 0
+  addToHotbar: 1
+  stackable: 1
+  maxStack: 99
+  effectType: 1
+  effectMagnitude: 1.5
+  effectDurationSeconds: 30
+  inventoryCapacityBonus: 0
+  useAnimationTrigger: drink

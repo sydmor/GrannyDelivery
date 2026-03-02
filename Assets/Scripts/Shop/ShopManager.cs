@@ -93,10 +93,9 @@ public class ShopManager : MonoBehaviour
     }
 
     public void BuyItem(ShopItem item) {
-        if (playerInventory.SpendMoney(item.price))
+        if (playerInventory.TryPurchaseItem(item))
         {
             Debug.Log("Purchased " + item.itemName);
-            playerInventory.addToInventory(item);
         }
         else {
             // Just here for debugging purposes!

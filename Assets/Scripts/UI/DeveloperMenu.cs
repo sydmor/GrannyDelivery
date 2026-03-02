@@ -10,16 +10,19 @@ public class DeveloperMenu : MonoBehaviour
     [SerializeField] private GameObject menuRoot;
     [SerializeField] private TMP_InputField moneyInputField;
     [SerializeField] private TextMeshProUGUI statusText;
+    [SerializeField] private TextMeshProUGUI speedText;
 
     [Header("Behavior")]
     [SerializeField] private bool pauseGameWhenOpen = false;
 
     private PlayerWallet wallet;
+    private PlayerMovementRootMotion playerMovement;
     private bool isOpen;
 
     private void Awake()
     {
         wallet = PlayerWallet.Instance != null ? PlayerWallet.Instance : FindFirstObjectByType<PlayerWallet>();
+        playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
 
         if (menuRoot != null)
         {
@@ -32,6 +35,11 @@ public class DeveloperMenu : MonoBehaviour
         if (WasTogglePressed())
         {
             ToggleMenu();
+        }
+
+        if (isOpen)
+        {
+            RefreshSpeedDisplay();
         }
     }
 
@@ -52,6 +60,7 @@ public class DeveloperMenu : MonoBehaviour
         if (isOpen)
         {
             PrepopulateMoneyInput();
+            RefreshSpeedDisplay();
             SetStatus(string.Empty);
         }
     }
@@ -86,12 +95,52 @@ public class DeveloperMenu : MonoBehaviour
         SetStatus($"Money set to ${wallet.CurrentMoney}");
     }
 
+    public void ResetPowerupEffects()
+    {
+        if (playerMovement == null)
+        {
+            playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
+        }
+
+        if (playerMovement == null)
+        {
+            SetStatus("Player movement was not found.");
+            RefreshSpeedDisplay();
+            return;
+        }
+
+        playerMovement.ResetPowerupEffects();
+        RefreshSpeedDisplay();
+        SetStatus("Cleared active powerup effects and reset player speed.");
+    }
+
     private void PrepopulateMoneyInput()
     {
         if (wallet != null && moneyInputField != null)
         {
             moneyInputField.text = wallet.CurrentMoney.ToString();
         }
+    }
+
+    private void RefreshSpeedDisplay()
+    {
+        if (speedText == null)
+        {
+            return;
+        }
+
+        if (playerMovement == null)
+        {
+            playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
+        }
+
+        if (playerMovement == null)
+        {
+            speedText.text = "Speed: N/A";
+            return;
+        }
+
+        speedText.text = $"Speed: {playerMovement.CurrentSpeed:0.00} (Base: {playerMovement.BaseSpeed:0.00})";
     }
 
     private void SetStatus(string message)
