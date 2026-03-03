@@ -55,6 +55,10 @@ public class TimerModel
     }
 }
 
+public static class TimerKeys
+{
+    public readonly static string DELIVERY = "DELIVERY";
+}
 
 
 public class TimerService : MonoBehaviour
@@ -100,6 +104,19 @@ public class TimerService : MonoBehaviour
         if (_timers.ContainsKey(timerId))
         {
             _timers.Remove(timerId);
+        }
+    }
+
+    public float GetRemainingTime(string timerId)
+    {
+        TimerModel timerModel = _timers[timerId];
+        if (_timers.ContainsKey(timerId))
+        {
+            return timerModel.RemainingTime;
+        }
+        else
+        {
+            return float.PositiveInfinity;
         }
     }
 

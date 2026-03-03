@@ -2,42 +2,40 @@ using UnityEngine;
 
 public class DifficultyCalculator
 {
-    public float MediumThreshold = 4;
-    public float HardThreshold = 8;
+    public float _easyDifficultyWeight = 1;
+    public float _mediumDifficultyWeight = 2;
+    public float _hardDifficultyWeight = 3;
 
-    private float _heavyCrateDifficultyWeight = 3f;
-    private float _bottleDifficultyWeight = 3f;
-    private float _iceCreamDifficultyWeight = 1.5f;
-    private float _basketDifficultyWeight = 1f;
+    private float _heavyCrateWeight = 2.5f;
+    private float _bottleWeight = 2f;
+    private float _iceCreamWeight = 1.5f;
+    private float _basketWeight = 1.0f;
 
-    private float _distanceDifficultyScaleFactor = 0.1f;
-
-
-    public float CalculateDifficulty(DeliveryItemType itemType, float distance)
+    public float CalculateDifficultyScore(DeliveryItemType itemType, Difficulty difficulty)
     {
         float score = 0f;
-        score += GetDifficultyScoreForDeliveryItem(itemType);
-        score += GetDifficultyScoreForDistance(distance);
+        score += AddDifficultyScoreForDeliveryItem(itemType);
+        score += AddDifficultyScoreForDifficulty(difficulty);
         return score;
     }
 
-    private float GetDifficultyScoreForDeliveryItem(DeliveryItemType deliveryItemType)
+    private float AddDifficultyScoreForDeliveryItem(DeliveryItemType deliveryItemType)
     {
         if (deliveryItemType == DeliveryItemType.Box)
         {
-            return _heavyCrateDifficultyWeight;
+            return _heavyCrateWeight;
         }
         else if (deliveryItemType == DeliveryItemType.Bottle)
         {
-            return _bottleDifficultyWeight;
+            return _bottleWeight;
         }
         else if (deliveryItemType == DeliveryItemType.Basket)
         {
-            return _iceCreamDifficultyWeight;
+            return _iceCreamWeight;
         }
         else if (deliveryItemType == DeliveryItemType.IceCream)
         {
-            return _basketDifficultyWeight;
+            return _basketWeight;
         }
         else
         {
@@ -46,8 +44,25 @@ public class DifficultyCalculator
         }
     }
 
-    private float GetDifficultyScoreForDistance(float distance)
+    private float AddDifficultyScoreForDifficulty(Difficulty difficulty)
     {
-        return distance * _distanceDifficultyScaleFactor;
+        if (difficulty == Difficulty.EASY)
+        {
+            return _easyDifficultyWeight;
+        }
+        else if (difficulty == Difficulty.MED)
+        {
+            return _mediumDifficultyWeight;
+        }
+        else if (difficulty == Difficulty.HARD)
+        {
+            return _hardDifficultyWeight;
+        }
+        else
+        {
+            Debug.Log("The following Delivery Item has not been assigned a weight.  Defaulting to 1.  " + difficulty);
+            return 1f;
+        }
     }
+
 }

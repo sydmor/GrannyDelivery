@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,33 +9,32 @@ public class DeliveryOptionsDialog : MonoBehaviour
     [SerializeField] private DeliveryOptionCard[] deliveryCards;
     [SerializeField] private Button submitButton;
 
-    [SerializeField] private GameContext _gameContext;
+    private DeliveryService _deliveryService;
 
     private int currIndex = 0;
     private int activeIndex = 0;
     private bool isShowing = false;
+    private DeliveryModel _displayedDelivery;
 
     private Action _onClose;
-
-    void Awake()
-    {
-        if (!deliveryInfoPanel)
-            Debug.Log("A DeliveryInfoPanel has not been assigned to " + name);
-    }
 
     public void Display(Action onClose)
     {
         _onClose = onClose;
         if (isShowing) return;
 
-        for (int i = 0; i < deliveryCards.Length; i++)
-        {
-            DeliveryDetails deliveryDetails = _gameContext.GetCurrentDeliveryOptions()[i];
-            deliveryCards[i].RenderDeliveryCard(deliveryDetails);
-        }
+        GameContext gameContext = GameContext.Instance;
+        _deliveryService = gameContext.DeliveryService;
+        List<DeliveryModel> options = _deliveryService.GetOptionsForNextDelivery();
 
+        for (int i = 0; i < options.Count; i++)
+        {
+            DeliveryModel option = options[i];
+            deliveryCards[i].RenderDeliveryCard(options[i]);
+        }
         deliveryCards[0].UpdateOutlineColor("#ffffff");
-        deliveryInfoPanel.RenderDeliverDetails(_gameContext.GetCurrentDeliveryOptions()[0]);
+        _displayedDelivery = options[0];
+        deliveryInfoPanel.RenderDeliverDetails(_displayedDelivery);
 
         isShowing = true;
 
@@ -105,21 +105,30 @@ public class DeliveryOptionsDialog : MonoBehaviour
 
     private void UpdateActive()
     {
+
+        List<DeliveryModel> options = _deliveryService.GetOptionsForNextDelivery();
+
         for (int i = 0; i < deliveryCards.Length; i++)
         {
             bool isActive = i == activeIndex;
+            DeliveryModel option = options[i];
 
             if (isActive)
             {
-                // TODO: Render Minimap Markers
-                DeliveryDetails deliveryDetails = _gameContext.GetCurrentDeliveryOptions()[i];
-                deliveryInfoPanel.RenderDeliverDetails(deliveryDetails);
+                _displayedDelivery = option;
+                option.DeliveryLocation.DisplayMapMarkers();
+                deliveryInfoPanel.RenderDeliverDetails(option);
+            }
+            else
+            {
+                option.DeliveryLocation.HideMapMarkers();
             }
         }
 
         if (currIndex == deliveryCards.Length)
         {
             Close();
+            GameContext.Instance.DeliveryService.StartDelivery(_displayedDelivery);
             return;
         }
 

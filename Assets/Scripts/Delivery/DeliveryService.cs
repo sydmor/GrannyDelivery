@@ -4,14 +4,11 @@ using UnityEngine;
 
 public class DeliveryService : MonoBehaviour
 {
-    public static DeliveryService Instance;
-    private RatingService _ratingService;
-    private PlayerWallet _playerWallet;
-    private DeliveryGenerator _deliveryGenerator;
+    private static DeliveryService Instance;
 
     [SerializeField] private DeliveryZonePicker _deliveryZonePicker;
     [SerializeField] private DeliveryItemSpawner _deliveryItemSpawner;
-
+    private DeliveryGenerator _deliveryGenerator;
 
     private readonly DeliverySession _currentSession = new();
     private readonly List<DeliveryModel> _deliveryOptions = new();
@@ -26,12 +23,8 @@ public class DeliveryService : MonoBehaviour
         else
         {
             Instance = this;
-
-            _ratingService = RatingService.Instance;
-            _playerWallet = PlayerWallet.Instance;
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             _deliveryGenerator = new(_deliveryZonePicker, _deliveryItemSpawner, player);
-            // _deliveryItemSpawner = DeliveryItemSpawner.Instance;
         }
     }
 
@@ -48,8 +41,8 @@ public class DeliveryService : MonoBehaviour
     {
         RefreshDeliveryOptions();
         _deliveryItemSpawner.Spawn(delivery.ItemType);
+        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit);
         _currentSession.Start(delivery);
-
     }
 
     public DeliveryStatus GetCurrentDeliveryStatus()
@@ -59,15 +52,17 @@ public class DeliveryService : MonoBehaviour
 
     public void CancelDelivery()
     {
+        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
         DeliveryModel cancelledDelivery = _currentSession.Cancel();
-        _ratingService.DecreaseRating(1);
+        GameContext.Instance.RatingService.DecreaseRating(1);
     }
 
     public void CompleteDelivery()
     {
+        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
         DeliveryModel completedDelivery = _currentSession.Complete();
-        _ratingService.IncreaseRating(1);
-        _playerWallet.AddMoney(completedDelivery.RewardAmount);
+        GameContext.Instance.RatingService.IncreaseRating(1);
+        GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
     }
 
     public void RefreshDeliveryOptions()

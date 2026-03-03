@@ -4,7 +4,17 @@ public static class TimeUtils
     {
         int minutes = seconds / 60;
         int secs = seconds % 60;
-        string secsString = (secs == 0) ? "00" : secs.ToString();
+        string secsString = FormatSecondsPart(secs);
         return "" + minutes + ":" + secsString;
+    }
+
+    private static string FormatSecondsPart(int seconds)
+    {
+        if (seconds >= 10)
+            return seconds.ToString();
+        else if (seconds > 0)
+            return "0" + seconds.ToString();
+        else
+            return "00";
     }
 }

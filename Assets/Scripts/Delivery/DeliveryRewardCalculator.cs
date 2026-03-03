@@ -1,11 +1,32 @@
 using System;
+using UnityEngine;
 
 public class DeliveryRewardCalculator
 {
-    private float _difficultyToRewardScaler = 5f;
+    private float _easyDifficultyScale = 1f;
+    private float _medDifficultyScale = 2f;
+    private float _hardDifficultyScale = 3f;
 
-    public int CalculateReward(float difficultyScore)
+    public int CalculateReward(float difficultyScore, Difficulty difficulty)
     {
-        return (int)Math.Floor(_difficultyToRewardScaler * difficultyScore);
+        float scale = 1f;
+        if (difficulty == Difficulty.EASY)
+        {
+            scale = _easyDifficultyScale;
+        }
+        else if (difficulty == Difficulty.MED)
+        {
+            scale = _medDifficultyScale;
+        }
+        else if (difficulty == Difficulty.HARD)
+        {
+            scale = _hardDifficultyScale;
+        }
+        else
+        {
+            Debug.Log("The following Delivery Item has not been assigned a weight.  Defaulting to 1.  " + difficulty);
+        }
+
+        return (int)Math.Floor(scale * difficultyScore);
     }
 }
