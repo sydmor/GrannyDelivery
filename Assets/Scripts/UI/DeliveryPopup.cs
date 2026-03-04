@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Obsolete("Please use DialogManager.DisplayDeliveryConfirmationDialog instead.")]
 public class DeliveryPopup : MonoBehaviour
 {
     [SerializeField] private GameObject popupCanvas;

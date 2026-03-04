@@ -1691,8 +1691,9 @@ GameObject:
   - component: {fileID: 23534235}
   - component: {fileID: 23534234}
   - component: {fileID: 23534233}
+  - component: {fileID: 23534237}
   m_Layer: 0
-  m_Name: DeliveryCanvas
+  m_Name: DeliveryCompletedDialog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1768,20 +1769,33 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 23534232}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 385394652}
   - {fileID: 82899613}
-  m_Father: {fileID: 491479784}
+  m_Father: {fileID: 1281341949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -1732, y: -881}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &23534237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23534232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 494c1f26b4d5141f580686e8e2d7c944, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 1555576248}
 --- !u!1 &25469523
 GameObject:
   m_ObjectHideFlags: 0
@@ -8906,33 +8920,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 265577333}
 --- !u!1 &259051119
 GameObject:
@@ -11919,7 +11906,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -13593,33 +13581,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 405219995}
 --- !u!1001 &401970519
 PrefabInstance:
@@ -16002,7 +15963,7 @@ PrefabInstance:
     - target: {fileID: 4453071925377063663, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 491479785}
+      objectReference: {fileID: 0}
     - target: {fileID: 4453071925377063663, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -16904,52 +16865,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6195843650085260398, guid: fb2862f0aabcb4d2096d65a55c73367c, type: 3}
   m_PrefabInstance: {fileID: 489920806}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &491479782
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 491479784}
-  - component: {fileID: 491479785}
-  m_Layer: 0
-  m_Name: DeliveryPopup
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &491479784
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 491479782}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 23534236}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &491479785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 491479782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fec7e827144b412abc0ef17bef83283, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  popupCanvas: {fileID: 23534232}
 --- !u!1001 &493971490
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22614,33 +22529,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 732172744}
 --- !u!1001 &595616731
 PrefabInstance:
@@ -24969,33 +24857,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 407848550}
 --- !u!1001 &664055768
 PrefabInstance:
@@ -26313,33 +26174,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 253767867}
 --- !u!1 &712227229
 GameObject:
@@ -27229,7 +27063,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -29257,7 +29092,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -30450,33 +30286,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 1697121023}
 --- !u!1001 &797715082
 PrefabInstance:
@@ -33634,33 +33443,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 503394086}
 --- !u!1001 &880563298
 PrefabInstance:
@@ -39555,33 +39337,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 991685091}
 --- !u!1001 &1014507441
 PrefabInstance:
@@ -42130,33 +41885,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 1735420304}
 --- !u!1001 &1090545094
 PrefabInstance:
@@ -46632,7 +46360,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -48656,7 +48385,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1281341949}
   m_Layer: 0
-  m_Name: DialogTemplates
+  m_Name: Dialogs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48677,6 +48406,7 @@ Transform:
   m_Children:
   - {fileID: 1968364494}
   - {fileID: 1079933261}
+  - {fileID: 23534236}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1281393418
@@ -51447,33 +51177,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 2097148029}
 --- !u!1001 &1366401777
 PrefabInstance:
@@ -51698,33 +51401,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 1187491217}
 --- !u!1001 &1379628244
 PrefabInstance:
@@ -52303,33 +51979,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 936543197}
 --- !u!1001 &1398621049
 PrefabInstance:
@@ -52424,7 +52073,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -56902,33 +56552,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 2134297995}
 --- !u!1001 &1530029736
 PrefabInstance:
@@ -58056,6 +57679,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6195843650085260398, guid: fb2862f0aabcb4d2096d65a55c73367c, type: 3}
   m_PrefabInstance: {fileID: 1554594480}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1555576248 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4453071925377063663, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
+  m_PrefabInstance: {fileID: 462092295}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1561844669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62723,33 +62357,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 83171442}
 --- !u!1001 &1687549349
 PrefabInstance:
@@ -71750,7 +71357,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -74114,33 +73722,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 1708240168}
 --- !u!1001 &1988255546
 PrefabInstance:
@@ -76474,6 +76055,7 @@ MonoBehaviour:
   _playerInputUIHandler: {fileID: 954754350}
   _yesNoDialog: {fileID: 1079933262}
   _deliveryOptionsDialog: {fileID: 1968364502}
+  _deliveryCompletedDialog: {fileID: 23534237}
   navigateCooldown: 0.3
 --- !u!1001 &2039512433
 PrefabInstance:
@@ -76969,33 +76551,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef8618568048c4fb99bb26d8815cf0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DeliveryCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliverySession, Assembly-CSharp
-        m_MethodName: OnDeliveryCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DeliveryPopup, Assembly-CSharp
-        m_MethodName: Show
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   _fullmapIcon: {fileID: 1236447392}
 --- !u!1001 &2066556575
 PrefabInstance:
@@ -80459,7 +80014,6 @@ SceneRoots:
   - {fileID: 1750023434}
   - {fileID: 943312745}
   - {fileID: 878610980}
-  - {fileID: 491479784}
   - {fileID: 49416790}
   - {fileID: 1468618445}
   - {fileID: 2017866674}

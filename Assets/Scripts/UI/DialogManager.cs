@@ -25,6 +25,7 @@ public class DialogManager : MonoBehaviour
     [Header("Dialogs")]
     [SerializeField] private YesNoDialog _yesNoDialog;
     [SerializeField] private DeliveryOptionsDialog _deliveryOptionsDialog;
+    [SerializeField] private DeliveryCompletedDialog _deliveryCompletedDialog;
 
     private IDialog _currentDialog;
 
@@ -99,6 +100,12 @@ public class DialogManager : MonoBehaviour
     {
         _deliveryOptionsDialog.Build();
         DisplayDialog(_deliveryOptionsDialog);
+    }
+
+    public void DisplayDeliveryCompletedDialog()
+    {
+        _deliveryCompletedDialog.Build();
+        DisplayDialog(_deliveryCompletedDialog);
     }
 
     private Action WrapAction(Action action, IDialog dialog)

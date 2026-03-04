@@ -66,6 +66,7 @@ public class DeliveryService : MonoBehaviour
         DeliveryModel completedDelivery = _currentSession.Complete();
         GameContext.Instance.RatingService.IncreaseRating(1);
         GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
+        GameContext.Instance.DialogManager.DisplayDeliveryCompletedDialog();
         DestroyDeliverable(5);
     }
 

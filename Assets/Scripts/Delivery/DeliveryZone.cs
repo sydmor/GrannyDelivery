@@ -5,9 +5,6 @@ using UnityEngine.Events;
 [RequireComponent(typeof(Rigidbody))]
 public class DeliveryZone : MonoBehaviour
 {
-
-    public UnityEvent DeliveryCompletedEvent;
-
     private MinimapFollow _minimapIcon;
     [SerializeField] private GameObject _fullmapIcon;
 
@@ -32,7 +29,6 @@ public class DeliveryZone : MonoBehaviour
         if (carryable != null)
         {
             GameContext.Instance.DeliveryService.CompleteDelivery();
-            DeliveryCompletedEvent?.Invoke();
         }
     }
 
