@@ -66,9 +66,24 @@ public class ThirdPersonCamera : MonoBehaviour
     {
         if (!target) return;
 
+        if (IsSuspended())
+        {
+            isRotating = false;
+            ResetSmoothingState();
+            return;
+        }
+
+        SanitizeCameraState();
+
         UpdateCameraInput();
 
         Vector3 targetPoint = GetTargetPoint();
+        if (!IsFinite(targetPoint))
+        {
+            ResetSmoothingState();
+            return;
+        }
+
         if (smoothTargetVerticalMotion)
         {
             if (!hasInitializedTargetY)
@@ -88,6 +103,11 @@ public class ThirdPersonCamera : MonoBehaviour
         Vector3 offset = orbit * new Vector3(0f, 0f, -distance);
 
         Vector3 desiredPos = targetPoint + offset;
+        if (!IsFinite(desiredPos))
+        {
+            ResetSmoothingState();
+            return;
+        }
 
         if (enableCollision)
         {
@@ -109,9 +129,21 @@ public class ThirdPersonCamera : MonoBehaviour
         // Use tighter position smoothing while orbiting to reduce dizzy swing.
         float activePositionSmoothTime = isRotating ? rotatingPositionSmoothTime : positionSmoothTime;
         transform.position = Vector3.SmoothDamp(transform.position, desiredPos, ref posVel, activePositionSmoothTime);
+        if (!IsFinite(transform.position))
+        {
+            transform.position = desiredPos;
+            posVel = Vector3.zero;
+        }
 
         // Rotation toward target
-        Quaternion desiredRot = Quaternion.LookRotation((targetPoint - transform.position).normalized, Vector3.up);
+        Vector3 lookDirection = targetPoint - transform.position;
+        if (lookDirection.sqrMagnitude < 0.0001f || !IsFinite(lookDirection))
+        {
+            ResetSmoothingState();
+            return;
+        }
+
+        Quaternion desiredRot = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
         if (keepTargetCentered)
         {
             transform.rotation = desiredRot;
@@ -124,6 +156,12 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void UpdateCameraInput()
     {
+        if (IsSuspended())
+        {
+            isRotating = false;
+            return;
+        }
+
         bool rightMouseHeld = false;
         Vector2 lookDelta = Vector2.zero;
         float scrollDelta = 0f;
@@ -142,6 +180,16 @@ public class ThirdPersonCamera : MonoBehaviour
         #endif
 
         isRotating = rotateOnlyWhileRightMouseHeld ? rightMouseHeld : true;
+
+        if (!IsFinite(lookDelta))
+        {
+            lookDelta = Vector2.zero;
+        }
+
+        if (!IsFinite(scrollDelta))
+        {
+            scrollDelta = 0f;
+        }
 
         if (lockCursorWhileRotating)
         {
@@ -176,5 +224,52 @@ public class ThirdPersonCamera : MonoBehaviour
         }
 
         return target.position + Vector3.up * targetLookHeightOffset;
+    }
+
+    bool IsSuspended()
+    {
+        return Time.timeScale <= 0f;
+    }
+
+    void ResetSmoothingState()
+    {
+        posVel = Vector3.zero;
+        targetYVel = 0f;
+        yawVel = 0f;
+        pitchVel = 0f;
+        distanceVel = 0f;
+    }
+
+    void SanitizeCameraState()
+    {
+        targetYaw = SanitizeFloat(targetYaw, yawDegrees);
+        targetPitch = Mathf.Clamp(SanitizeFloat(targetPitch, pitchDegrees), minPitchDegrees, maxPitchDegrees);
+        targetDistance = Mathf.Clamp(SanitizeFloat(targetDistance, distance), minDistance, maxDistance);
+
+        yawDegrees = SanitizeFloat(yawDegrees, targetYaw);
+        pitchDegrees = Mathf.Clamp(SanitizeFloat(pitchDegrees, targetPitch), minPitchDegrees, maxPitchDegrees);
+        distance = Mathf.Clamp(SanitizeFloat(distance, targetDistance), minDistance, maxDistance);
+
+        smoothedTargetY = SanitizeFloat(smoothedTargetY, GetTargetPoint().y);
+    }
+
+    static float SanitizeFloat(float value, float fallback)
+    {
+        return IsFinite(value) ? value : fallback;
+    }
+
+    static bool IsFinite(float value)
+    {
+        return !float.IsNaN(value) && !float.IsInfinity(value);
+    }
+
+    static bool IsFinite(Vector2 value)
+    {
+        return IsFinite(value.x) && IsFinite(value.y);
+    }
+
+    static bool IsFinite(Vector3 value)
+    {
+        return IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);
     }
 }
