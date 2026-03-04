@@ -2315,8 +2315,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingMoney: 0
   persistWithPlayerPrefs: 1
-  inventory: []
+  inventoryCap: 10
+  hotbarSize: 8
   playerMovement: {fileID: 954754342}
+  inventory: []
 --- !u!4 &47467870
 Transform:
   m_ObjectHideFlags: 0
@@ -11697,6 +11699,10 @@ PrefabInstance:
       propertyPath: m_NavMeshData
       value: 
       objectReference: {fileID: 23800000, guid: 28c729e302efc41a3870024d9c12c920, type: 2}
+    - target: {fileID: 5723462780232041088, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5792212061957673434, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.059
@@ -11770,7 +11776,9 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4048708775089796997, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -26842,6 +26850,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 32088d00f5b8e234db93a169565266ff, type: 2}
+    - target: {fileID: 5723462780232041088, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5792212061955855810, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -26919,7 +26931,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -28790,6 +28803,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 32088d00f5b8e234db93a169565266ff, type: 2}
+    - target: {fileID: 5723462780232041088, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5792212061955855810, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -28867,7 +28884,9 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4048708775089796997, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -46396,7 +46415,9 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4048708775089796997, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -51671,6 +51692,10 @@ PrefabInstance:
       propertyPath: m_NavMeshData
       value: 
       objectReference: {fileID: 23800000, guid: fde6f9e9c83da4a45827395939e87ce5, type: 2}
+    - target: {fileID: 5723462780232041088, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5792212061957673434, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.059
@@ -51744,7 +51769,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4048708775089796997, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0
@@ -54159,6 +54185,7 @@ MonoBehaviour:
   menuRoot: {fileID: 1547511870}
   moneyInputField: {fileID: 920292117}
   statusText: {fileID: 0}
+  speedText: {fileID: 0}
   pauseGameWhenOpen: 0
 --- !u!4 &1468618445
 Transform:
@@ -71104,6 +71131,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 32088d00f5b8e234db93a169565266ff, type: 2}
+    - target: {fileID: 5723462780232041088, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5792212061955855810, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -71185,7 +71216,9 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4048708775089796997, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
+    - {fileID: 4404115854140072334, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7082036982068553615, guid: 939d4ddecfa5e44cc82fad005db563de, type: 3}
       insertIndex: 0

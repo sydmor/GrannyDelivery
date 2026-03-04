@@ -18,7 +18,6 @@ public class DeliveryGenerator
 
     public DeliveryModel GenerateDeliveryWithDifficulty(Difficulty difficulty)
     {
-        // TODO: Calculate timeLimit based on difficulty
         DeliveryModel deliveryModel = new();
 
         DeliveryItemType deliveryItemType = getRandomItemType();
@@ -30,7 +29,7 @@ public class DeliveryGenerator
 
         int reward = _rewardCalc.CalculateReward(difficultyScore, difficulty);
 
-        float playerSpeed = _player.GetComponent<PlayerMovementRootMotion>().BaseRootMovementSpeed;
+        float playerSpeed = _player.GetComponent<PlayerMovementRootMotion>().BaseSpeed;
         int timeLimit = _timeLimitCalc.CalculateTimeLimit(distance, playerSpeed, difficulty);
 
         deliveryModel.ItemType = deliveryItemType;
