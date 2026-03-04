@@ -102,12 +102,12 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubm
                 if (isActive)
                 {
                     _displayedDelivery = option;
-                    option.DeliveryLocation.DisplayMapMarkers();
+                    option.DeliveryLocation.DisplayFullMapMarker();
                     _deliveryInfoPanel.RenderDeliverDetails(option);
                 }
                 else
                 {
-                    option.DeliveryLocation.HideMapMarkers();
+                    option.DeliveryLocation.HideFullMapMarker();
                 }
             }
         }

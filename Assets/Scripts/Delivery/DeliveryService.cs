@@ -52,6 +52,12 @@ public class DeliveryService : MonoBehaviour
         return _currentSession.GetStatus();
     }
 
+    public GameObject GetCurrentDeliveryItem()
+    {
+        if (_deliverable) return null;
+        return _deliverable;
+    }
+
     public void CancelDelivery()
     {
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);

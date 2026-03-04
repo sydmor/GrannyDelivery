@@ -1,26 +1,10 @@
-using System;
 using UnityEngine;
-using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody))]
 public class DeliveryZone : MonoBehaviour
 {
-    private MinimapFollow _minimapIcon;
+    [SerializeField] private GameObject _minimapIcon;
     [SerializeField] private GameObject _fullmapIcon;
-
-    void Awake()
-    {
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb == null)
-        {
-            Debug.LogWarning(name + "does not have a RigidBody component attached. "
-            + " In order to detect carryable trigger, it must have a RigidBody Component");
-            return;
-        }
-        rb.isKinematic = true;
-        rb.useGravity = false;
-    }
-
 
     void OnTriggerEnter(Collider other)
     {
@@ -32,24 +16,40 @@ public class DeliveryZone : MonoBehaviour
         }
     }
 
-    public void Enable()
+    public void EnableZone()
     {
         gameObject.SetActive(true);
+        DisplayMinimapMarker();
+        DisplayFullMapMarker();
     }
 
-    public void Disable()
+    public void DisableZone()
     {
         gameObject.SetActive(false);
+        HideMinimapMarker();
+        HideFullMapMarker();
     }
 
-    public void DisplayMapMarkers()
+    public void DisplayMinimapMarker()
+    {
+        _minimapIcon.transform.position = new Vector3(
+            transform.position.x, _minimapIcon.transform.position.y, transform.position.z);
+        _minimapIcon.SetActive(true);
+    }
+
+    public void HideMinimapMarker()
+    {
+        _minimapIcon.SetActive(false);
+    }
+
+    public void DisplayFullMapMarker()
     {
         _fullmapIcon.transform.position = new Vector3(
             transform.position.x, _fullmapIcon.transform.position.y, transform.position.z);
         _fullmapIcon.gameObject.SetActive(true);
     }
 
-    public void HideMapMarkers()
+    public void HideFullMapMarker()
     {
         _fullmapIcon.gameObject.SetActive(false);
     }
