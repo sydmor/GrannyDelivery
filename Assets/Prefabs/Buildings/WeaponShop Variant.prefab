@@ -221,4 +221,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shopName: Willie's Weapons Wearhouse
-  inventory: []
+  inventory:
+  - {fileID: 11400000, guid: 660da41e724543dca9600d442a4a2830, type: 2}

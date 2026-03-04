@@ -16,3 +16,12 @@ MonoBehaviour:
   price: 15
   item: {fileID: 187504, guid: 09120caaab788df43a11d0469efe8844, type: 3}
   description: Provides larger inventory.
+  isDog: 0
+  addToHotbar: 0
+  stackable: 0
+  maxStack: 1
+  effectType: 3
+  effectMagnitude: 1
+  effectDurationSeconds: 0
+  inventoryCapacityBonus: 10
+  useAnimationTrigger: 

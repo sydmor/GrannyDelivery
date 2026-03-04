@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal.Internal;
 
 public class BullyAI : MonoBehaviour
 {
-    public enum AIState { Patrol, Intercept, Flee, Fall }
+    public enum AIState { Patrol, Intercept, Flee, Fall, Scared }
     public AIState currentState = AIState.Patrol;
 
     [Header("Movement Settings")]
@@ -27,6 +27,9 @@ public class BullyAI : MonoBehaviour
     private float waitTimer = 0f;
     private FieldOfView fov;
     private float fleeGracePeriod = 0f;
+    private float scaredTimer = 0f;
+    private Vector3 scareSourcePosition;
+    private const float scaredMoveDistance = 8f;
 
     private void Start()
     {
@@ -54,6 +57,9 @@ public class BullyAI : MonoBehaviour
                 break;
             case AIState.Flee:
                 UpdateFlee();
+                break;
+            case AIState.Scared:
+                UpdateScared();
                 break;
             case AIState.Fall:
                 // handled by Recover()
@@ -170,6 +176,46 @@ public class BullyAI : MonoBehaviour
         // if bully is hit by banana peel, he falls and get_up, then continue to flee
     }
 
+    void UpdateScared()
+    {
+        agent.isStopped = false;
+        agent.speed = 4.5f;
+
+        scaredTimer -= Time.deltaTime;
+        if (!agent.hasPath || agent.remainingDistance <= stopRange)
+        {
+            SetScaredDestination();
+        }
+
+        if (scaredTimer <= 0f)
+        {
+            if (fov.canSeePlayer)
+            {
+                currentState = AIState.Intercept;
+                agent.SetDestination(player.position);
+            }
+            else
+            {
+                currentState = AIState.Patrol;
+                agent.speed = 1.5f;
+                SetNextWaypoint();
+            }
+        }
+    }
+
+    public void ScareFrom(Vector3 sourcePosition, float duration)
+    {
+        if (currentState == AIState.Fall || currentState == AIState.Flee)
+        {
+            return;
+        }
+
+        scareSourcePosition = sourcePosition;
+        scaredTimer = Mathf.Max(scaredTimer, duration);
+        currentState = AIState.Scared;
+        SetScaredDestination();
+    }
+
     public void GetTripped()
     {
         //bully fall onto the ground when hit by banana pill
@@ -216,6 +262,27 @@ public class BullyAI : MonoBehaviour
         }
 
         return currSpeed;
+    }
+
+    void SetScaredDestination()
+    {
+        Vector3 fleeDirection = (transform.position - scareSourcePosition);
+        fleeDirection.y = 0f;
+
+        if (fleeDirection.sqrMagnitude < 0.001f)
+        {
+            fleeDirection = transform.forward;
+        }
+
+        Vector3 desiredPosition = transform.position + fleeDirection.normalized * scaredMoveDistance;
+        if (NavMesh.SamplePosition(desiredPosition, out NavMeshHit hit, scaredMoveDistance, NavMesh.AllAreas))
+        {
+            agent.SetDestination(hit.position);
+        }
+        else
+        {
+            agent.SetDestination(transform.position + fleeDirection.normalized * (scaredMoveDistance * 0.5f));
+        }
     }
 
     private void OnAnimatorMove()

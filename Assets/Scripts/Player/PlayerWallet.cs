@@ -1,27 +1,48 @@
-
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+[Serializable]
+public class HotbarSlot
+{
+    public ShopItem item;
+    public int quantity;
+
+    public bool IsEmpty => item == null || quantity <= 0;
+}
 
 public class PlayerWallet : MonoBehaviour
 {
     public static PlayerWallet Instance { get; private set; }
+
+    [Header("Wallet")]
     [SerializeField] private int startingMoney = 50;
     [SerializeField] private bool persistWithPlayerPrefs = true;
 
+    [Header("Inventory")]
+    [SerializeField] private int inventoryCap = 10;
+    [SerializeField] private int hotbarSize = 8;
+
+    [Header("References")]
+    [SerializeField] private PlayerMovementRootMotion playerMovement;
+
     private const string SaveKey = "PlayerMoney";
+
     private int currentMoney;
+    private int selectedHotbarIndex;
 
     public int CurrentMoney => currentMoney;
-    public event Action<int> OnMoneyChanged;
-
-    // Inventory of items purchased
+    public int InventoryCap => inventoryCap;
+    public int SelectedHotbarIndex => selectedHotbarIndex;
     public List<ShopItem> inventory = new List<ShopItem>();
-    private int inventoryCap = 10;
+    public List<HotbarSlot> HotbarSlots { get; } = new List<HotbarSlot>();
 
-    // Here so we can boost speed
-    [SerializeField] private PlayerMovementRootMotion playerMovement;
+    public event Action<int> OnMoneyChanged;
+    public event Action OnInventoryChanged;
+    public event Action<int> OnHotbarSelectionChanged;
 
     private void Awake()
     {
@@ -36,9 +57,24 @@ public class PlayerWallet : MonoBehaviour
             ? PlayerPrefs.GetInt(SaveKey, startingMoney)
             : startingMoney;
 
-        OnMoneyChanged?.Invoke(currentMoney);
+        if (playerMovement == null)
+        {
+            playerMovement = GetComponent<PlayerMovementRootMotion>();
+        }
 
-        // set player
+        EnsureHotbarSlots();
+        EnsureHotbarHud();
+        OnMoneyChanged?.Invoke(currentMoney);
+    }
+
+    private void Update()
+    {
+        if (Time.timeScale <= 0f)
+        {
+            return;
+        }
+
+        HandleHotbarSelectionInput();
     }
 
     public bool CanAfford(int amount) => amount >= 0 && currentMoney >= amount;
@@ -46,6 +82,7 @@ public class PlayerWallet : MonoBehaviour
     public void AddMoney(int amount)
     {
         if (amount <= 0) return;
+
         currentMoney += amount;
         Save();
         OnMoneyChanged?.Invoke(currentMoney);
@@ -62,54 +99,388 @@ public class PlayerWallet : MonoBehaviour
     {
         if (!CanAfford(amount)) return false;
 
-        // See if the user has space in their bag for a new item
-        if (inventory.Count == inventoryCap) return false;
         currentMoney -= amount;
         Save();
         OnMoneyChanged?.Invoke(currentMoney);
         return true;
     }
 
-    //When caught by Bully, Player will lose money
+    public bool TryPurchaseItem(ShopItem item)
+    {
+        if (item == null || !CanAfford(item.price))
+        {
+            return false;
+        }
+
+        if (!CanStorePurchasedItem(item))
+        {
+            return false;
+        }
+
+        if (!SpendMoney(item.price))
+        {
+            return false;
+        }
+
+        if (!StorePurchasedItem(item))
+        {
+            AddMoney(item.price);
+            return false;
+        }
+
+        return true;
+    }
+
     public void LoseMoney(int amount)
     {
         currentMoney -= amount;
-        if(currentMoney < 0) currentMoney = 0;
+        if (currentMoney < 0) currentMoney = 0;
         Save();
         OnMoneyChanged?.Invoke(currentMoney);
     }
 
-    public void addToInventory(ShopItem item) { 
-        if (inventory.Count == inventoryCap) return;
-        inventory.Add(item);
+    public void addToInventory(ShopItem item)
+    {
+        TryPurchaseItem(item);
+    }
 
-        // Check for win condition
-        if (item.isDog) {
-            // TODO: Add credit roll here/end game
+    public bool UseSelectedHotbarItem()
+    {
+        EnsureHotbarSlots();
+
+        if (selectedHotbarIndex < 0 || selectedHotbarIndex >= HotbarSlots.Count)
+        {
+            return false;
+        }
+
+        HotbarSlot slot = HotbarSlots[selectedHotbarIndex];
+        if (slot.IsEmpty)
+        {
+            return false;
+        }
+
+        ShopItem item = slot.item;
+
+        if (playerMovement != null)
+        {
+            playerMovement.PlayItemUseAnimation(item.useAnimationTrigger);
+        }
+
+        if (!ApplyItemEffect(item))
+        {
+            return false;
+        }
+
+        slot.quantity--;
+        RemoveStoredInventoryEntry(item);
+
+        if (slot.quantity <= 0)
+        {
+            slot.item = null;
+            slot.quantity = 0;
+        }
+
+        NotifyInventoryChanged();
+        return true;
+    }
+
+    public void SelectHotbarIndex(int index)
+    {
+        EnsureHotbarSlots();
+
+        if (index < 0 || index >= HotbarSlots.Count)
+        {
+            return;
+        }
+
+        if (selectedHotbarIndex == index)
+        {
+            return;
+        }
+
+        selectedHotbarIndex = index;
+        OnHotbarSelectionChanged?.Invoke(selectedHotbarIndex);
+    }
+
+    public bool OnHotbarSlotClicked(int index)
+    {
+        EnsureHotbarSlots();
+
+        if (index < 0 || index >= HotbarSlots.Count)
+        {
+            return false;
+        }
+
+        if (selectedHotbarIndex != index)
+        {
+            SelectHotbarIndex(index);
+            return false;
+        }
+
+        return UseSelectedHotbarItem();
+    }
+
+    private void EnsureHotbarSlots()
+    {
+        int clampedHotbarSize = Mathf.Clamp(hotbarSize, 1, 9);
+
+        while (HotbarSlots.Count < clampedHotbarSize)
+        {
+            HotbarSlots.Add(new HotbarSlot());
+        }
+
+        while (HotbarSlots.Count > clampedHotbarSize)
+        {
+            HotbarSlots.RemoveAt(HotbarSlots.Count - 1);
+        }
+
+        selectedHotbarIndex = Mathf.Clamp(selectedHotbarIndex, 0, HotbarSlots.Count - 1);
+    }
+
+    private void EnsureHotbarHud()
+    {
+        if (GetComponent<InventoryHotbarHUD>() == null)
+        {
+            gameObject.AddComponent<InventoryHotbarHUD>();
+        }
+    }
+
+    private bool CanStorePurchasedItem(ShopItem item)
+    {
+        if (item.addToHotbar)
+        {
+            if (inventory.Count >= inventoryCap)
+            {
+                return false;
+            }
+
+            return FindSlotForItem(item) >= 0;
+        }
+
+        if (item.effectType != ShopItemEffectType.None)
+        {
+            return true;
+        }
+
+        return inventory.Count < inventoryCap;
+    }
+
+    private bool StorePurchasedItem(ShopItem item)
+    {
+        if (item.isDog)
+        {
             Debug.Log("You win!");
         }
 
-        // Check to see if item increases inventory size
-        // Switch statement to check for powerups
-        switch (item.itemName) {
-            case "Biggie Bag":
-                inventoryCap += 10;
-                Debug.Log("Increasing inventory by 10");
-                break;
-            case "Speedy Soda":
-                playerMovement.ActivateSpeedBoost(1.5f, 30f);
-                Debug.Log("Activating 30 second speed boost");
-                break;
-            case "Super Shoes":
-                playerMovement.SetSpeed(1.5f);
-                Debug.Log("Activating permamnet 1.5 speed boost");
-                break;
+        if (item.addToHotbar)
+        {
+            return TryAddToHotbar(item);
         }
+
+        if (item.effectType != ShopItemEffectType.None)
+        {
+            ApplyItemEffect(item);
+            NotifyInventoryChanged();
+            return true;
+        }
+
+        if (inventory.Count >= inventoryCap)
+        {
+            return false;
+        }
+
+        inventory.Add(item);
+        NotifyInventoryChanged();
+        return true;
+    }
+
+    private bool TryAddToHotbar(ShopItem item)
+    {
+        int slotIndex = FindSlotForItem(item);
+        if (slotIndex < 0)
+        {
+            return false;
+        }
+
+        HotbarSlot slot = HotbarSlots[slotIndex];
+
+        if (slot.IsEmpty)
+        {
+            slot.item = item;
+            slot.quantity = 1;
+        }
+        else
+        {
+            slot.quantity++;
+        }
+
+        inventory.Add(item);
+
+        if (slot.quantity == 1)
+        {
+            SelectHotbarIndex(slotIndex);
+        }
+
+        NotifyInventoryChanged();
+        return true;
+    }
+
+    private int FindSlotForItem(ShopItem item)
+    {
+        EnsureHotbarSlots();
+
+        if (item.stackable)
+        {
+            for (int i = 0; i < HotbarSlots.Count; i++)
+            {
+                HotbarSlot slot = HotbarSlots[i];
+                if (!slot.IsEmpty && slot.item == item && slot.quantity < Mathf.Max(1, item.maxStack))
+                {
+                    return i;
+                }
+            }
+        }
+
+        for (int i = 0; i < HotbarSlots.Count; i++)
+        {
+            if (HotbarSlots[i].IsEmpty)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private bool ApplyItemEffect(ShopItem item)
+    {
+        if (item == null)
+        {
+            return false;
+        }
+
+        switch (item.effectType)
+        {
+            case ShopItemEffectType.TemporarySpeedBoost:
+                if (playerMovement == null)
+                {
+                    Debug.LogWarning("Tried to use a speed boost item, but PlayerMovementRootMotion was not found.");
+                    return false;
+                }
+
+                playerMovement.ActivateSpeedBoost(item.effectMagnitude, item.effectDurationSeconds);
+                Debug.Log($"Activating {item.effectDurationSeconds} second speed boost");
+                return true;
+            case ShopItemEffectType.PermanentSpeedBoost:
+                if (playerMovement == null)
+                {
+                    Debug.LogWarning("Tried to use a permanent speed item, but PlayerMovementRootMotion was not found.");
+                    return false;
+                }
+
+                playerMovement.SetSpeed(item.effectMagnitude);
+                Debug.Log($"Activating permanent {item.effectMagnitude}x speed boost");
+                return true;
+            case ShopItemEffectType.ExpandInventory:
+                inventoryCap += Mathf.Max(0, item.inventoryCapacityBonus);
+                Debug.Log($"Increasing inventory by {item.inventoryCapacityBonus}");
+                return true;
+            case ShopItemEffectType.DeployPrefab:
+                return TryDeployPrefab(item);
+            default:
+                return true;
+        }
+    }
+
+    private bool TryDeployPrefab(ShopItem item)
+    {
+        if (item.item == null)
+        {
+            Debug.LogWarning($"Tried to deploy {item.itemName}, but no prefab is assigned.");
+            return false;
+        }
+
+        Transform deployOrigin = playerMovement != null ? playerMovement.transform : transform;
+
+        Vector3 forward = Vector3.ProjectOnPlane(deployOrigin.forward, Vector3.up).normalized;
+        if (forward.sqrMagnitude < 0.001f)
+        {
+            forward = Vector3.forward;
+        }
+
+        Vector3 spawnPosition = deployOrigin.position
+            + forward * item.deployForwardDistance
+            + Vector3.up * item.deployUpwardOffset;
+
+        GameObject deployedObject = Instantiate(item.item, spawnPosition, Quaternion.identity);
+
+        if (deployedObject.TryGetComponent<Rigidbody>(out Rigidbody rigidbody))
+        {
+            Vector3 impulse = forward * item.deployForwardImpulse + Vector3.up * item.deployUpwardImpulse;
+            rigidbody.AddForce(impulse, ForceMode.Impulse);
+        }
+
+        return true;
+    }
+
+    private void RemoveStoredInventoryEntry(ShopItem item)
+    {
+        int itemIndex = inventory.FindIndex(storedItem => storedItem == item);
+        if (itemIndex >= 0)
+        {
+            inventory.RemoveAt(itemIndex);
+        }
+    }
+
+    private void HandleHotbarSelectionInput()
+    {
+        for (int i = 0; i < HotbarSlots.Count; i++)
+        {
+            if (WasHotbarKeyPressed(i))
+            {
+                SelectHotbarIndex(i);
+                return;
+            }
+        }
+    }
+
+    private bool WasHotbarKeyPressed(int hotbarIndex)
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current == null)
+        {
+            return false;
+        }
+
+        switch (hotbarIndex)
+        {
+            case 0: return Keyboard.current.digit1Key.wasPressedThisFrame;
+            case 1: return Keyboard.current.digit2Key.wasPressedThisFrame;
+            case 2: return Keyboard.current.digit3Key.wasPressedThisFrame;
+            case 3: return Keyboard.current.digit4Key.wasPressedThisFrame;
+            case 4: return Keyboard.current.digit5Key.wasPressedThisFrame;
+            case 5: return Keyboard.current.digit6Key.wasPressedThisFrame;
+            case 6: return Keyboard.current.digit7Key.wasPressedThisFrame;
+            case 7: return Keyboard.current.digit8Key.wasPressedThisFrame;
+            case 8: return Keyboard.current.digit9Key.wasPressedThisFrame;
+            default: return false;
+        }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+        return Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + hotbarIndex));
+#else
+        return false;
+#endif
+    }
+
+    private void NotifyInventoryChanged()
+    {
+        OnInventoryChanged?.Invoke();
     }
 
     private void Save()
     {
         if (!persistWithPlayerPrefs) return;
+
         PlayerPrefs.SetInt(SaveKey, currentMoney);
         PlayerPrefs.Save();
     }
