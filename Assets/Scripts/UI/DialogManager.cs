@@ -21,8 +21,8 @@ public interface ISubmittable
 public class DialogManager : MonoBehaviour
 {
     [SerializeField] private PlayerInputUIHandler _playerInputUIHandler;
-    [SerializeField] private PlayerInputMovementHandler _playerInputMovementHandler;
 
+    [Header("Dialogs")]
     [SerializeField] private YesNoDialog _yesNoDialog;
     [SerializeField] private DeliveryOptionsDialog _deliveryOptionsDialog;
 

@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Obsolete("This class is deprecated.  To display pickup dialog, please leverage DialogManager.DisplayDeliveryOptionsDialog")]
 public class DeliverablePickup : MonoBehaviour
 {
     [Header("UI References")]
@@ -46,7 +48,7 @@ public class DeliverablePickup : MonoBehaviour
 
     public void ClosePickupMenu()
     {
-        Debug.Log("Closing pickup menu");
+        Debug.Log("Closing pickup menu" + name);
         pickupCanvasGroup.alpha = 0f;
         pickupCanvasGroup.interactable = false;
         pickupCanvasGroup.blocksRaycasts = false;
@@ -65,6 +67,6 @@ public class DeliverablePickup : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 }
