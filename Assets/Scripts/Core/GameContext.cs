@@ -10,6 +10,7 @@ public class GameContext : MonoBehaviour
     public TimerService TimerService { get; private set; }
     public DeliveryService DeliveryService { get; private set; }
     public DeliveryHelper DeliveryHelper { get; private set; }
+    public DialogManager DialogManager { get; private set; }
 
     void Awake()
     {
@@ -38,6 +39,10 @@ public class GameContext : MonoBehaviour
 
         DeliveryService = GetComponentInChildren<DeliveryService>();
         if (DeliveryService == null)
+            Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
+
+        DialogManager = GetComponentInChildren<DialogManager>();
+        if (DialogManager == null)
             Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
 
         DeliveryHelper = new DeliveryHelper(SpriteManager);

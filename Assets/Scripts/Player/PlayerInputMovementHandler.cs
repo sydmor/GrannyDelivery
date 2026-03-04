@@ -40,8 +40,8 @@ public class PlayerInputMovementHandler : MonoBehaviour
     public void EnableInput()
     {
         _playerInput.ActivateInput();
-        InputAction moveAction = _playerInput.actions["Move"];
-        MapMoveInputValue(moveAction.ReadValue<Vector2>());
+        // InputAction moveAction = _playerInput.actions["Move"];
+        // MapMoveInputValue(moveAction.ReadValue<Vector2>());
     }
 
     /*

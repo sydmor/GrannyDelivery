@@ -41,7 +41,9 @@ public class Interactor : MonoBehaviour
             if (displayable != null && displayer != null)
             {
                 ClearInteractable();
-                displayer.Display(displayable);
+                GameContext.Instance.DialogManager.DisplayYesNoDialog("test", "test", null, null);
+
+                // displayer.Display(displayable);
                 return;
             }
         }
