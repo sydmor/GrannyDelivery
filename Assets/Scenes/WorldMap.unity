@@ -20669,7 +20669,7 @@ GameObject:
   - component: {fileID: 565483553}
   - component: {fileID: 565483552}
   - component: {fileID: 565483551}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: BullyPin2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37552,7 +37552,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1527
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -56365,7 +56365,7 @@ GameObject:
   - component: {fileID: 1516043326}
   - component: {fileID: 1516043325}
   - component: {fileID: 1516043324}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: BullyPin1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60286,7 +60286,7 @@ GameObject:
   - component: {fileID: 1616892570}
   - component: {fileID: 1616892571}
   - component: {fileID: 1616892572}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: PlayerPin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65586,7 +65586,7 @@ GameObject:
   - component: {fileID: 1750023434}
   - component: {fileID: 1750023436}
   - component: {fileID: 1750023435}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: DelieveryPin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
