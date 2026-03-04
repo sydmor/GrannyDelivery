@@ -1,60 +1,77 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class DeliveryOptionsDialog : MonoBehaviour
+public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubmittable
 {
-    [SerializeField] private DeliveryInfoPanel deliveryInfoPanel;
-    [SerializeField] private DeliveryOptionCard[] deliveryCards;
-    [SerializeField] private Button submitButton;
-
-    private DeliveryService _deliveryService;
+    [SerializeField] private DeliveryInfoPanel _deliveryInfoPanel;
+    [SerializeField] private DeliveryOptionCard[] _deliveryCards;
+    [SerializeField] private Button _submitButton;
 
     private int currIndex = 0;
-    private int activeIndex = 0;
-    private bool isShowing = false;
     private DeliveryModel _displayedDelivery;
 
-    private Action _onClose;
-
-    public void Display(Action onClose)
+    public void Build()
     {
-        _onClose = onClose;
-        if (isShowing) return;
-
-        GameContext gameContext = GameContext.Instance;
-        _deliveryService = gameContext.DeliveryService;
-        List<DeliveryModel> options = _deliveryService.GetOptionsForNextDelivery();
+        List<DeliveryModel> options = GameContext.Instance.DeliveryService.GetOptionsForNextDelivery();
 
         for (int i = 0; i < options.Count; i++)
         {
-            DeliveryModel option = options[i];
-            deliveryCards[i].RenderDeliveryCard(options[i]);
+            _deliveryCards[i].RenderDeliveryCard(options[i]);
         }
-        deliveryCards[0].UpdateOutlineColor("#ffffff");
+        _deliveryCards[0].UpdateOutlineColor("#ffffff");
         _displayedDelivery = options[0];
-        deliveryInfoPanel.RenderDeliverDetails(_displayedDelivery);
+        _deliveryInfoPanel.RenderDeliverDetails(_displayedDelivery);
 
-        isShowing = true;
+        void onSubmit()
+        {
+            GameContext gameContext = GameContext.Instance;
+            DeliveryService deliveryService = gameContext.DeliveryService;
+            DialogManager dialogManager = gameContext.DialogManager;
 
+            if (DeliveryStatus.IN_PROGRESS == deliveryService.GetCurrentDeliveryStatus())
+            {
+                string title = "Cancel Current Delivery?";
+                string message = "You already have an active delivery.  " +
+                    "Are you sure you want to start a new one? \n" +
+                    "Cancelling will decrease your rating by 1.";
+                void onYes()
+                {
+                    deliveryService.CancelDelivery();
+                    deliveryService.StartDelivery(_displayedDelivery);
+                }
+                dialogManager.DisplayYesNoDialog(title, message, onYes, null);
+            }
+            else
+            {
+                GameContext.Instance.DeliveryService.StartDelivery(_displayedDelivery);
+                GameContext.Instance.DialogManager.CloseDialog();
+            }
+        }
+        _submitButton.onClick.AddListener(onSubmit);
+    }
+
+    public void Display()
+    {
         gameObject.SetActive(true);
-        Time.timeScale = 0f;
-
     }
 
-    public void Close()
+    public void Reset()
     {
-        isShowing = false;
-        _onClose.Invoke();
         gameObject.SetActive(false);
-        Time.timeScale = 1f;
+        for (int i = 0; i < _deliveryCards.Length; i++)
+        {
+            _deliveryCards[i].UpdateOutlineColor("#5E4A86");
+        }
+        currIndex = 0;
+
+        _submitButton.onClick.RemoveAllListeners();
     }
 
-    public void Navigate(Vector2 direction)
+    public void OnNavigate(Vector2 direction)
     {
-        if (!isShowing) return;
-
         if (direction == Vector2.up)
         {
             currIndex -= 1;
@@ -65,35 +82,60 @@ public class DeliveryOptionsDialog : MonoBehaviour
         }
 
         // currIndex is clamped between 0 and 3 because elements 0 - 2 are delivery cards and element 3 is submit button
-        currIndex = Mathf.Clamp(currIndex, 0, deliveryCards.Length - 1 + 1);
+        currIndex = Mathf.Clamp(currIndex, 0, _deliveryCards.Length - 1 + 1);
 
         UpdateSelection();
     }
 
-    public void Submit()
+    public void OnSubmit()
     {
-        activeIndex = currIndex;
-        UpdateActive();
+        // If Submit occurs on one of the delivery cards...
+        if (currIndex < 3)
+        {
+            List<DeliveryModel> options = GameContext.Instance.DeliveryService.GetOptionsForNextDelivery();
+
+            for (int i = 0; i < _deliveryCards.Length; i++)
+            {
+                bool isActive = i == currIndex;
+                DeliveryModel option = options[i];
+
+                if (isActive)
+                {
+                    _displayedDelivery = option;
+                    option.DeliveryLocation.DisplayMapMarkers();
+                    _deliveryInfoPanel.RenderDeliverDetails(option);
+                }
+                else
+                {
+                    option.DeliveryLocation.HideMapMarkers();
+                }
+            }
+        }
+        // If the Submit occurs on the submit button...
+        else
+        {
+            _submitButton.onClick.Invoke();
+        }
     }
 
     private void UpdateSelection()
     {
-        for (int i = 0; i < deliveryCards.Length; i++)
+        for (int i = 0; i < _deliveryCards.Length; i++)
         {
             bool isSelected = i == currIndex;
 
             if (isSelected)
             {
-                deliveryCards[i].UpdateOutlineColor("#ffffff");
+                _deliveryCards[i].UpdateOutlineColor("#ffffff");
             }
             else
             {
-                deliveryCards[i].UpdateOutlineColor("#5E4A86");
+                _deliveryCards[i].UpdateOutlineColor("#5E4A86");
             }
         }
 
-        Animator submitButtonAnim = submitButton.GetComponent<Animator>();
-        if (currIndex == deliveryCards.Length)
+        Animator submitButtonAnim = _submitButton.GetComponent<Animator>();
+        if (currIndex == _deliveryCards.Length)
         {
             submitButtonAnim.SetTrigger("Highlighted");
         }
@@ -103,35 +145,5 @@ public class DeliveryOptionsDialog : MonoBehaviour
         }
     }
 
-    private void UpdateActive()
-    {
-
-        List<DeliveryModel> options = _deliveryService.GetOptionsForNextDelivery();
-
-        for (int i = 0; i < deliveryCards.Length; i++)
-        {
-            bool isActive = i == activeIndex;
-            DeliveryModel option = options[i];
-
-            if (isActive)
-            {
-                _displayedDelivery = option;
-                option.DeliveryLocation.DisplayMapMarkers();
-                deliveryInfoPanel.RenderDeliverDetails(option);
-            }
-            else
-            {
-                option.DeliveryLocation.HideMapMarkers();
-            }
-        }
-
-        if (currIndex == deliveryCards.Length)
-        {
-            Close();
-            GameContext.Instance.DeliveryService.StartDelivery(_displayedDelivery);
-            return;
-        }
-
-    }
 
 }

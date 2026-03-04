@@ -20,17 +20,22 @@ public interface ISubmittable
 
 public class DialogManager : MonoBehaviour
 {
-    [SerializeField] private PlayerUIInteractionHandler _playerUIInteractionHandler;
+    [SerializeField] private PlayerInputUIHandler _playerInputUIHandler;
+    [SerializeField] private PlayerInputMovementHandler _playerInputMovementHandler;
 
     [SerializeField] private YesNoDialog _yesNoDialog;
+    [SerializeField] private DeliveryOptionsDialog _deliveryOptionsDialog;
 
     private IDialog _currentDialog;
+
+    private float nextAllowedMoveTime = 0f;
+    [SerializeField] private float navigateCooldown = 0.3f;
 
     void LateUpdate()
     {
         if (_currentDialog != null)
         {
-            bool close = _playerUIInteractionHandler.Close;
+            bool close = _playerInputUIHandler.Close;
             if (close)
             {
                 CloseDialog();
@@ -38,27 +43,35 @@ public class DialogManager : MonoBehaviour
         }
         if (_currentDialog != null && _currentDialog is INavigatable navigatable)
         {
-            Vector2 direction = _playerUIInteractionHandler.Direction;
+            Vector2 direction = _playerInputUIHandler.Direction;
             if (direction != Vector2.zero)
             {
-                navigatable.OnNavigate(direction);
+                if (Time.unscaledTime >= nextAllowedMoveTime)
+                {
+                    navigatable.OnNavigate(direction);
+                    nextAllowedMoveTime = Time.unscaledTime + navigateCooldown;
+                }
             }
         }
         if (_currentDialog != null && _currentDialog is ISubmittable submittable)
         {
-            bool submit = _playerUIInteractionHandler.Submit;
+            bool submit = _playerInputUIHandler.Submit;
             if (submit)
             {
                 submittable.OnSubmit();
-                _playerUIInteractionHandler.ConsumeSubmit();
+                _playerInputUIHandler.ConsumeSubmit();
             }
         }
     }
 
     private void DisplayDialog(IDialog dialog)
     {
+        if (_currentDialog != null)
+        {
+            CloseDialog();
+        }
+        GameContext.Instance.PlayerInputManager.EnterUIMode();
         _currentDialog = dialog;
-        _playerUIInteractionHandler.Enable();
         _currentDialog.Display();
     }
 
@@ -67,8 +80,8 @@ public class DialogManager : MonoBehaviour
         if (_currentDialog != null)
         {
             _currentDialog.Reset();
-            _playerUIInteractionHandler.Disable();
             _currentDialog = null;
+            GameContext.Instance.PlayerInputManager.EnterPlayMode();
         }
     }
 
@@ -80,6 +93,12 @@ public class DialogManager : MonoBehaviour
         YesNoDialogConfig config = new(title, message, wrappedYes, wrappedNo);
         _yesNoDialog.Build(config);
         DisplayDialog(_yesNoDialog);
+    }
+
+    public void DisplayDeliveryOptionsDialog()
+    {
+        _deliveryOptionsDialog.Build();
+        DisplayDialog(_deliveryOptionsDialog);
     }
 
     private Action WrapAction(Action action, IDialog dialog)

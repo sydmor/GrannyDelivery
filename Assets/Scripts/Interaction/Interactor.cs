@@ -29,7 +29,7 @@ public class Interactor : MonoBehaviour
             Debug.Log(gameObject.name + "is interacting with " + Interactable.Name);
 
             Carryable carryable = Interactable.GetComponent<Carryable>();
-            Displayable displayable = Interactable.GetComponent<Displayable>();
+            IDisplayable displayable = Interactable.GetComponent<IDisplayable>();
 
             if (carryable != null && carrior != null)
             {
@@ -41,9 +41,7 @@ public class Interactor : MonoBehaviour
             if (displayable != null && displayer != null)
             {
                 ClearInteractable();
-                GameContext.Instance.DialogManager.DisplayYesNoDialog("test", "test", null, null);
-
-                // displayer.Display(displayable);
+                displayable.Display();
                 return;
             }
         }

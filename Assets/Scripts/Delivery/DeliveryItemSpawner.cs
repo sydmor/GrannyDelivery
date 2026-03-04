@@ -3,7 +3,6 @@ using UnityEngine;
 public class DeliveryItemSpawner : MonoBehaviour
 {
 
-    public static DeliveryItemSpawner Instance;
     private PickupPoint[] _pickupPoints;
     [SerializeField] private GameObject _player;
 
@@ -17,15 +16,6 @@ public class DeliveryItemSpawner : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Debug.LogWarning("A DeliveryItemSpawner already exists.");
-        }
-        else
-        {
-            Instance = this;
-        }
-
         _pickupPoints = FindObjectsByType<PickupPoint>(FindObjectsSortMode.None);
     }
 
@@ -44,7 +34,7 @@ public class DeliveryItemSpawner : MonoBehaviour
         return _spawnPosition;
     }
 
-    public void Spawn(DeliveryItemType itemType)
+    public GameObject Spawn(DeliveryItemType itemType)
     {
         GameObject prefab;
         if (itemType == DeliveryItemType.Box)
@@ -57,11 +47,12 @@ public class DeliveryItemSpawner : MonoBehaviour
             prefab = _basketPrefab;
         else
         {
-            Debug.Log("A Prefab for " + itemType + " has not been assigned");
-            return;
+            Debug.Log("A Prefab for " + itemType + " has not been assigned. Defaulting to Basket");
+            prefab = _basketPrefab;
         }
 
-        Instantiate(prefab, _spawnPosition, Quaternion.identity);
+        GameObject deliverable = Instantiate(prefab, _spawnPosition, Quaternion.identity);
         _spawnPosition = Vector3.zero;
+        return deliverable;
     }
 }

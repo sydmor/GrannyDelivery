@@ -8,6 +8,7 @@ public class GameContext : MonoBehaviour
     public SpriteManager SpriteManager { get; private set; }
     public RatingService RatingService { get; private set; }
     public TimerService TimerService { get; private set; }
+    public PlayerInputManager PlayerInputManager { get; private set; }
     public DeliveryService DeliveryService { get; private set; }
     public DeliveryHelper DeliveryHelper { get; private set; }
     public DialogManager DialogManager { get; private set; }
@@ -36,6 +37,10 @@ public class GameContext : MonoBehaviour
         TimerService = GetComponentInChildren<TimerService>();
         if (TimerService == null)
             Debug.LogError("TimerService was not found.  Be sure there is a TimerService in GameContext.");
+
+        PlayerInputManager = GetComponentInChildren<PlayerInputManager>();
+        if (PlayerInputManager == null)
+            Debug.LogError("PlayerInputManager was not found.  Be sure there is a PlayerInputManager in GameContext.");
 
         DeliveryService = GetComponentInChildren<DeliveryService>();
         if (DeliveryService == null)

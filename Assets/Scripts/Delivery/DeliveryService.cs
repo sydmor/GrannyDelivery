@@ -13,6 +13,8 @@ public class DeliveryService : MonoBehaviour
     private readonly DeliverySession _currentSession = new();
     private readonly List<DeliveryModel> _deliveryOptions = new();
 
+    private GameObject _deliverable;
+
 
     void Awake()
     {
@@ -40,7 +42,7 @@ public class DeliveryService : MonoBehaviour
     public void StartDelivery(DeliveryModel delivery)
     {
         RefreshDeliveryOptions();
-        _deliveryItemSpawner.Spawn(delivery.ItemType);
+        _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
         GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit);
         _currentSession.Start(delivery);
     }
@@ -55,6 +57,7 @@ public class DeliveryService : MonoBehaviour
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
         DeliveryModel cancelledDelivery = _currentSession.Cancel();
         GameContext.Instance.RatingService.DecreaseRating(1);
+        DestroyDeliverable();
     }
 
     public void CompleteDelivery()
@@ -63,6 +66,7 @@ public class DeliveryService : MonoBehaviour
         DeliveryModel completedDelivery = _currentSession.Complete();
         GameContext.Instance.RatingService.IncreaseRating(1);
         GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
+        DestroyDeliverable(5);
     }
 
     public void RefreshDeliveryOptions()
@@ -72,5 +76,27 @@ public class DeliveryService : MonoBehaviour
         DeliveryModel med = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.MED);
         DeliveryModel hard = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.HARD);
         _deliveryOptions.AddRange(new List<DeliveryModel> { easy, med, hard });
+    }
+
+    private void DestroyDeliverable()
+    {
+        DestroyDeliverable(0);
+    }
+
+    private void DestroyDeliverable(float seconds)
+    {
+        if (!_deliverable) return;
+
+        void destroyGameObject()
+        {
+            Destroy(_deliverable);
+            _deliverable = null;
+        }
+
+        if (seconds > 0)
+            GameContext.Instance.TimerService.StartTimer(
+                gameObject.GetInstanceID().ToString(), seconds, destroyGameObject);
+        else
+            destroyGameObject();
     }
 }

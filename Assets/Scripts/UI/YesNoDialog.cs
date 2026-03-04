@@ -43,7 +43,6 @@ public class YesNoDialog : MonoBehaviour, IDialog, INavigatable
 
     public void OnNavigate(Vector2 direction)
     {
-        Debug.Log(direction);
         Animator yesAnim = _yesButton.GetComponent<Animator>();
         Animator noAnim = _noButton.GetComponent<Animator>();
 

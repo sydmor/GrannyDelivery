@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
-public class PlayerUIInteractionHandler : MonoBehaviour
+public class PlayerInputUIHandler : MonoBehaviour
 {
     private PlayerInput _playerInput;
 
@@ -10,22 +10,6 @@ public class PlayerUIInteractionHandler : MonoBehaviour
     public bool Close { get; private set; }
     public bool Submit { get; private set; }
 
-    void Awake()
-    {
-        _playerInput = GetComponent<PlayerInput>();
-        if (!_playerInput)
-            Debug.LogError("PlayerInput component was not assigned to " + name);
-    }
-
-    public void Enable()
-    {
-        _playerInput.SwitchCurrentActionMap("UI");
-    }
-
-    public void Disable()
-    {
-        _playerInput.SwitchCurrentActionMap("Player");
-    }
 
     public void OnNavigate(InputValue value)
     {
