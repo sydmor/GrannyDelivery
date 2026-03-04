@@ -15,11 +15,12 @@ public class SpriteManager : MonoBehaviour
             return;
         }
         Instance = this;
+        LoadAllSprites();
+
     }
 
     void Start()
     {
-        LoadAllSprites();
     }
 
     private void LoadAllSprites()

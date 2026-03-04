@@ -3,7 +3,7 @@ using UnityEngine;
 public class RatingService : MonoBehaviour
 {
     public static RatingService Instance;
-
+    [SerializeField] private int _initialRating = 3;
     private int _rating;
     private const int _minRating = 0;
     private const int _maxRating = 5;
@@ -15,6 +15,7 @@ public class RatingService : MonoBehaviour
             Debug.Log("An instance of RatingService has already been created");
         }
         Instance = this;
+        _rating = _initialRating;
     }
 
     public void IncreaseRating(int amount)
