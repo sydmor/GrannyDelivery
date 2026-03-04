@@ -26,10 +26,14 @@ public class YesNoDialog : MonoBehaviour, IDialog, INavigatable
     [SerializeField] private Button _yesButton;
     [SerializeField] private Button _noButton;
 
+    private Button _selectedButton;
+
     public void Build(YesNoDialogConfig config)
     {
         _titleText.text = config.Title;
         _messageText.text = config.Message;
+        _yesButton.onClick.AddListener(() => config.OnYes.Invoke());
+        _noButton.onClick.AddListener(() => config.OnNo.Invoke());
     }
 
     public void Display()
@@ -45,13 +49,27 @@ public class YesNoDialog : MonoBehaviour, IDialog, INavigatable
 
         if (direction == Vector2.right)
         {
+            _selectedButton = _yesButton;
             yesAnim.SetTrigger("Highlighted");
             noAnim.SetTrigger("Normal");
         }
         else if (direction == Vector2.left)
         {
+            _selectedButton = _noButton;
             noAnim.SetTrigger("Highlighted");
             yesAnim.SetTrigger("Normal");
+        }
+    }
+
+    public void OnSubmit()
+    {
+        if (_selectedButton == _yesButton)
+        {
+            _yesButton.onClick.Invoke();
+        }
+        else if (_selectedButton == _noButton)
+        {
+            _noButton.onClick.Invoke();
         }
     }
 
@@ -60,6 +78,8 @@ public class YesNoDialog : MonoBehaviour, IDialog, INavigatable
         gameObject.SetActive(false);
         _titleText.text = "";
         _messageText.text = "";
+        _yesButton.onClick.RemoveAllListeners();
+        _noButton.onClick.RemoveAllListeners();
 
         Animator yesAnim = _yesButton.GetComponent<Animator>();
         Animator noAnim = _noButton.GetComponent<Animator>();

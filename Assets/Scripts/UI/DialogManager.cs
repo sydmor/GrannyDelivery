@@ -7,9 +7,14 @@ public interface IDialog
     void Reset();
 }
 
-public interface INavigatable
+public interface INavigatable : ISubmittable
 {
     void OnNavigate(Vector2 direction);
+}
+
+public interface ISubmittable
+{
+    void OnSubmit();
 }
 
 
@@ -39,6 +44,15 @@ public class DialogManager : MonoBehaviour
                 navigatable.OnNavigate(direction);
             }
         }
+        if (_currentDialog != null && _currentDialog is ISubmittable submittable)
+        {
+            bool submit = _playerUIInteractionHandler.Submit;
+            if (submit)
+            {
+                submittable.OnSubmit();
+                _playerUIInteractionHandler.ConsumeSubmit();
+            }
+        }
     }
 
     private void DisplayDialog(IDialog dialog)
@@ -63,7 +77,7 @@ public class DialogManager : MonoBehaviour
         // To ensure dialog is reset before the action is invoked, we will wrap the action.
         Action wrappedYes = WrapAction(onYes, _yesNoDialog);
         Action wrappedNo = WrapAction(onNo, _yesNoDialog);
-        YesNoDialogConfig config = new(title, message, onYes, onNo);
+        YesNoDialogConfig config = new(title, message, wrappedYes, wrappedNo);
         _yesNoDialog.Build(config);
         DisplayDialog(_yesNoDialog);
     }
