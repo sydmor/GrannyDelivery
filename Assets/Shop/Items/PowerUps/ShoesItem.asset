@@ -16,3 +16,12 @@ MonoBehaviour:
   price: 20
   item: {fileID: 0}
   description: Provides permanent speed boost.
+  isDog: 0
+  addToHotbar: 0
+  stackable: 0
+  maxStack: 1
+  effectType: 2
+  effectMagnitude: 1.5
+  effectDurationSeconds: 0
+  inventoryCapacityBonus: 0
+  useAnimationTrigger: 

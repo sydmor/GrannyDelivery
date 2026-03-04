@@ -1,5 +1,8 @@
 using TMPro;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM || ENABLE_LEGACY_INPUT_MANAGER
+using UnityEngine.EventSystems;
+#endif
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -10,16 +13,19 @@ public class DeveloperMenu : MonoBehaviour
     [SerializeField] private GameObject menuRoot;
     [SerializeField] private TMP_InputField moneyInputField;
     [SerializeField] private TextMeshProUGUI statusText;
+    [SerializeField] private TextMeshProUGUI speedText;
 
     [Header("Behavior")]
     [SerializeField] private bool pauseGameWhenOpen = false;
 
     private PlayerWallet wallet;
+    private PlayerMovementRootMotion playerMovement;
     private bool isOpen;
 
     private void Awake()
     {
         wallet = PlayerWallet.Instance != null ? PlayerWallet.Instance : FindFirstObjectByType<PlayerWallet>();
+        playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
 
         if (menuRoot != null)
         {
@@ -32,6 +38,11 @@ public class DeveloperMenu : MonoBehaviour
         if (WasTogglePressed())
         {
             ToggleMenu();
+        }
+
+        if (isOpen)
+        {
+            RefreshSpeedDisplay();
         }
     }
 
@@ -52,6 +63,8 @@ public class DeveloperMenu : MonoBehaviour
         if (isOpen)
         {
             PrepopulateMoneyInput();
+            ClearMoneyFieldFocus();
+            RefreshSpeedDisplay();
             SetStatus(string.Empty);
         }
     }
@@ -86,12 +99,95 @@ public class DeveloperMenu : MonoBehaviour
         SetStatus($"Money set to ${wallet.CurrentMoney}");
     }
 
+    public void ResetPowerupEffects()
+    {
+        if (playerMovement == null)
+        {
+            playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
+        }
+
+        if (playerMovement == null)
+        {
+            SetStatus("Player movement was not found.");
+            RefreshSpeedDisplay();
+            return;
+        }
+
+        playerMovement.ResetPowerupEffects();
+        RefreshSpeedDisplay();
+        SetStatus("Cleared active powerup effects and reset player speed.");
+    }
+
+    public void IncreaseSpeed()
+    {
+        AdjustSpeedBy(0.5f);
+    }
+
+    public void DecreaseSpeed()
+    {
+        AdjustSpeedBy(-0.5f);
+    }
+
     private void PrepopulateMoneyInput()
     {
         if (wallet != null && moneyInputField != null)
         {
             moneyInputField.text = wallet.CurrentMoney.ToString();
         }
+    }
+
+    private void ClearMoneyFieldFocus()
+    {
+        if (moneyInputField != null)
+        {
+            moneyInputField.DeactivateInputField();
+            moneyInputField.ReleaseSelection();
+        }
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
+    private void AdjustSpeedBy(float delta)
+    {
+        if (playerMovement == null)
+        {
+            playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
+        }
+
+        if (playerMovement == null)
+        {
+            SetStatus("Player movement was not found.");
+            RefreshSpeedDisplay();
+            return;
+        }
+
+        playerMovement.AdjustBaseSpeedBy(delta);
+        RefreshSpeedDisplay();
+        SetStatus($"Adjusted player speed by {delta:+0.0;-0.0}. Current speed: {playerMovement.CurrentSpeed:0.00}");
+    }
+
+    private void RefreshSpeedDisplay()
+    {
+        if (speedText == null)
+        {
+            return;
+        }
+
+        if (playerMovement == null)
+        {
+            playerMovement = FindFirstObjectByType<PlayerMovementRootMotion>();
+        }
+
+        if (playerMovement == null)
+        {
+            speedText.text = "Speed: N/A";
+            return;
+        }
+
+        speedText.text = $"Speed: {playerMovement.CurrentSpeed:0.00}";
     }
 
     private void SetStatus(string message)

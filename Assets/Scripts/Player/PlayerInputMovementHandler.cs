@@ -11,13 +11,19 @@ public class PlayerInputMovementHandler : MonoBehaviour
     public Vector2 Movement { get; private set; }
     public Vector3 Direction { get; private set; }
 
-    private PlayerInput _playerInput;
+    private InputAction _moveAction;
 
     public void Awake()
     {
-        _playerInput = GetComponent<PlayerInput>();
-        if (!_playerInput)
+        PlayerInput playerInput = GetComponent<PlayerInput>();
+        if (!playerInput)
             Debug.LogError("PlayerInput component is not attached to " + name);
+        else
+        {
+            _moveAction = playerInput.actions["Move"];
+            if (_moveAction == null)
+                Debug.LogError("Move action does not exist for playerInput");
+        }
     }
 
     public void OnMove(InputValue value)
@@ -35,21 +41,20 @@ public class PlayerInputMovementHandler : MonoBehaviour
     }
 
     /*
-    Enables input and ensure that current input value is mapped to Movement and Direction
+    Enables move action and ensure that current input value is mapped to Movement and Direction
     */
     public void EnableInput()
     {
-        _playerInput.ActivateInput();
-        // InputAction moveAction = _playerInput.actions["Move"];
-        // MapMoveInputValue(moveAction.ReadValue<Vector2>());
+        _moveAction.Enable();
+        MapMoveInputValue(_moveAction.ReadValue<Vector2>());
     }
 
     /*
-    Disables input and stops and changes to movement and direction
+    Disables move action and stops and changes to movement and direction
     */
     public void DisableInput()
     {
-        _playerInput.DeactivateInput();
+        _moveAction.Disable();
         Movement = Vector2.zero;
         Direction = Vector3.zero;
     }

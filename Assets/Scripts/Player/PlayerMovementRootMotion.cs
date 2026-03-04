@@ -18,20 +18,24 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
+    private float defaultRootMovementSpeed;
+    private float initialRootMovementSpeed;
+    private float permanentSpeedMultiplier = 1f;
+    private float activeTemporaryMultiplier = 1f;
 
     // Variables used for speed boost
-    private float originalSpeed;
     private Coroutine speedBoostCoroutine;
 
-    // Do not change this to change character speed.  It is used to determine appropriate time length for delivery.
-    public float BaseRootMovementSpeed { get; private set; }
+    public float CurrentSpeed => rootMovementSpeed;
+    public float BaseSpeed => defaultRootMovementSpeed;
 
     void Awake()
     {
-        BaseRootMovementSpeed = rootMovementSpeed;
         _anim = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
         _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
+        defaultRootMovementSpeed = rootMovementSpeed;
+        initialRootMovementSpeed = rootMovementSpeed;
 
         // Camera jitter is common when following a non-interpolated Rigidbody.
         if (_rb.interpolation == RigidbodyInterpolation.None)
@@ -113,19 +117,55 @@ public class PlayerMovementRootMotion : MonoBehaviour
     // Coroutine used for speed boost
     private IEnumerator SpeedBoostRoutine(float multiplier, float duration)
     {
-        originalSpeed = rootMovementSpeed;
-
-        rootMovementSpeed *= multiplier;
+        activeTemporaryMultiplier = multiplier;
+        RefreshRootMovementSpeed();
 
         yield return new WaitForSeconds(duration);
 
-        rootMovementSpeed = originalSpeed;
+        activeTemporaryMultiplier = 1f;
+        RefreshRootMovementSpeed();
         speedBoostCoroutine = null;
     }
 
     public void SetSpeed(float mult)
     {
-        rootMovementSpeed *= mult;
+        permanentSpeedMultiplier *= mult;
+        RefreshRootMovementSpeed();
+    }
+
+    public void AdjustBaseSpeedBy(float amount)
+    {
+        initialRootMovementSpeed = Mathf.Max(0.1f, initialRootMovementSpeed + amount);
+        RefreshRootMovementSpeed();
+    }
+
+    public void ResetPowerupEffects()
+    {
+        if (speedBoostCoroutine != null)
+        {
+            StopCoroutine(speedBoostCoroutine);
+            speedBoostCoroutine = null;
+        }
+
+        activeTemporaryMultiplier = 1f;
+        permanentSpeedMultiplier = 1f;
+        initialRootMovementSpeed = defaultRootMovementSpeed;
+        RefreshRootMovementSpeed();
+    }
+
+    public void PlayItemUseAnimation(string triggerName)
+    {
+        if (_anim == null || string.IsNullOrWhiteSpace(triggerName))
+        {
+            return;
+        }
+
+        if (!HasAnimatorParameter(triggerName, AnimatorControllerParameterType.Trigger))
+        {
+            return;
+        }
+
+        _anim.SetTrigger(triggerName);
     }
 
     // Item gives speed boost to character - calls this function
@@ -138,5 +178,23 @@ public class PlayerMovementRootMotion : MonoBehaviour
         }
 
         speedBoostCoroutine = StartCoroutine(SpeedBoostRoutine(multiplier, duration));
+    }
+
+    private bool HasAnimatorParameter(string parameterName, AnimatorControllerParameterType parameterType)
+    {
+        foreach (AnimatorControllerParameter parameter in _anim.parameters)
+        {
+            if (parameter.type == parameterType && parameter.name == parameterName)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void RefreshRootMovementSpeed()
+    {
+        rootMovementSpeed = initialRootMovementSpeed * permanentSpeedMultiplier * activeTemporaryMultiplier;
     }
 }
