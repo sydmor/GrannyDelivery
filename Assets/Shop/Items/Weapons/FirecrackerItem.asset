@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c80e2304962b564459de29d9fd3a33a8, type: 3}
+  m_Name: FirecrackerItem
+  m_EditorClassIdentifier: 
+  itemName: Firecracker
+  price: 10
+  item: {fileID: 1942185097591272270, guid: 325b7c337c6694457a117ac332e02463, type: 3}
+  hotbarIcon: {fileID: 2800000, guid: f126d13de649d453b8371ce62be540f6, type: 3}
+  description: Toss a firecracker that scares nearby bullies away for a few seconds.
+  isDog: 0
+  addToHotbar: 1
+  stackable: 1
+  maxStack: 5
+  effectType: 4
+  effectMagnitude: 1
+  effectDurationSeconds: 0
+  inventoryCapacityBonus: 0
+  useAnimationTrigger: 
+  deployForwardDistance: 1.5
+  deployUpwardOffset: 0.35
+  deployForwardImpulse: 5
+  deployUpwardImpulse: 1.5

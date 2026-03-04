@@ -5,7 +5,8 @@ public enum ShopItemEffectType
     None,
     TemporarySpeedBoost,
     PermanentSpeedBoost,
-    ExpandInventory
+    ExpandInventory,
+    DeployPrefab
 }
 
 [CreateAssetMenu(menuName = "Shop/Item")]
@@ -14,6 +15,7 @@ public class ShopItem : ScriptableObject
     public string itemName;
     public int price;
     public GameObject item;
+    public Texture2D hotbarIcon;
     public string description;
     public bool isDog;
     [Header("Inventory")]
@@ -27,4 +29,8 @@ public class ShopItem : ScriptableObject
     public float effectDurationSeconds;
     public int inventoryCapacityBonus;
     public string useAnimationTrigger = "drink";
+    public float deployForwardDistance = 1.25f;
+    public float deployUpwardOffset = 0.25f;
+    public float deployForwardImpulse = 4f;
+    public float deployUpwardImpulse = 1.5f;
 }

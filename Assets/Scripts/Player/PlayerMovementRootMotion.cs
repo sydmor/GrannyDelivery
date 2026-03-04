@@ -18,6 +18,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
+    private float defaultRootMovementSpeed;
     private float initialRootMovementSpeed;
     private float permanentSpeedMultiplier = 1f;
     private float activeTemporaryMultiplier = 1f;
@@ -26,13 +27,14 @@ public class PlayerMovementRootMotion : MonoBehaviour
     private Coroutine speedBoostCoroutine;
 
     public float CurrentSpeed => rootMovementSpeed;
-    public float BaseSpeed => initialRootMovementSpeed;
+    public float BaseSpeed => defaultRootMovementSpeed;
 
     void Awake()
     {
         _anim = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
         _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
+        defaultRootMovementSpeed = rootMovementSpeed;
         initialRootMovementSpeed = rootMovementSpeed;
 
         // Camera jitter is common when following a non-interpolated Rigidbody.
@@ -131,6 +133,12 @@ public class PlayerMovementRootMotion : MonoBehaviour
         RefreshRootMovementSpeed();
     }
 
+    public void AdjustBaseSpeedBy(float amount)
+    {
+        initialRootMovementSpeed = Mathf.Max(0.1f, initialRootMovementSpeed + amount);
+        RefreshRootMovementSpeed();
+    }
+
     public void ResetPowerupEffects()
     {
         if (speedBoostCoroutine != null)
@@ -141,6 +149,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
         activeTemporaryMultiplier = 1f;
         permanentSpeedMultiplier = 1f;
+        initialRootMovementSpeed = defaultRootMovementSpeed;
         RefreshRootMovementSpeed();
     }
 

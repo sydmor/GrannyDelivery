@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 #endif
 
@@ -76,7 +75,6 @@ public class PlayerWallet : MonoBehaviour
         }
 
         HandleHotbarSelectionInput();
-        HandleHotbarUseInput();
     }
 
     public bool CanAfford(int amount) => amount >= 0 && currentMoney >= amount;
@@ -168,7 +166,10 @@ public class PlayerWallet : MonoBehaviour
             playerMovement.PlayItemUseAnimation(item.useAnimationTrigger);
         }
 
-        ApplyItemEffect(item);
+        if (!ApplyItemEffect(item))
+        {
+            return false;
+        }
 
         slot.quantity--;
         RemoveStoredInventoryEntry(item);
@@ -199,6 +200,24 @@ public class PlayerWallet : MonoBehaviour
 
         selectedHotbarIndex = index;
         OnHotbarSelectionChanged?.Invoke(selectedHotbarIndex);
+    }
+
+    public bool OnHotbarSlotClicked(int index)
+    {
+        EnsureHotbarSlots();
+
+        if (index < 0 || index >= HotbarSlots.Count)
+        {
+            return false;
+        }
+
+        if (selectedHotbarIndex != index)
+        {
+            SelectHotbarIndex(index);
+            return false;
+        }
+
+        return UseSelectedHotbarItem();
     }
 
     private void EnsureHotbarSlots()
@@ -333,11 +352,11 @@ public class PlayerWallet : MonoBehaviour
         return -1;
     }
 
-    private void ApplyItemEffect(ShopItem item)
+    private bool ApplyItemEffect(ShopItem item)
     {
         if (item == null)
         {
-            return;
+            return false;
         }
 
         switch (item.effectType)
@@ -346,27 +365,62 @@ public class PlayerWallet : MonoBehaviour
                 if (playerMovement == null)
                 {
                     Debug.LogWarning("Tried to use a speed boost item, but PlayerMovementRootMotion was not found.");
-                    return;
+                    return false;
                 }
 
                 playerMovement.ActivateSpeedBoost(item.effectMagnitude, item.effectDurationSeconds);
                 Debug.Log($"Activating {item.effectDurationSeconds} second speed boost");
-                break;
+                return true;
             case ShopItemEffectType.PermanentSpeedBoost:
                 if (playerMovement == null)
                 {
                     Debug.LogWarning("Tried to use a permanent speed item, but PlayerMovementRootMotion was not found.");
-                    return;
+                    return false;
                 }
 
                 playerMovement.SetSpeed(item.effectMagnitude);
                 Debug.Log($"Activating permanent {item.effectMagnitude}x speed boost");
-                break;
+                return true;
             case ShopItemEffectType.ExpandInventory:
                 inventoryCap += Mathf.Max(0, item.inventoryCapacityBonus);
                 Debug.Log($"Increasing inventory by {item.inventoryCapacityBonus}");
-                break;
+                return true;
+            case ShopItemEffectType.DeployPrefab:
+                return TryDeployPrefab(item);
+            default:
+                return true;
         }
+    }
+
+    private bool TryDeployPrefab(ShopItem item)
+    {
+        if (item.item == null)
+        {
+            Debug.LogWarning($"Tried to deploy {item.itemName}, but no prefab is assigned.");
+            return false;
+        }
+
+        Transform deployOrigin = playerMovement != null ? playerMovement.transform : transform;
+
+        Vector3 forward = Vector3.ProjectOnPlane(deployOrigin.forward, Vector3.up).normalized;
+        if (forward.sqrMagnitude < 0.001f)
+        {
+            forward = Vector3.forward;
+        }
+
+        Vector3 spawnPosition = deployOrigin.position
+            + forward * item.deployForwardDistance
+            + Vector3.up * item.deployUpwardOffset;
+
+        GameObject deployedObject = Instantiate(item.item, spawnPosition, Quaternion.identity);
+
+        if (deployedObject.TryGetComponent<Rigidbody>(out Rigidbody rigidbody))
+        {
+            Vector3 impulse = forward * item.deployForwardImpulse + Vector3.up * item.deployUpwardImpulse;
+            rigidbody.AddForce(impulse, ForceMode.Impulse);
+        }
+
+        return true;
     }
 
     private void RemoveStoredInventoryEntry(ShopItem item)
@@ -388,16 +442,6 @@ public class PlayerWallet : MonoBehaviour
                 return;
             }
         }
-    }
-
-    private void HandleHotbarUseInput()
-    {
-        if (!WasUseItemPressed() || IsPointerOverUi())
-        {
-            return;
-        }
-
-        UseSelectedHotbarItem();
     }
 
     private bool WasHotbarKeyPressed(int hotbarIndex)
@@ -423,26 +467,6 @@ public class PlayerWallet : MonoBehaviour
         }
 #elif ENABLE_LEGACY_INPUT_MANAGER
         return Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + hotbarIndex));
-#else
-        return false;
-#endif
-    }
-
-    private bool WasUseItemPressed()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-#elif ENABLE_LEGACY_INPUT_MANAGER
-        return Input.GetMouseButtonDown(0);
-#else
-        return false;
-#endif
-    }
-
-    private bool IsPointerOverUi()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
 #else
         return false;
 #endif
