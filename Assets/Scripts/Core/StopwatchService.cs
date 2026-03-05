@@ -47,12 +47,12 @@ public class StopwatchService : MonoBehaviour
         }
     }
 
-    public void AddStopwatch(string id)
+    public void StartStopwatch(string id)
     {
         _stopwatches[id] = new(id);
     }
 
-    public float GetTime(string id)
+    public float GetCurrentTime(string id)
     {
         if (_stopwatches.ContainsKey(id))
         {
@@ -61,7 +61,7 @@ public class StopwatchService : MonoBehaviour
         return float.NegativeInfinity;
     }
 
-    public void Pause(string id)
+    public void PauseStopwatch(string id)
     {
         if (_stopwatches.ContainsKey(id))
         {
@@ -69,7 +69,7 @@ public class StopwatchService : MonoBehaviour
         }
     }
 
-    public void Resume(string id)
+    public void ResumeStopwatch(string id)
     {
         if (_stopwatches.ContainsKey(id))
         {
@@ -77,7 +77,7 @@ public class StopwatchService : MonoBehaviour
         }
     }
 
-    public void Remove(string id)
+    public void RemoveStopwatch(string id)
     {
         if (_stopwatches.ContainsKey(id))
         {

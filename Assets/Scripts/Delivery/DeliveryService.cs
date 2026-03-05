@@ -44,7 +44,13 @@ public class DeliveryService : MonoBehaviour
     {
         RefreshDeliveryOptions();
         _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
-        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit);
+
+        void startStopwatch()
+        {
+            GameContext.Instance.StopwatchService.StartStopwatch(StopwatchKeys.DELIVERY);
+        }
+
+        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit, startStopwatch);
         _currentSession.Start(delivery);
 
         _deliveryItemEffectController = new DeliveryItemEffectController(_player, delivery);
@@ -68,6 +74,7 @@ public class DeliveryService : MonoBehaviour
     public void CancelDelivery()
     {
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
         DeliveryModel cancelledDelivery = _currentSession.Cancel();
         GameContext.Instance.RatingService.DecreaseRating(1);
         _deliveryItemEffectController.Clear();
@@ -77,6 +84,7 @@ public class DeliveryService : MonoBehaviour
     public void CompleteDelivery()
     {
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
         DeliveryModel completedDelivery = _currentSession.Complete();
         GameContext.Instance.RatingService.IncreaseRating(1);
         GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
