@@ -9,6 +9,7 @@ public class TimerModel
     public float Duration;
     public float RemainingTime;
     public Action OnCompleted;
+    private bool _onCompletedInvoked = false;
 
     public TimerModel(string id, float duration)
     {
@@ -45,7 +46,11 @@ public class TimerModel
         {
             IsRunning = false;
             RemainingTime = 0;
-            OnCompleted?.Invoke();
+            if (!_onCompletedInvoked)
+            {
+                OnCompleted?.Invoke();
+                _onCompletedInvoked = true;
+            }
         }
     }
 
@@ -96,8 +101,8 @@ public class TimerService : MonoBehaviour
 
     public void StartTimer(string timerId, float duration, Action onCompleted)
     {
-        TimerModel timerModel = new TimerModel(timerId, duration, onCompleted);
-        _timers.Add(timerId, timerModel);
+        TimerModel timerModel = new(timerId, duration, onCompleted);
+        _timers[timerId] = timerModel;
     }
 
     public void RemoveTimer(string timerId)
