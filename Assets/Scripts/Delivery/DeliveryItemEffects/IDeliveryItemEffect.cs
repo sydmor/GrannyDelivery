@@ -1,5 +1,5 @@
 public interface IDeliveryItemEffect
 {
-    void Apply(DeliveryEffectContext context);
-    void Remove(DeliveryEffectContext context);
+    void Apply(DeliveryItemEffectContext context);
+    void Remove(DeliveryItemEffectContext context);
 }

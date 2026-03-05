@@ -4,12 +4,12 @@ using UnityEngine;
 public class DeliveryItemEffectController
 {
     private readonly List<IDeliveryItemEffect> _deliveryEffects = new();
-    private readonly DeliveryEffectContext _context;
+    private readonly DeliveryItemEffectContext _context;
     private bool effectApplied = false;
 
     public DeliveryItemEffectController(GameObject player, DeliveryModel delivery)
     {
-        _context = new DeliveryEffectContext(player, delivery);
+        _context = new DeliveryItemEffectContext(player, delivery);
     }
 
     public void AddDeliveryEffect(IDeliveryItemEffect effect)
