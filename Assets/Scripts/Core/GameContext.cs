@@ -7,6 +7,7 @@ public class GameContext : MonoBehaviour
     public PlayerWallet PlayerWallet { get; private set; }
     public SpriteManager SpriteManager { get; private set; }
     public RatingService RatingService { get; private set; }
+    public StopwatchService StopwatchService { get; private set; }
     public TimerService TimerService { get; private set; }
     public PlayerInputManager PlayerInputManager { get; private set; }
     public DeliveryService DeliveryService { get; private set; }
@@ -38,6 +39,10 @@ public class GameContext : MonoBehaviour
         TimerService = GetComponentInChildren<TimerService>();
         if (TimerService == null)
             Debug.LogError("TimerService was not found.  Be sure there is a TimerService in GameContext.");
+
+        StopwatchService = GetComponentInChildren<StopwatchService>();
+        if (StopwatchService == null)
+            Debug.LogError("StopwatchService was not found.  Be sure there is a StopwatchService in GameContext.");
 
         PlayerInputManager = GetComponentInChildren<PlayerInputManager>();
         if (PlayerInputManager == null)
