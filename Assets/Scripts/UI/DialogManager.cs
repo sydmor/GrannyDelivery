@@ -74,6 +74,7 @@ public class DialogManager : MonoBehaviour
         GameContext.Instance.PlayerInputManager.EnterUIMode();
         _currentDialog = dialog;
         _currentDialog.Display();
+        Time.timeScale = 0f;
     }
 
     public void CloseDialog()
@@ -82,6 +83,7 @@ public class DialogManager : MonoBehaviour
         {
             _currentDialog.Reset();
             _currentDialog = null;
+            Time.timeScale = 1f;
             GameContext.Instance.PlayerInputManager.EnterPlayMode();
         }
     }

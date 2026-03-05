@@ -13227,7 +13227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f4e2c504fb894a4a9c082def722cc46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _following: {fileID: 0}
+  _following: {fileID: 954754320}
 --- !u!114 &369915087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71425,6 +71425,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 6646521484439932160, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
+      propertyPath: _following
+      value: 
+      objectReference: {fileID: 369915085}
     - target: {fileID: 6887286721454646265, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
       propertyPath: m_Name
       value: Player
