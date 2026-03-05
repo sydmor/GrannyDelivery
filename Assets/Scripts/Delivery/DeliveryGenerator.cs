@@ -37,6 +37,7 @@ public class DeliveryGenerator
         deliveryModel.InitialTimeLimit = timeLimit;
         deliveryModel.RewardAmount = reward;
         deliveryModel.Difficulty = difficulty;
+        AddDeliveryEffects(deliveryModel);
         return deliveryModel;
     }
 
@@ -51,6 +52,19 @@ public class DeliveryGenerator
     private DeliveryItemType getRandomItemType()
     {
         return (DeliveryItemType)Random.Range(0, 4);
+    }
+
+    private void AddDeliveryEffects(DeliveryModel delivery)
+    {
+        DeliveryItemType itemType = delivery.ItemType;
+        if (itemType == DeliveryItemType.Bottle)
+        {
+            delivery.DeliveryItemEffects.Add(new PreventPlayerDropDeliveryItemEffect());
+        }
+        else if (itemType == DeliveryItemType.Box)
+        {
+            delivery.DeliveryItemEffects.Add(new SlowPlayerDeliveryItemEffect());
+        }
     }
 
 }

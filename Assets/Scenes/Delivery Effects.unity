@@ -6445,6 +6445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bf95560daaba4969b10437523449c20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _player: {fileID: 326164993}
   _deliveryZonePicker: {fileID: 567355721}
   _deliveryItemSpawner: {fileID: 1970414346}
 --- !u!1001 &183589678
