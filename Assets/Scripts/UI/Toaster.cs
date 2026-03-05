@@ -1,23 +1,49 @@
+using System.Threading;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Animator))]
 public class Toaster : MonoBehaviour
 {
     public bool Show;
     public string Message;
     public ToastType Type = ToastType.INFO;
+    public float Duration = 0f;
 
     [SerializeField] private Image _messagePanel;
     [SerializeField] private TextMeshProUGUI _messageText;
     [SerializeField] private Color _infoColor;
     [SerializeField] private Color _warnColor;
     [SerializeField] private Color _errorColor;
+    [SerializeField] private float _fadeSpeed = 5f;
 
     private bool _showing = false;
-    private Animator _anim;
+    private float _targetAlpha = 0f;
+    private float _currAlpha = 0f;
+
+    void Start()
+    {
+        Color panelColor = _messagePanel.color;
+        panelColor.a = _currAlpha;
+        _messagePanel.color = panelColor;
+
+        Color textColor = _messageText.color;
+        textColor.a = _currAlpha;
+        _messageText.color = textColor;
+    }
+
+    void Update()
+    {
+        _currAlpha = Mathf.Lerp(_currAlpha, _targetAlpha, _fadeSpeed * Time.deltaTime);
+
+        Color panelColor = _messagePanel.color;
+        panelColor.a = _currAlpha;
+        _messagePanel.color = panelColor;
+
+        Color textColor = _messageText.color;
+        textColor.a = _currAlpha;
+        _messageText.color = textColor;
+    }
 
 
     void LateUpdate()
@@ -26,6 +52,8 @@ public class Toaster : MonoBehaviour
         {
             ChangeToastMessage();
             ChangeToastColor();
+            ResetTimer();
+            StartTimer();
             _showing = true;
             Show = false;
         }
@@ -34,18 +62,34 @@ public class Toaster : MonoBehaviour
         {
             ChangeToastMessage();
             ChangeToastColor();
+            StartTimer();
             FadeIn();
             _showing = true;
             Show = false;
         }
 
-        if (ShouldCloseToast)
+        if (ShouldCloseToast && GameContext.Instance.TimerService.IsCompleted(TimerKeys.TOAST))
         {
             FadeOut();
             _showing = false;
         }
 
 
+    }
+
+    private void StartTimer()
+    {
+        TimerService timerService = GameContext.Instance.TimerService;
+        timerService.StartTimer(TimerKeys.TOAST, Duration);
+    }
+
+    private void ResetTimer()
+    {
+        TimerService timerService = GameContext.Instance.TimerService;
+        if (timerService.IsRunning(TimerKeys.TOAST))
+        {
+            timerService.RemoveTimer(TimerKeys.TOAST);
+        }
     }
 
     private void ChangeToastColor()
@@ -68,17 +112,18 @@ public class Toaster : MonoBehaviour
             Debug.Log("ToastType." + Type + " has not been mapped to a color.");
         }
 
+        color.a = _currAlpha;
         _messagePanel.color = color;
     }
 
     private void FadeIn()
     {
-        _anim.SetTrigger("fadeIn");
+        _targetAlpha = 1f;
     }
 
     private void FadeOut()
     {
-        _anim.SetTrigger("fadeIn");
+        _targetAlpha = 0f;
     }
 
     private void ChangeToastMessage()
