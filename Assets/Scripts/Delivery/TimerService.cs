@@ -58,6 +58,7 @@ public class TimerModel
 public static class TimerKeys
 {
     public readonly static string DELIVERY = "DELIVERY";
+    public readonly static string TOAST = "TOAST";
 }
 
 
@@ -85,6 +86,7 @@ public class TimerService : MonoBehaviour
         foreach (var timer in _timers.Values)
         {
             timer.Update(deltaTime);
+            if ()
         }
     }
 
@@ -109,15 +111,21 @@ public class TimerService : MonoBehaviour
 
     public float GetRemainingTime(string timerId)
     {
-        TimerModel timerModel = _timers[timerId];
         if (_timers.ContainsKey(timerId))
         {
+            TimerModel timerModel = _timers[timerId];
             return timerModel.RemainingTime;
         }
         else
         {
             return float.PositiveInfinity;
         }
+    }
+
+    public bool IsRunning(string timerId)
+    {
+        float remainingTime = GetRemainingTime(timerId);
+        return remainingTime > 0 && remainingTime != float.PositiveInfinity;
     }
 
     public bool IsCompleted(string timerId)
