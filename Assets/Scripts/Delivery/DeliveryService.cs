@@ -83,14 +83,26 @@ public class DeliveryService : MonoBehaviour
 
     public void CompleteDelivery()
     {
-        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
-        GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
         DeliveryModel completedDelivery = _currentSession.Complete();
-        GameContext.Instance.RatingService.IncreaseRating(1);
-        GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
+
+        int rewardAmount = completedDelivery.RewardAmount;
+        // If delivery timer ran out, then player will be awarded half of the original reward.
+        // In addition, rating will NOT incrase if player doesn't complete delivery before timer runs out
+        if (!GameContext.Instance.TimerService.IsRunning(TimerKeys.DELIVERY))
+        {
+            rewardAmount /= 2;
+        }
+        else
+        {
+            GameContext.Instance.RatingService.IncreaseRating(1);
+        }
+        GameContext.Instance.PlayerWallet.AddMoney(rewardAmount);
+
         GameContext.Instance.DialogManager.DisplayDeliveryCompletedDialog();
         _deliveryItemEffectController.Clear();
         DestroyDeliverable(5);
+        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
     }
 
     public void RefreshDeliveryOptions()
