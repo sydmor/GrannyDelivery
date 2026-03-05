@@ -86,7 +86,6 @@ public class TimerService : MonoBehaviour
         foreach (var timer in _timers.Values)
         {
             timer.Update(deltaTime);
-            if ()
         }
     }
 
