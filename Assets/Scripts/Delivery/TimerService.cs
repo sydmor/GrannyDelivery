@@ -88,7 +88,14 @@ public class TimerService : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
 
-        foreach (var timer in _timers.Values)
+        /*  
+        It is possible for a timer to be deleted while the for loop is executing.
+        This will cause a checked exception to be thrown.
+
+        To prevent this, we will create a copy of timers list and iterate through that.
+        */
+        List<TimerModel> timers = new List<TimerModel>(_timers.Values);
+        foreach (var timer in timers)
         {
             timer.Update(deltaTime);
         }
@@ -142,4 +149,12 @@ public class TimerService : MonoBehaviour
         return true;
     }
 
+    public void ChangeOnComplete(string timerId, Action onCompleted)
+    {
+        if (_timers.ContainsKey(timerId) && onCompleted != null)
+        {
+            TimerModel timerModel = _timers[timerId];
+            timerModel.OnCompleted = onCompleted;
+        }
+    }
 }
