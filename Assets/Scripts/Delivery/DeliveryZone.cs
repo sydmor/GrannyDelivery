@@ -6,6 +6,8 @@ public class DeliveryZone : MonoBehaviour
     [SerializeField] private GameObject _minimapIcon;
     [SerializeField] private GameObject _fullmapIcon;
 
+    public bool IsPlayerInZone { get; private set; }
+
     void OnTriggerEnter(Collider other)
     {
         // If carryable is placed in delivery zone, then emit DeliveryCompletedEvent
@@ -13,6 +15,21 @@ public class DeliveryZone : MonoBehaviour
         if (carryable != null)
         {
             GameContext.Instance.DeliveryService.CompleteDelivery();
+            return;
+        }
+
+        if (other.CompareTag("Player"))
+        {
+            IsPlayerInZone = true;
+        }
+
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            IsPlayerInZone = false;
         }
     }
 
@@ -28,6 +45,11 @@ public class DeliveryZone : MonoBehaviour
         gameObject.SetActive(false);
         HideMinimapMarker();
         HideFullMapMarker();
+    }
+
+    public bool IsActive()
+    {
+        return enabled;
     }
 
     public void DisplayMinimapMarker()

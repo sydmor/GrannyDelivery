@@ -43,6 +43,11 @@ public class DeliverySession
         return _currentDelivery.Status;
     }
 
+    public DeliveryModel Get()
+    {
+        return _currentDelivery;
+    }
+
     private void Clear()
     {
         _currentDelivery = null;

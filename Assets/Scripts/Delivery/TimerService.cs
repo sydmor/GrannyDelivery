@@ -9,6 +9,7 @@ public class TimerModel
     public float Duration;
     public float RemainingTime;
     public Action OnCompleted;
+    private bool _onCompletedInvoked = false;
 
     public TimerModel(string id, float duration)
     {
@@ -45,7 +46,11 @@ public class TimerModel
         {
             IsRunning = false;
             RemainingTime = 0;
-            OnCompleted?.Invoke();
+            if (!_onCompletedInvoked)
+            {
+                OnCompleted?.Invoke();
+                _onCompletedInvoked = true;
+            }
         }
     }
 
@@ -58,6 +63,7 @@ public class TimerModel
 public static class TimerKeys
 {
     public readonly static string DELIVERY = "DELIVERY";
+    public readonly static string TOAST = "TOAST";
 }
 
 
@@ -82,7 +88,14 @@ public class TimerService : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
 
-        foreach (var timer in _timers.Values)
+        /*  
+        It is possible for a timer to be deleted while the for loop is executing.
+        This will cause a checked exception to be thrown.
+
+        To prevent this, we will create a copy of timers list and iterate through that.
+        */
+        List<TimerModel> timers = new List<TimerModel>(_timers.Values);
+        foreach (var timer in timers)
         {
             timer.Update(deltaTime);
         }
@@ -95,8 +108,8 @@ public class TimerService : MonoBehaviour
 
     public void StartTimer(string timerId, float duration, Action onCompleted)
     {
-        TimerModel timerModel = new TimerModel(timerId, duration, onCompleted);
-        _timers.Add(timerId, timerModel);
+        TimerModel timerModel = new(timerId, duration, onCompleted);
+        _timers[timerId] = timerModel;
     }
 
     public void RemoveTimer(string timerId)
@@ -109,15 +122,21 @@ public class TimerService : MonoBehaviour
 
     public float GetRemainingTime(string timerId)
     {
-        TimerModel timerModel = _timers[timerId];
         if (_timers.ContainsKey(timerId))
         {
+            TimerModel timerModel = _timers[timerId];
             return timerModel.RemainingTime;
         }
         else
         {
             return float.PositiveInfinity;
         }
+    }
+
+    public bool IsRunning(string timerId)
+    {
+        float remainingTime = GetRemainingTime(timerId);
+        return remainingTime > 0 && remainingTime != float.PositiveInfinity;
     }
 
     public bool IsCompleted(string timerId)
@@ -130,4 +149,12 @@ public class TimerService : MonoBehaviour
         return true;
     }
 
+    public void ChangeOnComplete(string timerId, Action onCompleted)
+    {
+        if (_timers.ContainsKey(timerId) && onCompleted != null)
+        {
+            TimerModel timerModel = _timers[timerId];
+            timerModel.OnCompleted = onCompleted;
+        }
+    }
 }

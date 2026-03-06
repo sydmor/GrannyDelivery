@@ -7,11 +7,13 @@ public class GameContext : MonoBehaviour
     public PlayerWallet PlayerWallet { get; private set; }
     public SpriteManager SpriteManager { get; private set; }
     public RatingService RatingService { get; private set; }
+    public StopwatchService StopwatchService { get; private set; }
     public TimerService TimerService { get; private set; }
     public PlayerInputManager PlayerInputManager { get; private set; }
     public DeliveryService DeliveryService { get; private set; }
     public DeliveryHelper DeliveryHelper { get; private set; }
     public DialogManager DialogManager { get; private set; }
+    public ToastService ToastService { get; private set; }
 
     void Awake()
     {
@@ -38,6 +40,10 @@ public class GameContext : MonoBehaviour
         if (TimerService == null)
             Debug.LogError("TimerService was not found.  Be sure there is a TimerService in GameContext.");
 
+        StopwatchService = GetComponentInChildren<StopwatchService>();
+        if (StopwatchService == null)
+            Debug.LogError("StopwatchService was not found.  Be sure there is a StopwatchService in GameContext.");
+
         PlayerInputManager = GetComponentInChildren<PlayerInputManager>();
         if (PlayerInputManager == null)
             Debug.LogError("PlayerInputManager was not found.  Be sure there is a PlayerInputManager in GameContext.");
@@ -49,6 +55,10 @@ public class GameContext : MonoBehaviour
         DialogManager = GetComponentInChildren<DialogManager>();
         if (DialogManager == null)
             Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
+
+        ToastService = GetComponentInChildren<ToastService>();
+        if (ToastService == null)
+            Debug.LogError("ToastService was not found.  Be sure there is a ToastService in GameContext.");
 
         DeliveryHelper = new DeliveryHelper(SpriteManager);
     }

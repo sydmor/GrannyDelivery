@@ -6,8 +6,10 @@ public class DeliveryService : MonoBehaviour
 {
     private static DeliveryService Instance;
 
+    [SerializeField] private GameObject _player;
     [SerializeField] private DeliveryZonePicker _deliveryZonePicker;
     [SerializeField] private DeliveryItemSpawner _deliveryItemSpawner;
+    private DeliveryItemEffectController _deliveryItemEffectController;
     private DeliveryGenerator _deliveryGenerator;
 
     private readonly DeliverySession _currentSession = new();
@@ -25,8 +27,7 @@ public class DeliveryService : MonoBehaviour
         else
         {
             Instance = this;
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            _deliveryGenerator = new(_deliveryZonePicker, _deliveryItemSpawner, player);
+            _deliveryGenerator = new(_deliveryZonePicker, _deliveryItemSpawner, _player);
         }
     }
 
@@ -43,8 +44,20 @@ public class DeliveryService : MonoBehaviour
     {
         RefreshDeliveryOptions();
         _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
-        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit);
+
+        void startStopwatch()
+        {
+            GameContext.Instance.StopwatchService.StartStopwatch(StopwatchKeys.DELIVERY);
+        }
+
+        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit, startStopwatch);
         _currentSession.Start(delivery);
+
+        _deliveryItemEffectController = new DeliveryItemEffectController(_player, delivery);
+        foreach (IDeliveryItemEffect effect in delivery.DeliveryItemEffects)
+        {
+            _deliveryItemEffectController.AddDeliveryEffect(effect);
+        }
     }
 
     public DeliveryStatus GetCurrentDeliveryStatus()
@@ -61,19 +74,35 @@ public class DeliveryService : MonoBehaviour
     public void CancelDelivery()
     {
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
         DeliveryModel cancelledDelivery = _currentSession.Cancel();
         GameContext.Instance.RatingService.DecreaseRating(1);
+        _deliveryItemEffectController.Clear();
         DestroyDeliverable();
     }
 
     public void CompleteDelivery()
     {
-        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
         DeliveryModel completedDelivery = _currentSession.Complete();
-        GameContext.Instance.RatingService.IncreaseRating(1);
-        GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
+
+        int rewardAmount = completedDelivery.RewardAmount;
+        // If delivery timer ran out, then player will be awarded half of the original reward.
+        // In addition, rating will NOT incrase if player doesn't complete delivery before timer runs out
+        if (!GameContext.Instance.TimerService.IsRunning(TimerKeys.DELIVERY))
+        {
+            rewardAmount /= 2;
+        }
+        else
+        {
+            GameContext.Instance.RatingService.IncreaseRating(1);
+        }
+        GameContext.Instance.PlayerWallet.AddMoney(rewardAmount);
+
         GameContext.Instance.DialogManager.DisplayDeliveryCompletedDialog();
+        _deliveryItemEffectController.Clear();
         DestroyDeliverable(5);
+        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
     }
 
     public void RefreshDeliveryOptions()
@@ -83,6 +112,16 @@ public class DeliveryService : MonoBehaviour
         DeliveryModel med = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.MED);
         DeliveryModel hard = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.HARD);
         _deliveryOptions.AddRange(new List<DeliveryModel> { easy, med, hard });
+    }
+
+    public void ApplyDeliveryItemsEffects()
+    {
+        _deliveryItemEffectController.ApplyDeliveryEffects();
+    }
+
+    public void RemoveDeliveryItemEffects()
+    {
+        _deliveryItemEffectController.RemoveDeliveryEffects();
     }
 
     private void DestroyDeliverable()
