@@ -7,17 +7,6 @@ public interface IDialog
     void Reset();
 }
 
-public interface INavigatable : ISubmittable
-{
-    void OnNavigate(Vector2 direction);
-}
-
-public interface ISubmittable
-{
-    void OnSubmit();
-}
-
-
 public class DialogManager : MonoBehaviour
 {
     [SerializeField] private PlayerInputUIHandler _playerInputUIHandler;
