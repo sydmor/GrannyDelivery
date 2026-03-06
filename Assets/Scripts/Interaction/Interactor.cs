@@ -17,6 +17,7 @@ public class Interactor : MonoBehaviour
     public void Interact()
     {
         Carrior carrior = GetComponent<Carrior>();
+        Displayer displayer = GetComponent<Displayer>();
         // If Carrior is carrying a carryable, then drop instead of interact.
         if (carrior.CurrentCarryable != null)
         {
@@ -28,11 +29,20 @@ public class Interactor : MonoBehaviour
             Debug.Log(gameObject.name + "is interacting with " + Interactable.Name);
 
             Carryable carryable = Interactable.GetComponent<Carryable>();
+            IDisplayable displayable = Interactable.GetComponent<IDisplayable>();
 
             if (carryable != null && carrior != null)
             {
                 ClearInteractable();
                 carrior.Pickup(carryable);
+                return;
+            }
+
+            if (displayable != null && displayer != null)
+            {
+                ClearInteractable();
+                displayable.Display();
+                return;
             }
         }
     }

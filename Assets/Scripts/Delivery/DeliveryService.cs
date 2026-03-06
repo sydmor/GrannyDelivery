@@ -1,0 +1,109 @@
+
+using System.Collections.Generic;
+using UnityEngine;
+
+public class DeliveryService : MonoBehaviour
+{
+    private static DeliveryService Instance;
+
+    [SerializeField] private DeliveryZonePicker _deliveryZonePicker;
+    [SerializeField] private DeliveryItemSpawner _deliveryItemSpawner;
+    private DeliveryGenerator _deliveryGenerator;
+
+    private readonly DeliverySession _currentSession = new();
+    private readonly List<DeliveryModel> _deliveryOptions = new();
+
+    private GameObject _deliverable;
+
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogError("An instance of RatingService has already been created");
+        }
+        else
+        {
+            Instance = this;
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            _deliveryGenerator = new(_deliveryZonePicker, _deliveryItemSpawner, player);
+        }
+    }
+
+    public List<DeliveryModel> GetOptionsForNextDelivery()
+    {
+        if (_deliveryOptions.Count == 0)
+        {
+            RefreshDeliveryOptions();
+        }
+        return _deliveryOptions;
+    }
+
+    public void StartDelivery(DeliveryModel delivery)
+    {
+        RefreshDeliveryOptions();
+        _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
+        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit);
+        _currentSession.Start(delivery);
+    }
+
+    public DeliveryStatus GetCurrentDeliveryStatus()
+    {
+        return _currentSession.GetStatus();
+    }
+
+    public GameObject GetCurrentDeliveryItem()
+    {
+        if (_deliverable) return null;
+        return _deliverable;
+    }
+
+    public void CancelDelivery()
+    {
+        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        DeliveryModel cancelledDelivery = _currentSession.Cancel();
+        GameContext.Instance.RatingService.DecreaseRating(1);
+        DestroyDeliverable();
+    }
+
+    public void CompleteDelivery()
+    {
+        GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
+        DeliveryModel completedDelivery = _currentSession.Complete();
+        GameContext.Instance.RatingService.IncreaseRating(1);
+        GameContext.Instance.PlayerWallet.AddMoney(completedDelivery.RewardAmount);
+        GameContext.Instance.DialogManager.DisplayDeliveryCompletedDialog();
+        DestroyDeliverable(5);
+    }
+
+    public void RefreshDeliveryOptions()
+    {
+        _deliveryOptions.Clear();
+        DeliveryModel easy = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.EASY);
+        DeliveryModel med = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.MED);
+        DeliveryModel hard = _deliveryGenerator.GenerateDeliveryWithDifficulty(Difficulty.HARD);
+        _deliveryOptions.AddRange(new List<DeliveryModel> { easy, med, hard });
+    }
+
+    private void DestroyDeliverable()
+    {
+        DestroyDeliverable(0);
+    }
+
+    private void DestroyDeliverable(float seconds)
+    {
+        if (!_deliverable) return;
+
+        void destroyGameObject()
+        {
+            Destroy(_deliverable);
+            _deliverable = null;
+        }
+
+        if (seconds > 0)
+            GameContext.Instance.TimerService.StartTimer(
+                gameObject.GetInstanceID().ToString(), seconds, destroyGameObject);
+        else
+            destroyGameObject();
+    }
+}

@@ -1,0 +1,55 @@
+using UnityEngine;
+
+public class GameContext : MonoBehaviour
+{
+    public static GameContext Instance;
+
+    public PlayerWallet PlayerWallet { get; private set; }
+    public SpriteManager SpriteManager { get; private set; }
+    public RatingService RatingService { get; private set; }
+    public TimerService TimerService { get; private set; }
+    public PlayerInputManager PlayerInputManager { get; private set; }
+    public DeliveryService DeliveryService { get; private set; }
+    public DeliveryHelper DeliveryHelper { get; private set; }
+    public DialogManager DialogManager { get; private set; }
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        PlayerWallet = GetComponentInChildren<PlayerWallet>();
+        if (PlayerWallet == null)
+            Debug.LogError("PlayerWallet was not found.  Be sure there is a PlayerWallet in GameContext.");
+
+        SpriteManager = GetComponentInChildren<SpriteManager>();
+        if (SpriteManager == null)
+            Debug.LogError("PlayerWallet was not found.  Be sure there is a PlayerWallet in GameContext.");
+
+        RatingService = GetComponentInChildren<RatingService>();
+        if (RatingService == null)
+            Debug.LogError("RatingService was not found.  Be sure there is a RatingService in GameContext.");
+
+        TimerService = GetComponentInChildren<TimerService>();
+        if (TimerService == null)
+            Debug.LogError("TimerService was not found.  Be sure there is a TimerService in GameContext.");
+
+        PlayerInputManager = GetComponentInChildren<PlayerInputManager>();
+        if (PlayerInputManager == null)
+            Debug.LogError("PlayerInputManager was not found.  Be sure there is a PlayerInputManager in GameContext.");
+
+        DeliveryService = GetComponentInChildren<DeliveryService>();
+        if (DeliveryService == null)
+            Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
+
+        DialogManager = GetComponentInChildren<DialogManager>();
+        if (DialogManager == null)
+            Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
+
+        DeliveryHelper = new DeliveryHelper(SpriteManager);
+    }
+}
