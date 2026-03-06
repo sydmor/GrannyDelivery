@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Fruit Basket
-  Hint: Press Button to Lift Fruit Basket
+  HintTemplate: Press [BUTTON] to pick up Fruit Basket
 --- !u!114 &7942196452972473474
 MonoBehaviour:
   m_ObjectHideFlags: 0

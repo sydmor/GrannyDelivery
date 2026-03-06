@@ -1,9 +1,6 @@
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
 
-/*
-
-*/
 [RequireComponent(typeof(Animator))]
 public class Carrior : MonoBehaviour
 {
@@ -22,6 +19,8 @@ public class Carrior : MonoBehaviour
 
     private Animator _anim;
 
+    public Func<DropResult> CanDropCondition = () => new DropResult();
+
     void Awake()
     {
         _anim = GetComponent<Animator>();
@@ -30,11 +29,6 @@ public class Carrior : MonoBehaviour
 
         if (LeftHand == null || RightHand == null)
             Debug.Log("A LeftHand and RightHand have not been set for " + name);
-    }
-
-    void Update()
-    {
-
     }
 
     void OnAnimatorIK(int layerIndex)
@@ -69,6 +63,11 @@ public class Carrior : MonoBehaviour
         _pendingCarryable = null;
         CurrentCarryable.OnPickUp(this);
         CurrentCarryable.GetComponent<MinimapFollow>()?.HideIcon();
+
+        if (gameObject.CompareTag("Player"))
+        {
+            GameContext.Instance.DeliveryService.ApplyDeliveryItemsEffects();
+        }
     }
 
     private void OnPickupFailure()
@@ -79,8 +78,21 @@ public class Carrior : MonoBehaviour
 
     public void Drop()
     {
-        Behavior actor = GetComponent<Behavior>();
-        actor.DropCarryable();
-        CurrentCarryable.GetComponent<MinimapFollow>()?.ShowIcon();
+        DropResult dropResult = CanDropCondition();
+        if (dropResult.Allowed)
+        {
+            Behavior actor = GetComponent<Behavior>();
+            actor.DropCarryable();
+            CurrentCarryable.GetComponent<MinimapFollow>()?.ShowIcon();
+
+            if (actor.CompareTag("Player"))
+            {
+                GameContext.Instance.DeliveryService.RemoveDeliveryItemEffects();
+            }
+        }
+        else if (gameObject.CompareTag("Player") && !string.IsNullOrEmpty(dropResult.FailMessage))
+        {
+            GameContext.Instance.ToastService.Display(dropResult.FailMessage, ToastType.ERROR, 2.0f);
+        }
     }
 }

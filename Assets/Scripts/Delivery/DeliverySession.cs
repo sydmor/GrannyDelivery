@@ -1,37 +1,55 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 /*
 DeliverySession class is responsible for managing the lifecycle of the 
 current delivery.  
 */
-public class DeliverySession : MonoBehaviour
+public class DeliverySession
 {
-    [SerializeField] private int completionReward = 10;
+    private DeliveryModel _currentDelivery;
 
-    public enum DeliveryStatus
+    public void Start(DeliveryModel deliveryModel)
     {
-        IN_PROGRESS,
-        COMPLETED
+        _currentDelivery = deliveryModel;
+        _currentDelivery.Status = DeliveryStatus.IN_PROGRESS;
+        _currentDelivery.DeliveryLocation.EnableZone();
     }
 
-    public DeliveryStatus Status = DeliveryStatus.IN_PROGRESS;
-
-    public void OnDeliveryCompleted()
+    public DeliveryModel Complete()
     {
-        if (Status == DeliveryStatus.COMPLETED)
-        {
-            return;
-        }
+        _currentDelivery.Status = DeliveryStatus.COMPLETED;
+        DeliveryModel completedDelivery = _currentDelivery;
+        _currentDelivery.DeliveryLocation.DisableZone();
+        Clear();
+        return completedDelivery;
+    }
 
-        Status = DeliveryStatus.COMPLETED;
+    public DeliveryModel Cancel()
+    {
+        _currentDelivery.Status = DeliveryStatus.CANCELLED;
+        DeliveryModel cancelledDelivery = _currentDelivery;
+        _currentDelivery.DeliveryLocation.DisableZone();
+        Clear();
+        return cancelledDelivery;
+    }
 
-        if (PlayerWallet.Instance != null)
+    public DeliveryStatus GetStatus()
+    {
+        if (_currentDelivery == null)
         {
-            PlayerWallet.Instance.AddMoney(completionReward);
+            return DeliveryStatus.NOT_STARTED;
         }
-        else
-        {
-            Debug.LogWarning("Delivery completed, but PlayerWallet.Instance was not found.");
-        }
+        return _currentDelivery.Status;
+    }
+
+    public DeliveryModel Get()
+    {
+        return _currentDelivery;
+    }
+
+    private void Clear()
+    {
+        _currentDelivery = null;
     }
 }
