@@ -71,7 +71,7 @@ public class CarouselManager : MonoBehaviour
         _currentPanelIndex = 0;
         _carousel.gameObject.SetActive(true);
         UpdatePanels();
-        GameContext.Instance.PlayerInputManager.EnterUIMode();
+        GameContext.Instance?.PlayerInputManager.EnterUIMode();
     }
 
     public void Close()
@@ -81,7 +81,7 @@ public class CarouselManager : MonoBehaviour
         _carousel = null;
         _currentPanelIndex = 0;
         _shouldClose = false;
-        GameContext.Instance.PlayerInputManager.EnterPlayMode();
+        GameContext.Instance?.PlayerInputManager.EnterPlayMode();
     }
 
     private void UpdatePanels()
