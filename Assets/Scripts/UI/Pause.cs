@@ -26,10 +26,7 @@ public class PauseMenu : MonoBehaviour
     public void ResumeGame()
     {
         Debug.Log("[DEBUG] Resume button pressed");
-        
-        isPaused = false;
-        pauseCanvas.SetActive(false);
-        Time.timeScale = 1f;
+        Unpause();
     }
 
     public void QuitGame()
@@ -42,8 +39,16 @@ public class PauseMenu : MonoBehaviour
 #endif
     }
 
-    public void OpenSettings()
+    private void Unpause()
     {
-        Debug.Log("[DEBUG] Settings button pressed");
+        isPaused = false;
+        pauseCanvas.SetActive(false);
+        Time.timeScale = 1f;
+    }
+
+    public void OpenHowToPlay()
+    {
+        Unpause();
+        GameContext.Instance.CarouselManager.DisplayHowToPlayCarousel();
     }
 }

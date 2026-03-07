@@ -54,4 +54,11 @@ public class PlayerInputUIHandler : MonoBehaviour
     {
         Submit = false;
     }
+
+    public void Reset()
+    {
+        Submit = false;
+        Close = false;
+        Direction = Vector2.zero;
+    }
 }

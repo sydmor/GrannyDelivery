@@ -64,9 +64,11 @@ public class CarouselManager : MonoBehaviour
 
     private void Display(Carousel carousel)
     {
+        // Ensures that input values are reset before display
+        _playerInputUIHandler.Reset();
+
         _carousel = carousel;
         _currentPanelIndex = 0;
-        _shouldClose = false;
         _carousel.gameObject.SetActive(true);
         UpdatePanels();
         GameContext.Instance.PlayerInputManager.EnterUIMode();
