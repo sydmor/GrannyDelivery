@@ -6,7 +6,7 @@ public class MenuController : MonoBehaviour
     public void PlayGame()
     {
         Debug.Log("[DEBUG] Play button pressed");
-        
+
         SceneManager.LoadScene("WorldMap");
     }
 
@@ -20,4 +20,5 @@ public class MenuController : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
+
 }
