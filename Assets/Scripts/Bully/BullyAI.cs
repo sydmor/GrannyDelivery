@@ -127,10 +127,13 @@ public class BullyAI : MonoBehaviour
         float dist = Vector3.Distance(transform.position, player.position);
 
         // steal the money if he's close enough
-        if(dist < catchDist)
+        if (dist < catchDist)
         {
             Debug.Log("Stealing Money! Switching to Flee.");
             PlayerWallet.Instance.LoseMoney(moneyStolen);
+
+            string toastMessage = "The bully stole " + moneyStolen + " from you!";
+            GameContext.Instance.ToastService.Display(toastMessage, ToastType.WARN, 3.0f);
 
             currentState = AIState.Flee;
             fleeGracePeriod = 2.0f;
@@ -148,7 +151,7 @@ public class BullyAI : MonoBehaviour
 
     void UpdateFlee()
     {
-        if(fleeGracePeriod > 0)
+        if (fleeGracePeriod > 0)
         {
             fleeGracePeriod -= Time.deltaTime;
         }
@@ -160,14 +163,14 @@ public class BullyAI : MonoBehaviour
         }
         //check if player catches up
         float distToPlayer = Vector3.Distance(transform.position, player.position);
-        if(distToPlayer < 1.5f && fleeGracePeriod <= 0)
+        if (distToPlayer < 1.5f && fleeGracePeriod <= 0)
         {
             PackageRetrieved();
             return;
         }
 
         //check if reached exit
-        if(!agent.pathPending && agent.remainingDistance < stopRange)
+        if (!agent.pathPending && agent.remainingDistance < stopRange)
         {
             Debug.Log("Bully escaped with package!");
             Destroy(gameObject);
@@ -226,7 +229,7 @@ public class BullyAI : MonoBehaviour
         agent.ResetPath();
 
         // stay on the ground for 2s
-        Invoke("Recover", fallRecoveryTime); 
+        Invoke("Recover", fallRecoveryTime);
     }
 
     void Recover()
@@ -248,13 +251,13 @@ public class BullyAI : MonoBehaviour
 
     // helper function to slow down and avoid orbiting
     float Brake(float currSpeed)
-    { 
+    {
         // only brake when he patrols
         if (currentState != AIState.Patrol) return currSpeed;
 
         if (agent.pathPending) return currSpeed;
 
-        if(agent.remainingDistance < brakeDistance)
+        if (agent.remainingDistance < brakeDistance)
         {
             float stopFactor = 1f - (agent.remainingDistance / brakeDistance);
 
