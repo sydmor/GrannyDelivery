@@ -1,6 +1,12 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+/// <summary>
+/// Michael Halpin
+/// 
+/// Randomly assing the possible skins to the NPCs for 
+/// added variation.
+/// </summary>
 public class Skinner : MonoBehaviour
 {
     void Awake()
@@ -15,7 +21,6 @@ public class Skinner : MonoBehaviour
     {
         int childCount = transform.childCount;
 
-        // collect valid skins in the npc variant but ignore 'Root'
         List<GameObject> skins = new List<GameObject>();
 
         for (int i = 0; i < childCount; i++)
@@ -29,7 +34,9 @@ public class Skinner : MonoBehaviour
         if (skins.Count == 0)
             return;
 
+        int skin = Random.Range(0, skins.Count);
+
         for (int i = 0; i < skins.Count; i++)
-            skins[i].SetActive(i == Random.Range(0, skins.Count));
+            skins[i].SetActive(i == skin);
     }
 }

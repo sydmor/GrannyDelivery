@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>
+/// Michael Halpin
+/// 
+/// Controls the logic of the wandering npcs in the scene. This includes moving on sidewalks only,
+/// making sure they are in 'lanes', do not clump up, and generally simulate normal human behavior.
+/// </summary>
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(CapsuleCollider))]
@@ -11,15 +17,20 @@ public class Wanderer : MonoBehaviour
     private SkinnedMeshRenderer[] meshRenderers;
 
     private bool isVisible = true;
+    private int sidewalkMask;
+    private float laneOffset;
 
     [Header("NPC Movement")]
     public float rotationSpeed = 360f;
-    public float checkAheadDistance = 100f;
+    public float checkAheadDistance = 10f;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
+
+        sidewalkMask = 1 << NavMesh.GetAreaFromName("Sidewalk");
+        agent.areaMask = sidewalkMask;
 
         // will use root motion
         agent.updatePosition = false;
@@ -37,6 +48,9 @@ public class Wanderer : MonoBehaviour
 
     void Start()
     {
+        // force the npcs to be on one side or the other of the sidewalk and not
+        // clump up like ants (lane offset)
+        laneOffset = Random.value > 0.5f ? 1.0f : -1.0f;
         PickForwardDestination();
     }
 
@@ -56,8 +70,8 @@ public class Wanderer : MonoBehaviour
     {
         transform.position += animator.deltaPosition;
 
-        // clamp to navmesh
-        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1.0f, NavMesh.AllAreas))
+        // clamp to navmesh (sidewalk)
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 1.0f, sidewalkMask))
         {
             transform.position = hit.position;
         }
@@ -109,16 +123,33 @@ public class Wanderer : MonoBehaviour
 
     /// <summary>
     /// Pick a destination forwards relative to the NPC. This is to make them feel like 
-    /// walking roads and less like ants.
+    /// walking roads and less like ants. This is done by tweaking walk direction and
+    /// using the lane offset to force the npcs into 'lanes' of the sidewalk so they
+    /// dont clump up.
     /// </summary>
     void PickForwardDestination()
     {
-        Vector3 forwardTarget = transform.position + transform.forward * checkAheadDistance;
-        NavMeshPath path = new NavMeshPath();
+        Vector3 forward = transform.forward;
 
-        if (agent.CalculatePath(forwardTarget, path) && path.corners.Length > 0)
+        // randomly alter the direction
+        forward += new Vector3(
+            Random.Range(-0.3f, 0.3f),
+            0f,
+            Random.Range(-0.3f, 0.3f)
+        );
+
+        Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+
+        Vector3 target =
+            transform.position +
+            forward.normalized * checkAheadDistance +
+            right * laneOffset;
+
+        NavMeshPath path = new();
+
+        if (agent.CalculatePath(target, path) && path.corners.Length > 0)
         {
-            agent.SetDestination(path.corners[path.corners.Length - 1]);
+            agent.SetDestination(path.corners[^1]);
         }
         else
         {
@@ -128,14 +159,39 @@ public class Wanderer : MonoBehaviour
 
     /// <summary>
     /// Pick a new direction to walk by picking a random angle and making sure its valid on navmesh.
+    /// Will randomly decide on the size S M L of the turn and the direction of the turn will also
+    /// be random.
     /// </summary>
     void PickNewDirection()
     {
-        float angle = Random.Range(90f, 180f) * (Random.value > 0.5f ? 1 : -1);
+        float angle;
+        float choice = Random.value;
+
+        // small turn
+        if (choice < 0.6f)
+        {
+            angle = Random.Range(-45f, 45f);
+        }
+        // medium turn
+        else if (choice < 0.9f)
+        {
+            angle = Random.Range(-90f, 90f);
+        }
+        // large turn
+        else
+        {
+            angle = Random.Range(135f, 180f);
+            // randomly flip direction for large turn
+            if (Random.value > 0.5f)
+            {
+                angle = -angle;
+            }
+        }
+
         Vector3 newDirection = Quaternion.Euler(0, angle, 0) * transform.forward;
         Vector3 target = transform.position + newDirection * checkAheadDistance;
 
-        if (NavMesh.SamplePosition(target, out NavMeshHit hit, checkAheadDistance, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(target, out NavMeshHit hit, checkAheadDistance, sidewalkMask))
         {
             agent.SetDestination(hit.position);
         }

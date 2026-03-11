@@ -9,6 +9,7 @@ TagManager:
   - Bully
   - ShopItem
   - Ground
+  - Sidewalk
   layers:
   - Default
   - TransparentFX
