@@ -16,9 +16,10 @@ public class BullyAI : MonoBehaviour
 
     [Header("Intercept Settings")]
     public float catchDist = 2f;
-    public float stopRange = 2f;
+    public float WaypointStopRange = 2f;
     public float brakeDistance = 3f;
     public int moneyStolen = 10;
+    public float giveupDistance = 8f;
 
     private float fallRecoveryTime = 2f;
     private int currWaypoint = -1;
@@ -96,7 +97,7 @@ public class BullyAI : MonoBehaviour
     void UpdatePatrol()
     {
         // check if he reaches current waypoint, idle for 2s at waypoint
-        if (!agent.pathPending && agent.remainingDistance <= stopRange)
+        if (!agent.pathPending && agent.remainingDistance <= WaypointStopRange)
         {
             waitTimer += Time.deltaTime;
             //after 2s move to next
@@ -114,6 +115,7 @@ public class BullyAI : MonoBehaviour
         {
             currentState = AIState.Intercept;
             waitTimer = 0; //reset wait time if chasing
+            BullyMusicManager.Instance.AddBully(); //play music when detected
         }
     }
 
@@ -132,17 +134,24 @@ public class BullyAI : MonoBehaviour
             Debug.Log("Stealing Money! Switching to Flee.");
             PlayerWallet.Instance.LoseMoney(moneyStolen);
 
+
+            BullyMusicManager.Instance.RemoveBully();//stop chase music
+
             string toastMessage = "The bully stole " + moneyStolen + " from you!";
             GameContext.Instance.ToastService.Display(toastMessage, ToastType.WARN, 3.0f);
+
 
             currentState = AIState.Flee;
             fleeGracePeriod = 2.0f;
             agent.speed = 5.0f;
             agent.SetDestination(exitPoint.position);
         }
-        else if (!fov.canSeePlayer)  //if player runs off, go back to patrol
+        else if (dist > giveupDistance)  //if player runs off, go back to patrol
         {
-            Debug.Log("Player hid! Back to patrol.");
+            Debug.Log("Player outran! Back to patrol.");
+
+            BullyMusicManager.Instance.RemoveBully();
+
             currentState = AIState.Patrol;
             agent.speed = 1.5f;
             SetNextWaypoint();
@@ -170,7 +179,11 @@ public class BullyAI : MonoBehaviour
         }
 
         //check if reached exit
-        if (!agent.pathPending && agent.remainingDistance < stopRange)
+
+
+
+        if (!agent.pathPending && agent.remainingDistance < WaypointStopRange)
+
         {
             Debug.Log("Bully escaped with package!");
             Destroy(gameObject);
@@ -185,7 +198,7 @@ public class BullyAI : MonoBehaviour
         agent.speed = 4.5f;
 
         scaredTimer -= Time.deltaTime;
-        if (!agent.hasPath || agent.remainingDistance <= stopRange)
+        if (!agent.hasPath || agent.remainingDistance <= WaypointStopRange)
         {
             SetScaredDestination();
         }
