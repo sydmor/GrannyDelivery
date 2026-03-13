@@ -1,3 +1,5 @@
+// Contributor: Sydney Morisoli
+
 using UnityEngine;
 
 public enum ShopItemEffectType

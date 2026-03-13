@@ -1,3 +1,4 @@
+// Contributor: Sydney Morisoli
 using UnityEngine;
 
 public class CloseShop : MonoBehaviour
