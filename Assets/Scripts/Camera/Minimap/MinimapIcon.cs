@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Michael Halpin
+/// </summary>
 public class MinimapIcon : MonoBehaviour
 {
     // lock rotation of icons on the map

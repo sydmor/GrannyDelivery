@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Michael Halpin
+/// </summary>
 public class MinimapFollow : MonoBehaviour
 {
     [SerializeField] private Transform icon;

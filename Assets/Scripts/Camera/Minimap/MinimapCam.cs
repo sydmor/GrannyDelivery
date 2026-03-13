@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Michael Halpin
+/// </summary>
 public class MinimapCam : MonoBehaviour
 {
     [SerializeField] private Transform target;
