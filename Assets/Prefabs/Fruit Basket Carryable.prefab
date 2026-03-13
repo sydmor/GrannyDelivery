@@ -763,14 +763,47 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7367663004990886467, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+      propertyPath: m_Name
+      value: BasketPin
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 64115629096091982, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7367663004990886467, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 125560, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8716542110884268188}
   m_SourcePrefab: {fileID: 100100000, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
 --- !u!4 &105354403076351617 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 424638, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+  m_PrefabInstance: {fileID: 105354403076496447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &105354403076388423 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 125560, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+  m_PrefabInstance: {fileID: 105354403076496447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8716542110884268188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105354403076388423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee758e196698442eb837f6a52be0abe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  icon: {fileID: 1885426495130443313}
+  iconHeight: 27
+  followPosition: 1
+--- !u!4 &1885426495130443313 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1971497110024602126, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
   m_PrefabInstance: {fileID: 105354403076496447}
   m_PrefabAsset: {fileID: 0}
