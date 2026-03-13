@@ -1,3 +1,4 @@
+// Contributor: Sydney Morisoli
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;

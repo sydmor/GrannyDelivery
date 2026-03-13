@@ -1,3 +1,4 @@
+// Contributor: Sydney Morisoli
 using System.Collections.Generic;
 using UnityEngine;
 
