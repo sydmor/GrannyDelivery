@@ -1,3 +1,5 @@
+// Contributor: Dev Patel
+
 using TMPro;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM || ENABLE_LEGACY_INPUT_MANAGER

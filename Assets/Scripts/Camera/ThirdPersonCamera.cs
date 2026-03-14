@@ -1,3 +1,10 @@
+// Contributor: Dev Patel
+// I based this on a StackOverflow thread about Roblox-style camera controls and built on top of it
+// https://stackoverflow.com/questions/51237405/roblox-like-camera-controls-c-sharp 
+// Main things I added: collision so the camera doesn't clip through walls,
+// vertical smoothing so it doesn't bob up and down with every step,
+// and tighter smoothing while orbiting so it doesn't feel laggy when rotating
+
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -7,7 +14,7 @@ public class ThirdPersonCamera : MonoBehaviour
 {
     [Header("Target")]
     public Transform target; 
-    public Transform followPoint;
+    public Transform followPoint; // optional override for where camera looks
     [Header("View (Offset from target in target-space)")]
     public float distance = 9f;
     public float yawDegrees = 45f;
@@ -17,7 +24,7 @@ public class ThirdPersonCamera : MonoBehaviour
     public float minDistance = 4f;
     public float maxDistance = 12f;
     public float zoomStep = 2f;
-    public float targetLookHeightOffset = 1.5f;
+    public float targetLookHeightOffset = 1.5f; // how high above target to look at
 
     [Header("Target Follow")]
     public bool smoothTargetVerticalMotion = true;
@@ -84,6 +91,7 @@ public class ThirdPersonCamera : MonoBehaviour
             return;
         }
 
+        // Smooth out vertical movement so the camera doesn't bob up and down every step
         if (smoothTargetVerticalMotion)
         {
             if (!hasInitializedTargetY)
@@ -98,7 +106,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
         distance = Mathf.SmoothDamp(distance, targetDistance, ref distanceVel, zoomSmoothTime);
 
-        // Build desired offset using orbit yaw/pitch around the target point
+        // orbit offset: rotate a backward vector by our pitch/yaw to get cam position
         Quaternion orbit = Quaternion.Euler(pitchDegrees, yawDegrees, 0f);
         Vector3 offset = orbit * new Vector3(0f, 0f, -distance);
 
@@ -109,6 +117,7 @@ public class ThirdPersonCamera : MonoBehaviour
             return;
         }
 
+        // pushes camera closer if something is in the way
         if (enableCollision)
         {
             Vector3 from = targetPoint;
@@ -119,6 +128,8 @@ public class ThirdPersonCamera : MonoBehaviour
             if (dist > 0.001f)
             {
                 dir /= dist;
+                // SphereCast instead of Raycast so the camera doesn't clip through walls
+                // plain ray is too thin and misses corners that the camera would hit
                 if (Physics.SphereCast(from, collisionRadius, dir, out RaycastHit hit, dist, collisionLayers, QueryTriggerInteraction.Ignore))
                 {
                     desiredPos = hit.point - dir * collisionRadius;
@@ -126,7 +137,7 @@ public class ThirdPersonCamera : MonoBehaviour
             }
         }
 
-        // Use tighter position smoothing while orbiting to reduce dizzy swing.
+        // tighter smoothing while rotating so it doesn't feel too slow
         float activePositionSmoothTime = isRotating ? rotatingPositionSmoothTime : positionSmoothTime;
         transform.position = Vector3.SmoothDamp(transform.position, desiredPos, ref posVel, activePositionSmoothTime);
         if (!IsFinite(transform.position))
@@ -211,7 +222,7 @@ public class ThirdPersonCamera : MonoBehaviour
             targetDistance = Mathf.Clamp(targetDistance, minDistance, maxDistance);
         }
 
-        // Always converge to target angles for stable settle behavior.
+        // smoothly catch up to where the mouse moved
         yawDegrees = Mathf.SmoothDampAngle(yawDegrees, targetYaw, ref yawVel, orbitSmoothTime);
         pitchDegrees = Mathf.SmoothDampAngle(pitchDegrees, targetPitch, ref pitchVel, orbitSmoothTime);
     }
@@ -226,11 +237,13 @@ public class ThirdPersonCamera : MonoBehaviour
         return target.position + Vector3.up * targetLookHeightOffset;
     }
 
+    // pause support, stops camera from moving when game is frozen
     bool IsSuspended()
     {
         return Time.timeScale <= 0f;
     }
 
+    // zeroes out velocities so SmoothDamp doesn't mess up after resuming the game
     void ResetSmoothingState()
     {
         posVel = Vector3.zero;
@@ -240,6 +253,7 @@ public class ThirdPersonCamera : MonoBehaviour
         distanceVel = 0f;
     }
 
+    // Added these guards to handle some NaN issues that occurred during testing
     void SanitizeCameraState()
     {
         targetYaw = SanitizeFloat(targetYaw, yawDegrees);
