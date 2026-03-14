@@ -1,4 +1,6 @@
 // Contributor: Sydney Morisoli
+// Contributor: Dev Patel
+
 using UnityEngine;
 using TMPro;
 

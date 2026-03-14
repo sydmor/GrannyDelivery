@@ -1,4 +1,6 @@
 // Contributor: Sydney Morisoli
+// Contributor: Dev Patel
+
 using UnityEngine;
 
 public class PlayerSpawn : MonoBehaviour
