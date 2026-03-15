@@ -1,3 +1,4 @@
+// Contributor: Michael Klein
 
 /* 
 BehaviorTree is meant to handle AI behavior flows.

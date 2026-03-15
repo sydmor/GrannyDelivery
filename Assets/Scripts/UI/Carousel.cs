@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 using System.Linq;
 using UnityEngine;
 

@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public class CancelAfterDeliveryItemEffect : IDeliveryItemEffect
 {
     public void Apply(DeliveryItemEffectContext context)

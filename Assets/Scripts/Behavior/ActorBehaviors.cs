@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public static class ActorBehaviors
 {
     public static SelectorNode PickupCarryable()
