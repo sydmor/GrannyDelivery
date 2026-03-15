@@ -15,6 +15,7 @@ public class DialogManager : MonoBehaviour
     [SerializeField] private YesNoDialog _yesNoDialog;
     [SerializeField] private DeliveryOptionsDialog _deliveryOptionsDialog;
     [SerializeField] private DeliveryCompletedDialog _deliveryCompletedDialog;
+    [SerializeField] private NotificationDialog _notificationDialog;
 
     private IDialog _currentDialog;
 
@@ -97,6 +98,15 @@ public class DialogManager : MonoBehaviour
     {
         _deliveryCompletedDialog.Build();
         DisplayDialog(_deliveryCompletedDialog);
+    }
+
+    public void DisplayNotificationDialog(string title, string message, UIButton button)
+    {
+        Action wrappedAction = WrapAction(button.Action, null);
+        button.Action = wrappedAction;
+        NotificationDialogConfig config = new(title, message, button);
+        _notificationDialog.Build(config);
+        DisplayDialog(_notificationDialog);
     }
 
     private Action WrapAction(Action action, IDialog dialog)
