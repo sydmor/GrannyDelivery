@@ -8,6 +8,26 @@ The player is spawned outside of their house. The object of the game is to deliv
 Some minor bugs with the grannies' canes not following them. Still need to smooth out some of the UI screens and create win/lose condition UI popups.
 
 4. Contribution:
+Michael Halpin
+Scripting part:
+NPCS functionality -
+	- Skinner.cs
+	- Spawnser.cs
+	- Wanderer.cs
+Menus/UI -
+	- MainMenuParralax.cs
+	- MenuController.cs
+	- Pause.cs
+Minimap functionality -
+	- MinimapCam.cs
+	- MinimapFollow.cs
+	- MinimapIcon.cs
+
+Non-Scripting Part:
+Added all pixel art items/assets, including icons to display on the minimap for all targets, player,
+enemies, and delivery types. Also included and created basic shapes that server as containers/outlines
+for our UI components - for example the main menu, pause menu, delivery complete popup.
+
 Sydney Morisoli
 Scripting part:
 Shop functionality - 
