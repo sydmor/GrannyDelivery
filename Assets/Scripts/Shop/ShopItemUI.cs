@@ -14,6 +14,7 @@ public class ShopItemUI : MonoBehaviour
 
     public void Setup(ShopItem data, ShopManager manager)
     {
+        Debug.Log("setting up item " + data.itemName);
         itemData = data;
         shopManager = manager;
 

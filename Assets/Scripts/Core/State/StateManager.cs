@@ -8,7 +8,7 @@ public class StateManager
 
     public void ChangeState(IState targetState, StateContext context)
     {
-        Debug.Log("Changing State from " + _currState?.GetType().Name + " to " + targetState.GetType().Name);
+        //Debug.Log("Changing State from " + _currState?.GetType().Name + " to " + targetState.GetType().Name);
         _currState?.Exit(context);
         _currState = targetState;
         _currState.Enter(context);
