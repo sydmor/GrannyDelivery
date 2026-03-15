@@ -1,6 +1,6 @@
+// Contributor: Michael Klein
 using System.Collections.Generic;
 using UnityEngine;
-
 
 /*
 Composite Nodes are all nodes within a behavior tree that are not leaf nodes.  Composite Nodes

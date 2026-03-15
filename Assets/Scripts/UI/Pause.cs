@@ -1,3 +1,6 @@
+// Contributor: Michael Halpin
+// Contributor: Michael Klein
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 

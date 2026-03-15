@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 using System;
 using TMPro;
 using UnityEngine;
