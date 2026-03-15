@@ -72,3 +72,106 @@ Scripting part:
 
 Non-Scripting Part:
 Created icons for Speedy Soda and Firecracker items. Added firecracker explosion animation and sound effect. Added money amount to HUD and created developer menu panel.
+
+Michael Klein
+
+Scripting Part: 
+- Player Movement : I implemented player movement using root motion.
+	- PlayerMovementRootMotion.cs
+	- PlayerInputMovementHandler.cs
+
+- Item Pickup / drop : I implemented delivery item pickup and drop mechanics.  I was unable to find a free pickup animation that looked good with our character, so I used IK and interpolation to translate and rotate hands for a smooth pickup/drop.  Since pickup consists of a sequence of steps and because I anticipated that this would be used for other entities (such bullies), I implemented a behavior tree.  It is worth noting that pickup for bullies is not currently supported due to time constraints.
+	- ActorBehaviors.cs
+	- Behavior.cs
+	- BehaviorTree.cs
+	- Blackboard.cs
+	- CompositeNode.cs
+	- SelectorNode.cs
+	- SequenceNode.cs
+	- IIKNode.cs
+	- Node.cs
+	- NodeStatus.cs
+	- CalcTargetPosAndRotFromCarryPose.cs
+	- DisablePlayerMovementInputTask.cs
+	- IsCarryableWithinCarriorReachTask.cs
+	- LiftCarryableToCarryAnchor.cs
+	- MoveAgentToPositionTask.cs
+	- PickClosestCarryPoseTask.cs
+	- PlaceHandsOnCarryPoseTask.cs
+	- ReleaseCarryableTask.cs
+	- ResetHandsTask.cs
+	- RotateToTargetDirectionTask.cs
+	- Carrior.cs
+	- Carryable.cs
+	- CarryPose.cs
+	- DropResult.cs
+
+- Delivery Lifecycle: I implemented the lifecycle of a delivery, end to end.  This includes delivery generation, the start of deliveries, the cancelling of deliveries, and the completion of deliveries.
+	- DeliveryGenerator.cs
+	- DeliveryHelper.cs
+	- DeliveryItemSpawner.cs
+	- DeliveryItemType.cs
+	- DeliveryModel.cs
+	- DeliveryRewardCalculator.cs
+	- DeliveryService.cs
+	- DeliverySessions.cs
+	- DeliveryStatus.cs
+	- DeliveryZone.cs
+	- DeliveryZonePicker.cs
+	- Difficulty.cs
+	- DifficultyCalculator.cs
+	- PickupPoint.cs
+	- TimeLimitCalculator.cs
+	- DeliveryOptionsDisplayable.cs
+	- DeliveryInfoPanel.cs
+	- DeliveryOptionCard.cs
+	- DeliveryOptionsDialog.cs
+	- DeliveryCompletedDialog.cs
+	- DeliveryTimerDisplay.cs
+	- Displayer.cs
+	- IDisplayable.cs
+	- DeliveryOptionsDisplayable.cs
+
+- Delivery Item Effects: I implemented effects onto the player depending on the type of delivery completed. These effects include moving slower while carrying a heavy item, preventing the player from dropping an item if its considered fragile, and failing a delivery if the item expires once the delivery time completes.
+	- IDeliveryItemEffect.cs
+	- PreventPlayerDropDeliveryItemEffect.cs
+	- SlowPlayerDeliveryItemEffect.cs
+
+- Grannies: I created a FSM State Machine to control granny behavior.  Grannies simply alternate between a move to way point state and an idle state.  Grannies move on a 'Granny' navmesh (located in the yards of their house).
+	- StateManager.cs
+	- IState.cs
+	- StateContext.cs
+	- GrannyAI.cs
+	- IdleState.cs
+	- NavigateToWaypointState.cs
+
+- Rating system: I implemented a rating system.  The player can lose 1 star in their rating if they cancel their delivery or fail to deliver the item before it expires.
+	- RatingDisplay.cs
+	- RatingService.cs
+
+- UI: I implemented a few UI related managers that will allow for programmatic display of different UI components.  I also implemented controller support for those UI components as well.  Not all UI components, such as the shop interfaces, pause screen, and main menu leverage this.  This will be something that is continued to be worked on after alpha.
+	- DialogManager.cs
+	- CarouselManager.cs
+	- ToastService.cs
+	- INavigatable.cs
+	- ISubmittable.cs
+	- Carousel.cs
+	- NotificationDialog.cs
+	- Toaster.cs
+	- YesNoDialog.cs
+
+- Interactions: Implemented an interaction system.  If interactor approaches interactable, a button hint will be displayed to the player. This is currently used for picking up delivery items and toggle delivery options via the mailbox.
+	- PlayerInputInteractionHandler.cs
+	- Interactable.cs
+	- Interactor.cs
+	- ButtonHint.cs
+
+- Miscellaneous
+	- GameContext.cs => Static singleton that exposes services for easy access throughout project. 
+	- TimerService.cs
+	- StopwatchService.cs
+
+Non-Scripting Part:
+- Built/Prefabbed Granny Houses
+- Built Roads and Sidewalks
+- Added WorldMap and Delivery Start and End Pins
