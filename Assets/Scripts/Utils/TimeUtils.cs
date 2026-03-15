@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public static class TimeUtils
 {
     public static string FormatTimer(int seconds)

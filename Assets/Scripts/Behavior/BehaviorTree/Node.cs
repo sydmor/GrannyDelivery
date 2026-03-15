@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public abstract class Node
 {
     public bool HasEntered = false;

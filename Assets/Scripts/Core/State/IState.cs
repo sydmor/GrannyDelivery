@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public interface IState
 {
     void Enter(StateContext context);

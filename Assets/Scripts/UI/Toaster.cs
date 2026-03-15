@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 using System.Threading;
 using TMPro;
 using UnityEngine;
