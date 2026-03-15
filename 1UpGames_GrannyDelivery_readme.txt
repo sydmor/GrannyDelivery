@@ -50,3 +50,25 @@ Bully NavMesh Agent setting and Animation,
 Bully character, 
 Bully detection music, 
 Parked cars and Trees
+
+
+Dev Patel
+Scripting part:
+- ThirdPersonCamera.cs 
+	- built orbit camera system inspired by a Roblox-style camera StackOverflow reference. Added wall collision via spherecast, vertical smoothing to prevent bobbing, and right-click to rotate controls
+- Hotbar and Items
+    - InventoryHotbarHUD.cs - hotbar UI which allows players to switch and use itesms from hotbar 
+    - FirecrackerDeployed.cs - handles firecracker throw behavior and scares nearby bullies on explosion
+    - ShopItem.cs - edited to support item usage through hotbar
+    - ShopManager.cs - edited to connect shop purchases to hotbar inventory
+- Player
+    - PlayerWallet.cs
+    - PlayerMovementRootMotion.cs - edited to support item usage and camera orbit input
+    - PlayerSpawn.cs - edited to support camera and player initialization
+- AI
+    - BullyAI.cs - added scared state implementation for bullies
+- DeliverySession.cs - connected delivery completion to wallet reward and updated HUD to display money amount
+- DeveloperMenu.cs - added in-game developer menu to adjust money and speed for testing
+
+Non-Scripting Part:
+Created icons for Speedy Soda and Firecracker items. Added firecracker explosion animation and sound effect. Added money amount to HUD and created developer menu panel.
