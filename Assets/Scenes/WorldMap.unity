@@ -12025,8 +12025,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a0d5b1047b70485989bb612b4ca9097, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _timerTimeColor: {r: 0, g: 0, b: 0, a: 0}
-  _stopwatchTimeColor: {r: 0, g: 0, b: 0, a: 0}
+  _timerTimeColor: {r: 0.5568628, g: 0.44313726, b: 0.7176471, a: 1}
+  _stopwatchTimeColor: {r: 0.764151, g: 0, b: 0, a: 0}
 --- !u!114 &215621473
 MonoBehaviour:
   m_ObjectHideFlags: 0
