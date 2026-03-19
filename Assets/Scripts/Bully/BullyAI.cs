@@ -134,16 +134,22 @@ public class BullyAI : MonoBehaviour
         // steal the money if he's close enough
         if (dist < catchDist)
         {
-            Debug.Log("Stealing Money! Switching to Flee.");
-            PlayerWallet.Instance.LoseMoney(moneyStolen);
-
-
+            Debug.Log("Caught the player! Checking wallet...");
             BullyMusicManager.Instance.RemoveBully();//stop chase music
 
-            string toastMessage = "The bully stole " + moneyStolen + " from you!";
-            GameContext.Instance.ToastService.Display(toastMessage, ToastType.WARN, 3.0f);
-
-
+            if(PlayerWallet.Instance.CurrentMoney <= 0)
+            {
+                string toastMessage = "Ouch! You don't have any money. The bully took pity on you!";
+                GameContext.Instance.ToastService.Display(toastMessage, ToastType.INFO, 3.0f);
+            }
+            else
+            {
+                PlayerWallet.Instance.LoseMoney(moneyStolen);
+                string toastMessage = "The bully stole " + moneyStolen + " from you!";
+                GameContext.Instance.ToastService.Display(toastMessage, ToastType.WARN, 3.0f);
+            }        
+                        
+            //switch to flee
             currentState = AIState.Flee;
             fleeGracePeriod = 2.0f;
             agent.speed = 5.0f;
