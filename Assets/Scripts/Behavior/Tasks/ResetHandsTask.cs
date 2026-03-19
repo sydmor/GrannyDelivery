@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 using UnityEngine;
 /*
 The purpose of this task is to ensure smooth animation of arms from initial state to current animation state.

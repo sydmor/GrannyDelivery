@@ -1,0 +1,197 @@
+Readme
+1. Main Scene: WorldMap
+
+2. How to Play:
+The player is spawned outside of their house. The object of the game is to deliver various packages to the town's grannies and use the earned money to purchase a puppy. The player moves around with WASD keys (or controller movement) and initiates a pickup by walking up to a pickup point (mailbox) and hitting 'E'. This brings up a map that allows the user to select a delivery option and location. Once the user selects which delivery to begin, they are directed towards the proper granny's house. The deliverable appears by the pickup point, and the delivery is started by pressing 'E'. To complete the delivery, the player hits 'E' to drop the deliverable in the granny's front yard, and is rewarded a certain amount of money based on the timing and quality of the delivery. The player may encounter bullies along their route, who will chase the player down and steal their money if they are reached. To avoid the bullies, the player should stay out of their field of vision and try to outrun the bullies or hide from them. To assist the player in their deliveries, there are some shops the player can purchase temporary and permanent powerups from. 
+
+3. Known Problem areas:
+Some minor bugs with the grannies' canes not following them. Still need to smooth out some of the UI screens and create win/lose condition UI popups.
+
+4. Contribution:
+Michael Halpin
+Scripting part:
+NPCS functionality -
+	- Skinner.cs
+	- Spawnser.cs
+	- Wanderer.cs
+Menus/UI -
+	- MainMenuParralax.cs
+	- MenuController.cs
+	- Pause.cs
+Minimap functionality -
+	- MinimapCam.cs
+	- MinimapFollow.cs
+	- MinimapIcon.cs
+
+Non-Scripting Part:
+Added all pixel art items/assets, including icons to display on the minimap for all targets, player,
+enemies, and delivery types. Also included and created basic shapes that server as containers/outlines
+for our UI components - for example the main menu, pause menu, delivery complete popup.
+
+Sydney Morisoli
+Scripting part:
+Shop functionality - 
+	- ShopData.cs 
+	- ShopItem.cs 
+	- ShopItemUI.cs
+	- ShopManager.cs 
+	- OpenShop.cs 
+	- CloseShop.cs
+Player spawn point - 
+	- PlayerSpawn.cs
+Added purchase functionality to PlayerWallet and implemented item functionality (edited these existing scripts):
+	- PlayerWallet.cs
+	- PlayerMovementRootMotion.cs
+Created initial script for triggering item pickup from mailbox - 
+	- DeliverablePickup.cs
+
+Non-Scripting Part:
+Created initial WorldMap scene/layout and scaled as needed. Created Prefabs for PickupPoint, the shop buildings (PetShop, WeaponsShop, PowerUpShop). Created UI shop popups when trigger point was reached (door of each store).
+
+
+Xi Xia
+Scripting part:
+
+BullyAI:
+Variables definition;
+Start(); 
+State machine for patrol, intercept, and flee; 
+All update functions related to each state; 
+Helper functions(setNextWaypoint and Brake)
+
+BullyMusicManager:Everything
+
+FieldOfView:Everything
+
+PlayerWallet:LoseMoney function
+
+Non-Scripting part:
+Bully NavMesh Agent setting and Animation, 
+Bully character, 
+Bully detection music, 
+Parked cars and Trees
+
+
+Dev Patel
+Scripting part:
+- ThirdPersonCamera.cs 
+	- built orbit camera system inspired by a Roblox-style camera StackOverflow reference. Added wall collision via spherecast, vertical smoothing to prevent bobbing, and right-click to rotate controls
+- Hotbar and Items
+    - InventoryHotbarHUD.cs - hotbar UI which allows players to switch and use itesms from hotbar 
+    - FirecrackerDeployed.cs - handles firecracker throw behavior and scares nearby bullies on explosion
+    - ShopItem.cs - edited to support item usage through hotbar
+    - ShopManager.cs - edited to connect shop purchases to hotbar inventory
+- Player
+    - PlayerWallet.cs
+    - PlayerMovementRootMotion.cs - edited to support item usage and camera orbit input
+    - PlayerSpawn.cs - edited to support camera and player initialization
+- AI
+    - BullyAI.cs - added scared state implementation for bullies
+- DeliverySession.cs - connected delivery completion to wallet reward and updated HUD to display money amount
+- DeveloperMenu.cs - added in-game developer menu to adjust money and speed for testing
+
+Non-Scripting Part:
+Created icons for Speedy Soda and Firecracker items. Added firecracker explosion animation and sound effect. Added money amount to HUD and created developer menu panel.
+
+Michael Klein
+
+Scripting Part: 
+- Player Movement : I implemented player movement using root motion.
+	- PlayerMovementRootMotion.cs
+	- PlayerInputMovementHandler.cs
+
+- Item Pickup / drop : I implemented delivery item pickup and drop mechanics.  I was unable to find a free pickup animation that looked good with our character, so I used IK and interpolation to translate and rotate hands for a smooth pickup/drop.  Since pickup consists of a sequence of steps and because I anticipated that this would be used for other entities (such bullies), I implemented a behavior tree.  It is worth noting that pickup for bullies is not currently supported due to time constraints.
+	- ActorBehaviors.cs
+	- Behavior.cs
+	- BehaviorTree.cs
+	- Blackboard.cs
+	- CompositeNode.cs
+	- SelectorNode.cs
+	- SequenceNode.cs
+	- IIKNode.cs
+	- Node.cs
+	- NodeStatus.cs
+	- CalcTargetPosAndRotFromCarryPose.cs
+	- DisablePlayerMovementInputTask.cs
+	- IsCarryableWithinCarriorReachTask.cs
+	- LiftCarryableToCarryAnchor.cs
+	- MoveAgentToPositionTask.cs
+	- PickClosestCarryPoseTask.cs
+	- PlaceHandsOnCarryPoseTask.cs
+	- ReleaseCarryableTask.cs
+	- ResetHandsTask.cs
+	- RotateToTargetDirectionTask.cs
+	- Carrior.cs
+	- Carryable.cs
+	- CarryPose.cs
+	- DropResult.cs
+
+- Delivery Lifecycle: I implemented the lifecycle of a delivery, end to end.  This includes delivery generation, the start of deliveries, the cancelling of deliveries, and the completion of deliveries.
+	- DeliveryGenerator.cs
+	- DeliveryHelper.cs
+	- DeliveryItemSpawner.cs
+	- DeliveryItemType.cs
+	- DeliveryModel.cs
+	- DeliveryRewardCalculator.cs
+	- DeliveryService.cs
+	- DeliverySessions.cs
+	- DeliveryStatus.cs
+	- DeliveryZone.cs
+	- DeliveryZonePicker.cs
+	- Difficulty.cs
+	- DifficultyCalculator.cs
+	- PickupPoint.cs
+	- TimeLimitCalculator.cs
+	- DeliveryOptionsDisplayable.cs
+	- DeliveryInfoPanel.cs
+	- DeliveryOptionCard.cs
+	- DeliveryOptionsDialog.cs
+	- DeliveryCompletedDialog.cs
+	- DeliveryTimerDisplay.cs
+	- Displayer.cs
+	- IDisplayable.cs
+	- DeliveryOptionsDisplayable.cs
+
+- Delivery Item Effects: I implemented effects onto the player depending on the type of delivery completed. These effects include moving slower while carrying a heavy item, preventing the player from dropping an item if its considered fragile, and failing a delivery if the item expires once the delivery time completes.
+	- IDeliveryItemEffect.cs
+	- PreventPlayerDropDeliveryItemEffect.cs
+	- SlowPlayerDeliveryItemEffect.cs
+
+- Grannies: I created a FSM State Machine to control granny behavior.  Grannies simply alternate between a move to way point state and an idle state.  Grannies move on a 'Granny' navmesh (located in the yards of their house).
+	- StateManager.cs
+	- IState.cs
+	- StateContext.cs
+	- GrannyAI.cs
+	- IdleState.cs
+	- NavigateToWaypointState.cs
+
+- Rating system: I implemented a rating system.  The player can lose 1 star in their rating if they cancel their delivery or fail to deliver the item before it expires.
+	- RatingDisplay.cs
+	- RatingService.cs
+
+- UI: I implemented a few UI related managers that will allow for programmatic display of different UI components.  I also implemented controller support for those UI components as well.  Not all UI components, such as the shop interfaces, pause screen, and main menu leverage this.  This will be something that is continued to be worked on after alpha.
+	- DialogManager.cs
+	- CarouselManager.cs
+	- ToastService.cs
+	- INavigatable.cs
+	- ISubmittable.cs
+	- Carousel.cs
+	- NotificationDialog.cs
+	- Toaster.cs
+	- YesNoDialog.cs
+
+- Interactions: Implemented an interaction system.  If interactor approaches interactable, a button hint will be displayed to the player. This is currently used for picking up delivery items and toggle delivery options via the mailbox.
+	- PlayerInputInteractionHandler.cs
+	- Interactable.cs
+	- Interactor.cs
+	- ButtonHint.cs
+
+- Miscellaneous
+	- GameContext.cs => Static singleton that exposes services for easy access throughout project. 
+	- TimerService.cs
+	- StopwatchService.cs
+
+Non-Scripting Part:
+- Built/Prefabbed Granny Houses
+- Built Roads and Sidewalks
+- Added WorldMap and Delivery Start and End Pins

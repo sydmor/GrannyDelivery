@@ -39,7 +39,7 @@ public class ShopManager : MonoBehaviour
         foreach (ShopItem item in shopData.inventory)
         {
             GameObject newItem = Instantiate(itemUIPrefab, itemsContainer);
-
+            Debug.Log("Setting up item ");
             ShopItemUI ui = newItem.GetComponent<ShopItemUI>();
             ui.Setup(item, this);
         }

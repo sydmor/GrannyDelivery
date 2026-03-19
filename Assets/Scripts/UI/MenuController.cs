@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Michael Halpin
+/// </summary>
 public class MenuController : MonoBehaviour
 {
     public void PlayGame()

@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public interface IDeliveryItemEffect
 {
     void Apply(DeliveryItemEffectContext context);

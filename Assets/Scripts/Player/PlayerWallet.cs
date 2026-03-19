@@ -1,7 +1,7 @@
 //Contributor: Xi Xia
 // Contributor: Sydney Morisoli
 // Contributor: Dev Patel
-
+// Contributor: Michael Klein
 
 using System;
 using System.Collections.Generic;
@@ -274,7 +274,14 @@ public class PlayerWallet : MonoBehaviour
     {
         if (item.isDog)
         {
-            Debug.Log("You win!");
+            DialogManager dialogManager = GameContext.Instance.DialogManager;
+            string title = "You Win!";
+            string message = "Congrats! All your hard work has earned you a new best friend! \n\nThanks for playing!"
+            + "Feel free to keep playing and maybe even get your new dog a friend!";
+            UIButton button = new("Yay!", null);
+
+            dialogManager.DisplayNotificationDialog(title, message, button);
+            return true;
         }
 
         if (item.addToHotbar)

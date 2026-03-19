@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "CS6457_1UpGames_Project.slnx"
+    "dotnet.defaultSolution": "granny-delievery.slnx"
 }

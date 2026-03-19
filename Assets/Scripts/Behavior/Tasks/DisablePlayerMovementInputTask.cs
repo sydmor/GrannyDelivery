@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public class DisablePlayerMovementInputTask : Node
 {
     public override void Enter(Blackboard blackboard)
