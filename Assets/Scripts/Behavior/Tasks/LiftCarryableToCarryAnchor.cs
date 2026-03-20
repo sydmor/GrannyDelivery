@@ -15,6 +15,14 @@ Carryable and IK to keep the hands attached to the Carryable.
 public class LiftCarryableToCarryAnchor : Node, IIKNode
 {
     private const string CARRYABLE_KEY = "carryable";
+    private const string LIFT_DURATION = "liftDuration";
+    private const string ACC_LIFT_TIME = "accumulatedLiftTime";
+
+    public override void Enter(Blackboard blackboard)
+    {
+        blackboard.Set(LIFT_DURATION, 1f, Blackboard.Scope.TASK);
+        blackboard.Set(ACC_LIFT_TIME, 0f, Blackboard.Scope.TASK);
+    }
 
     public override NodeStatus Tick(Blackboard blackboard)
     {
@@ -22,6 +30,8 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
         Carryable carryable = blackboard.Get<Carryable>(CARRYABLE_KEY);
         Quaternion carryPoseRotation = carryable.PreferredCarryPose.ForwardRotation;
         Transform carryAnchor = carrior.CarryAnchor;
+        float accumulatedLiftTime = blackboard.Get<float>(ACC_LIFT_TIME, Blackboard.Scope.TASK);
+        float maxLiftDuration = blackboard.Get<float>(LIFT_DURATION, Blackboard.Scope.TASK);
 
         // Interpolate the position of the the carryable to the Carrior.CarryAnchor so that the carryable can be smoothly lifted up.
         Vector3 carryableLerpPos = Vector3.Lerp(carryable.transform.position, carryAnchor.position, Time.deltaTime * carrior.LiftSpeed);
@@ -42,14 +52,25 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
             Quaternion.Angle(carryable.transform.rotation, targetRotation) < 1f
         );
 
-        if (closeEnough)
+        // Lift will complete if (1) object's position and rotation are close enough to carry position
+        // or (2) if lift has been occurring for over 1 second -- this will prevent the pick up from indefinitely hanging.
+        if (closeEnough || HasLiftExceededDuration(accumulatedLiftTime, maxLiftDuration))
         {
             // Set Carryable on Carrior
+            carrior
             carrior.CurrentCarryable = carryable;
             return NodeStatus.SUCCESS;
         }
         else
+        {
+            blackboard.Set(ACC_LIFT_TIME, accumulatedLiftTime + Time.deltaTime, Blackboard.Scope.TASK);
             return NodeStatus.RUNNING;
+        }
+    }
+
+    private bool HasLiftExceededDuration(float accumulatedLiftTime, float duration)
+    {
+        return accumulatedLiftTime >= duration;
     }
 
     public void OnAnimatorIK(Blackboard blackboard)
