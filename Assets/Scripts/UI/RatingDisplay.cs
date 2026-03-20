@@ -20,8 +20,8 @@ public class RatingDisplay : MonoBehaviour
     void Start()
     {
         SpriteManager spriteManager = GameContext.Instance.SpriteManager;
-        _filledStarSprite = spriteManager.GetSprite("Box");
-        _unfilledStarSprite = spriteManager.GetSprite("PlayerPin");
+        _filledStarSprite = spriteManager.GetSprite("filled_star");
+        _unfilledStarSprite = spriteManager.GetSprite("unfilled_star");
     }
 
     void LateUpdate()
