@@ -57,7 +57,6 @@ public class LiftCarryableToCarryAnchor : Node, IIKNode
         if (closeEnough || HasLiftExceededDuration(accumulatedLiftTime, maxLiftDuration))
         {
             // Set Carryable on Carrior
-            carrior
             carrior.CurrentCarryable = carryable;
             return NodeStatus.SUCCESS;
         }
