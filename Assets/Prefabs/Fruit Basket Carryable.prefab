@@ -763,6 +763,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5710763117821573742, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5710763117821573742, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+      propertyPath: m_SortingOrder
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 5710763117821573742, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1809944511
+      objectReference: {fileID: 0}
     - target: {fileID: 7367663004990886467, guid: 5489de3ba8de3204983754afa325efc5, type: 3}
       propertyPath: m_Name
       value: BasketPin
@@ -802,6 +814,9 @@ MonoBehaviour:
   icon: {fileID: 1885426495130443313}
   iconHeight: 27
   followPosition: 1
+  smoothSpeed: 15
+  zOffset: 0.01
+  orderIndex: 0
 --- !u!4 &1885426495130443313 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1971497110024602126, guid: 5489de3ba8de3204983754afa325efc5, type: 3}

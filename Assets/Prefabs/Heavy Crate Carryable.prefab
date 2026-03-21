@@ -329,6 +329,9 @@ MonoBehaviour:
   icon: {fileID: 0}
   iconHeight: 29
   followPosition: 1
+  smoothSpeed: 15
+  zOffset: 0.01
+  orderIndex: 0
 --- !u!114 &8445399577257000630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -738,6 +741,18 @@ PrefabInstance:
     - target: {fileID: 1003893886525460965, guid: cd31e0a9be71ecd45aa378cd6f7a4383, type: 3}
       propertyPath: m_Name
       value: Wooden Crate
+      objectReference: {fileID: 0}
+    - target: {fileID: 4695477469605311319, guid: cd31e0a9be71ecd45aa378cd6f7a4383, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4695477469605311319, guid: cd31e0a9be71ecd45aa378cd6f7a4383, type: 3}
+      propertyPath: m_SortingOrder
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4695477469605311319, guid: cd31e0a9be71ecd45aa378cd6f7a4383, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1809944511
       objectReference: {fileID: 0}
     - target: {fileID: 5116656897135582422, guid: cd31e0a9be71ecd45aa378cd6f7a4383, type: 3}
       propertyPath: m_LocalScale.x
