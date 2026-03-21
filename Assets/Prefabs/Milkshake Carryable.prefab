@@ -795,6 +795,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1467300363543011191, guid: 6f80e919ce3f15944905cac373e3b447, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467300363543011191, guid: 6f80e919ce3f15944905cac373e3b447, type: 3}
+      propertyPath: m_SortingOrder
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467300363543011191, guid: 6f80e919ce3f15944905cac373e3b447, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1809944511
+      objectReference: {fileID: 0}
     - target: {fileID: 8259462502891552357, guid: 6f80e919ce3f15944905cac373e3b447, type: 3}
       propertyPath: m_Name
       value: MilkshakePin
@@ -847,3 +859,6 @@ MonoBehaviour:
   icon: {fileID: 237876327183009487}
   iconHeight: 27
   followPosition: 1
+  smoothSpeed: 15
+  zOffset: 0.01
+  orderIndex: 0

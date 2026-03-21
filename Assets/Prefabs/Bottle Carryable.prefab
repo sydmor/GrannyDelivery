@@ -763,6 +763,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 648667959788611072, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 648667959788611072, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
+      propertyPath: m_SortingOrder
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 648667959788611072, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1809944511
+      objectReference: {fileID: 0}
     - target: {fileID: 3703970983345947006, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -835,3 +847,6 @@ MonoBehaviour:
   icon: {fileID: 5051702993369622985}
   iconHeight: 27
   followPosition: 1
+  smoothSpeed: 15
+  zOffset: 0.01
+  orderIndex: 0
