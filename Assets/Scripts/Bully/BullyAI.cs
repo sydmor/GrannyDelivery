@@ -16,6 +16,7 @@ public class BullyAI : MonoBehaviour
     public Transform player;
     public Transform exitPoint;
     public float waypointWaitTime = 2f;
+    public float patrolSpeed = 1f;
 
     [Header("Intercept Settings")]
     public float catchDist = 2f;
@@ -23,6 +24,12 @@ public class BullyAI : MonoBehaviour
     public float brakeDistance = 3f;
     public int moneyStolen = 10;
     public float giveupDistance = 8f;
+    public float chaseSpeed = 3.5f;
+    public float fleeSpeed = 5f;
+
+    [Header("Super Bully Settings")]
+    public bool isSuperBully = false;
+    private bool hasWarned = false;
 
     private float fallRecoveryTime = 2f;
     private int currWaypoint = -1;
@@ -111,7 +118,7 @@ public class BullyAI : MonoBehaviour
             }
         }
 
-        agent.speed = 1.5f;
+        agent.speed = patrolSpeed;
 
         //switch to intercept if player gets into field of view
         if (fov.canSeePlayer)
@@ -119,6 +126,14 @@ public class BullyAI : MonoBehaviour
             currentState = AIState.Intercept;
             waitTimer = 0; //reset wait time if chasing
             BullyMusicManager.Instance.AddBully(); //play music when detected
+
+            // super bully toast warning
+            if(isSuperBully && !hasWarned)
+            {
+                string warningMsg = "OH NO! It's your big sister! She runs faster and will take more money from you! HIDE and RUN!!!";
+                GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
+                hasWarned = true;
+            }
         }
     }
 
@@ -126,7 +141,7 @@ public class BullyAI : MonoBehaviour
     {
         // move towards player location
         agent.isStopped = false;
-        agent.speed = 3.5f;
+        agent.speed = chaseSpeed;
         agent.SetDestination(player.position);
 
         float dist = Vector3.Distance(transform.position, player.position);
@@ -152,7 +167,7 @@ public class BullyAI : MonoBehaviour
             //switch to flee
             currentState = AIState.Flee;
             fleeGracePeriod = 2.0f;
-            agent.speed = 5.0f;
+            agent.speed = fleeSpeed;
             agent.SetDestination(exitPoint.position);
         }
         else if (dist > giveupDistance)  //if player runs off, go back to patrol
@@ -162,7 +177,7 @@ public class BullyAI : MonoBehaviour
             BullyMusicManager.Instance.RemoveBully();
 
             currentState = AIState.Patrol;
-            agent.speed = 1.5f;
+            agent.speed = patrolSpeed;
             SetNextWaypoint();
         }
     }
@@ -177,7 +192,7 @@ public class BullyAI : MonoBehaviour
         if (agent.destination != exitPoint.position)
         {
             agent.SetDestination(exitPoint.position);
-            agent.speed = 5.0f;
+            agent.speed = fleeSpeed;
         }
         //check if player catches up
         float distToPlayer = Vector3.Distance(transform.position, player.position);
@@ -204,7 +219,7 @@ public class BullyAI : MonoBehaviour
     void UpdateScared()
     {
         agent.isStopped = false;
-        agent.speed = 4.5f;
+        agent.speed = fleeSpeed;
 
         scaredTimer -= Time.deltaTime;
         if (!agent.hasPath || agent.remainingDistance <= WaypointStopRange)
@@ -222,7 +237,7 @@ public class BullyAI : MonoBehaviour
             else
             {
                 currentState = AIState.Patrol;
-                agent.speed = 1.5f;
+                agent.speed = patrolSpeed;
                 SetNextWaypoint();
             }
         }
@@ -267,7 +282,7 @@ public class BullyAI : MonoBehaviour
         //if player takes back the package, the bully goes back to patrol
         Debug.Log("Player got the package back!");
         currentState = AIState.Patrol;
-        agent.speed = 1.5f;
+        agent.speed = patrolSpeed;
         SetNextWaypoint();
     }
 
