@@ -13761,7 +13761,7 @@ MonoBehaviour:
   _messagePanel: {fileID: 219033565}
   _messageText: {fileID: 803623927}
   _infoColor: {r: 0.5568628, g: 0.44313726, b: 0.7176471, a: 1}
-  _warnColor: {r: 1, g: 0.98846203, b: 0.08018869, a: 1}
+  _warnColor: {r: 1, g: 0.7041577, b: 0.07843137, a: 1}
   _errorColor: {r: 0.745283, g: 0, b: 0, a: 1}
   _fadeSpeed: 5
 --- !u!95 &219033564
