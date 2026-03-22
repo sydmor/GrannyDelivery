@@ -43,8 +43,9 @@ public class DeliveryService : MonoBehaviour
 
     public void StartDelivery(DeliveryModel delivery)
     {
-        RefreshDeliveryOptions();
+        //RefreshDeliveryOptions();
         _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
+        RefreshDeliveryOptions(); // moved so deliveries refresh after spawn of item
 
         void startStopwatch()
         {
@@ -68,7 +69,7 @@ public class DeliveryService : MonoBehaviour
 
     public GameObject GetCurrentDeliveryItem()
     {
-        if (_deliverable) return null;
+        if (!_deliverable) return null;
         return _deliverable;
     }
 
@@ -80,6 +81,7 @@ public class DeliveryService : MonoBehaviour
         GameContext.Instance.RatingService.DecreaseRating(1);
         _deliveryItemEffectController.Clear();
         DestroyDeliverable();
+        _deliveryOptions.Clear();
     }
 
     public void CompleteDelivery()
@@ -104,6 +106,7 @@ public class DeliveryService : MonoBehaviour
         DestroyDeliverable(5);
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
         GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
+        _deliveryOptions.Clear();
     }
 
     public void RefreshDeliveryOptions()
