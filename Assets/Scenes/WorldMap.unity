@@ -61974,7 +61974,7 @@ MonoBehaviour:
   collisionRadius: 0.35
   collisionLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 3959
 --- !u!1001 &963180762
 PrefabInstance:
   m_ObjectHideFlags: 0

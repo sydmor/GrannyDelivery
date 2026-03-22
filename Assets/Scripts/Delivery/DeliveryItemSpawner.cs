@@ -8,7 +8,7 @@ public class DeliveryItemSpawner : MonoBehaviour
     private PickupPoint[] _pickupPoints;
     [SerializeField] private GameObject _player;
 
-    private Vector3 _spawnPosition;
+    //private Vector3 _spawnPosition;
 
     [SerializeField] private GameObject _boxPrefab;
     [SerializeField] private GameObject _bottlePrefab;
@@ -23,6 +23,7 @@ public class DeliveryItemSpawner : MonoBehaviour
 
     public Vector3 GetClosestSpawnPosition()
     {
+        Vector3 closest = Vector3.zero;
         float closestDist = 10000;
         foreach (PickupPoint pickupPoint in _pickupPoints)
         {
@@ -30,10 +31,10 @@ public class DeliveryItemSpawner : MonoBehaviour
             if (distance < closestDist)
             {
                 closestDist = distance;
-                _spawnPosition = pickupPoint.DeliveryItemSpawnLocation.position;
+                closest = pickupPoint.DeliveryItemSpawnLocation.position;
             }
         }
-        return _spawnPosition;
+        return closest;
     }
 
     public GameObject Spawn(DeliveryItemType itemType)
@@ -53,8 +54,10 @@ public class DeliveryItemSpawner : MonoBehaviour
             prefab = _basketPrefab;
         }
 
-        GameObject deliverable = Instantiate(prefab, _spawnPosition, Quaternion.identity);
-        _spawnPosition = Vector3.zero;
-        return deliverable;
+        Vector3 spawnPos = GetClosestSpawnPosition();
+        return Instantiate(prefab, spawnPos, Quaternion.identity);
+        // GameObject deliverable = Instantiate(prefab, _spawnPosition, Quaternion.identity);
+        // _spawnPosition = Vector3.zero;
+        // return deliverable;
     }
 }
