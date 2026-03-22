@@ -3843,7 +3843,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &49416787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55835,7 +55835,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &834215479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62285,7 +62285,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &943312742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70603,7 +70603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4054346812987010945, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_Name
-      value: No
+      value: Button
       objectReference: {fileID: 0}
     - target: {fileID: 4054346812987010945, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_IsActive
@@ -70703,11 +70703,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8935263387984084239, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 60
+      value: 87.58
       objectReference: {fileID: 0}
     - target: {fileID: 8935263387984084239, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 25
+      value: 34.6
       objectReference: {fileID: 0}
     - target: {fileID: 8935263387984084239, guid: 0258124edc4f84a0ca3a2b40df511a43, type: 3}
       propertyPath: m_LocalScale.x
@@ -126635,7 +126635,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2024169338
 RectTransform:
   m_ObjectHideFlags: 0
@@ -127617,7 +127617,7 @@ MonoBehaviour:
   _yesNoDialog: {fileID: 1079933262}
   _deliveryOptionsDialog: {fileID: 1968364502}
   _deliveryCompletedDialog: {fileID: 23534237}
-  _notificationDialog: {fileID: 0}
+  _notificationDialog: {fileID: 2024169339}
   navigateCooldown: 0.3
 --- !u!1 &2037919820 stripped
 GameObject:
