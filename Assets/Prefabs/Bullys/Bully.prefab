@@ -202,6 +202,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8678998828533777461}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0c580bd650b01428c95964b7af073655, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6484529269904855056}
   m_SourcePrefab: {fileID: 100100000, guid: 0c580bd650b01428c95964b7af073655, type: 3}
 --- !u!4 &2786130359690128262 stripped
 Transform:
@@ -264,6 +267,7 @@ MonoBehaviour:
   giveupDistance: 8
   chaseSpeed: 3.5
   fleeSpeed: 5
+  isSuperBully: 0
 --- !u!114 &912731255695116713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +359,18 @@ MonoBehaviour:
   icon: {fileID: 4490817126642554663}
   iconHeight: 29
   followPosition: 1
+--- !u!114 &6484529269904855056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3306066952072638780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb4230cbfe605ac4a8aab8475566d667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2516551822858913448
 PrefabInstance:
   m_ObjectHideFlags: 0

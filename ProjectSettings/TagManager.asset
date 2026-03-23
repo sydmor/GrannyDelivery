@@ -10,6 +10,8 @@ TagManager:
   - ShopItem
   - Ground
   - Sidewalk
+  - Grass
+  - Road
   layers:
   - Default
   - TransparentFX
