@@ -13,13 +13,13 @@ GameObject:
   - component: {fileID: 5990573140753236262}
   - component: {fileID: 6467989888086923186}
   - component: {fileID: 1085001334271888577}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ShopTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 0
 --- !u!4 &5075214041334480922
 Transform:
   m_ObjectHideFlags: 0
@@ -107,8 +107,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.7480164, y: 1, z: 1}
+  m_Center: {x: 0.3740111, y: 0, z: 0.00035250434}
 --- !u!114 &1085001334271888577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shopManager: {fileID: 0}
-  shopData: {fileID: 0}
+  shopData: {fileID: 3589446186497086470}
 --- !u!1 &4300501482422159706
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,6 +132,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7412958245943542737}
+  - component: {fileID: 3589446186497086470}
+  - component: {fileID: 7823722876923720548}
+  - component: {fileID: 536871354952009579}
+  - component: {fileID: 6237272932269629065}
   m_Layer: 0
   m_Name: Shop
   m_TagString: Untagged
@@ -158,6 +162,71 @@ Transform:
   - {fileID: 5075214041334480922}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3589446186497086470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4300501482422159706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af466f19a11fbdc4b99825cd80ec0e67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shopName: Power-Up Place
+  inventory:
+  - {fileID: 11400000, guid: f618401233beb7042a0af78a8b5c9f2c, type: 2}
+  - {fileID: 11400000, guid: bfb90dd13c371324c90ec65ec05f9859, type: 2}
+  - {fileID: 11400000, guid: 8a8a24dca652e86418b570e26aa55f99, type: 2}
+--- !u!114 &7823722876923720548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4300501482422159706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4663995fc21247ddbd70779db0a8868, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _shopManager: {fileID: 0}
+--- !u!114 &536871354952009579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4300501482422159706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c0c38cb5672840fcbfb450fb48fe36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Name: Shop
+  HintTemplate: Press [BUTTON] to open Power Up shop
+--- !u!65 &6237272932269629065
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4300501482422159706}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 26.7096, y: 23.950195, z: 27.867262}
+  m_Center: {x: 5.1048627, y: -15.780646, z: -24.271542}
 --- !u!1001 &1333664435141974505
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -169,6 +238,14 @@ PrefabInstance:
     - target: {fileID: 142796, guid: 2605f88d3a092824691ed33e21a760ab, type: 3}
       propertyPath: m_Name
       value: SM_Bld_Shop_Cover_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 142796, guid: 2605f88d3a092824691ed33e21a760ab, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 142796, guid: 2605f88d3a092824691ed33e21a760ab, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 448970, guid: 2605f88d3a092824691ed33e21a760ab, type: 3}
       propertyPath: m_LocalScale.x
@@ -244,6 +321,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Bld_Apartment_Roof_Corner_03
       objectReference: {fileID: 0}
+    - target: {fileID: 180320, guid: 0c535ed1fa2fdad4593c4e6c8997762c, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 180320, guid: 0c535ed1fa2fdad4593c4e6c8997762c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 487550, guid: 0c535ed1fa2fdad4593c4e6c8997762c, type: 3}
       propertyPath: m_LocalScale.x
       value: 4.3499384
@@ -313,6 +398,14 @@ PrefabInstance:
     - target: {fileID: 115170, guid: 6c5d6f00dd2f1d34e8b206b956e60329, type: 3}
       propertyPath: m_Name
       value: SM_Bld_Shop_Corner_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 115170, guid: 6c5d6f00dd2f1d34e8b206b956e60329, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 115170, guid: 6c5d6f00dd2f1d34e8b206b956e60329, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 495392, guid: 6c5d6f00dd2f1d34e8b206b956e60329, type: 3}
       propertyPath: m_LocalScale.x

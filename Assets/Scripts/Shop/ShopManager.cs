@@ -9,6 +9,7 @@ public class ShopManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private CanvasGroup shopCanvasGroup;
     [SerializeField] private GameObject minimapCanvas;
+    [SerializeField] private GameObject buttonHint;
     [SerializeField] private TextMeshProUGUI shopTitleText;
     [SerializeField] private Transform itemsContainer;
     [SerializeField] private GameObject itemUIPrefab;
@@ -51,6 +52,9 @@ public class ShopManager : MonoBehaviour
         if (minimapCanvas != null)
             minimapCanvas.SetActive(false);
 
+        if (buttonHint != null)
+            buttonHint.SetActive(false);
+
         Time.timeScale = 0f;
 
         Cursor.lockState = CursorLockMode.None;
@@ -69,6 +73,9 @@ public class ShopManager : MonoBehaviour
 
         if (minimapCanvas != null)
             minimapCanvas.SetActive(true);
+
+        if (buttonHint != null)
+            buttonHint.SetActive(true);
 
         Time.timeScale = 1f;
 
@@ -95,12 +102,14 @@ public class ShopManager : MonoBehaviour
         isOpen = false;
     }
 
-    public void BuyItem(ShopItem item) {
+    public void BuyItem(ShopItem item)
+    {
         if (playerInventory.TryPurchaseItem(item))
         {
             Debug.Log("Purchased " + item.itemName);
         }
-        else {
+        else
+        {
             // Just here for debugging purposes!
             Debug.Log("Could not afford " + item.itemName);
         }
