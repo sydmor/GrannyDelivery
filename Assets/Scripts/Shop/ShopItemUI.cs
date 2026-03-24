@@ -7,6 +7,7 @@ public class ShopItemUI : MonoBehaviour
 {
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI priceText;
+    public TextMeshProUGUI descriptionText;
     public Button buyButton;
 
     private ShopItem itemData;
@@ -20,6 +21,7 @@ public class ShopItemUI : MonoBehaviour
 
         nameText.text = data.itemName;
         priceText.text = "$" + data.price;
+        descriptionText.text = data.description;
 
         buyButton.onClick.RemoveAllListeners();
         buyButton.onClick.AddListener(OnBuyClicked);

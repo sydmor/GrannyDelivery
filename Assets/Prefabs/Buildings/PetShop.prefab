@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 3103091661962056081}
   - component: {fileID: 6585542380076625196}
   - component: {fileID: 120566338558982863}
+  - component: {fileID: 2150452756548805687}
+  - component: {fileID: 1968676964842558320}
   m_Layer: 0
   m_Name: PetShop
   m_TagString: Untagged
@@ -150,6 +152,37 @@ MonoBehaviour:
   shopName: Pet Shop
   inventory:
   - {fileID: 11400000, guid: cfae69f23496f184fbb8bce1e50d013c, type: 2}
+  - {fileID: 11400000, guid: afd67657841187845bb7b32259c5152f, type: 2}
+  - {fileID: 11400000, guid: 70043c19719236647bc1f0c431ebb8cf, type: 2}
+  - {fileID: 11400000, guid: 4d6ab80dc675e414cb5cd6a346762383, type: 2}
+  - {fileID: 11400000, guid: ecb1fb16ccea27e4590ea46957ddd499, type: 2}
+--- !u!114 &2150452756548805687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311940137102236884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4663995fc21247ddbd70779db0a8868, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _shopManager: {fileID: 0}
+--- !u!114 &1968676964842558320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311940137102236884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c0c38cb5672840fcbfb450fb48fe36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Name: Pet Shop
+  HintTemplate: Press [BUTTON] to open Pet shop
 --- !u!1 &5362085310176769602
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,13 +282,13 @@ GameObject:
   - component: {fileID: 5384753449950984170}
   - component: {fileID: 3607853179227086683}
   - component: {fileID: 8421443193667607777}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ShopTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3176421760944802540
 Transform:
   m_ObjectHideFlags: 0
@@ -352,7 +385,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5383862926995210764}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22e73e7fa72a7804d9afe4865dbad16d, type: 3}
   m_Name: 
