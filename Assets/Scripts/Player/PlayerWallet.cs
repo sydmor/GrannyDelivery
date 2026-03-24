@@ -84,6 +84,8 @@ public class PlayerWallet : MonoBehaviour
 
     public bool CanAfford(int amount) => amount >= 0 && currentMoney >= amount;
 
+    public bool HasInventorySpace(ShopItem item) => CanStorePurchasedItem(item);
+
     public void AddMoney(int amount)
     {
         if (amount <= 0) return;
