@@ -3,6 +3,8 @@
 
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
+using System.Collections;
 
 public class ShopManager : MonoBehaviour
 {
@@ -13,6 +15,7 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI shopTitleText;
     [SerializeField] private Transform itemsContainer;
     [SerializeField] private GameObject itemUIPrefab;
+    [SerializeField] private TextMeshProUGUI errorText;
 
     // Player info (wallet/inventory)
     [SerializeField] private PlayerWallet playerInventory;
@@ -104,6 +107,18 @@ public class ShopManager : MonoBehaviour
 
     public void BuyItem(ShopItem item)
     {
+        if (!playerInventory.CanAfford(item.price))
+        {
+            ShowError("Not enough money!");
+            return;
+        }
+
+        if (!playerInventory.HasInventorySpace(item))
+        {
+            ShowError("Not enough inventory space!");
+            return;
+        }
+
         if (playerInventory.TryPurchaseItem(item))
         {
             Debug.Log("Purchased " + item.itemName);
@@ -111,7 +126,24 @@ public class ShopManager : MonoBehaviour
         else
         {
             // Just here for debugging purposes!
-            Debug.Log("Could not afford " + item.itemName);
+            Debug.Log("Could not purchase " + item.itemName);
         }
+    }
+
+    private Coroutine _errorCoroutine;
+
+    private void ShowError(string message)
+    {
+        if (_errorCoroutine != null)
+            StopCoroutine(_errorCoroutine);
+        _errorCoroutine = StartCoroutine(ShowErrorCoroutine(message));
+    }
+
+    private IEnumerator ShowErrorCoroutine(string message)
+    {
+        errorText.text = message;
+        errorText.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(3f);
+        errorText.gameObject.SetActive(false);
     }
 }
