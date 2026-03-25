@@ -14,12 +14,12 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubm
 
     private int currIndex = 0;
     private DeliveryModel _displayedDelivery;
-    private List<DeliveryModel> _options;
+    // private List<DeliveryModel> _options;
 
     public void Build()
     {
         List<DeliveryModel> options = GameContext.Instance.DeliveryService.GetOptionsForNextDelivery();
-        _options = options;
+        // _options = options;
 
         for (int i = 0; i < options.Count; i++)
         {
@@ -131,16 +131,16 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubm
             if (isSelected)
             {
                 _deliveryCards[i].UpdateOutlineColor("#ffffff");
-                if (_options != null)
-                {
-                    _displayedDelivery = _options[i];
-                    _deliveryInfoPanel.RenderDeliverDetails(_displayedDelivery);
-                    for (int j = 0; j < _deliveryCards.Length; j++)
-                    {
-                        if (j == i) _options[j].DeliveryLocation.DisplayFullMapMarker();
-                        else _options[j].DeliveryLocation.HideFullMapMarker();
-                    }
-                }
+                // if (_options != null)
+                // {
+                //     _displayedDelivery = _options[i];
+                //     _deliveryInfoPanel.RenderDeliverDetails(_displayedDelivery);
+                //     for (int j = 0; j < _deliveryCards.Length; j++)
+                //     {
+                //         if (j == i) _options[j].DeliveryLocation.DisplayFullMapMarker();
+                //         else _options[j].DeliveryLocation.HideFullMapMarker();
+                //     }
+                // }
             }
             else
             {
