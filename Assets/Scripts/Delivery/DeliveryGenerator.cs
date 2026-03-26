@@ -25,8 +25,7 @@ public class DeliveryGenerator
         DeliveryItemType deliveryItemType = getRandomItemType();
         DeliveryZone deliveryZone = _deliveryZonePicker.PickDeliveryZone(difficulty, _player.transform.position);
 
-        float distance = CalculateDistanceForDelivery(deliveryZone);
-
+        float distance = CalculateDistanceForDelivery(deliveryZone, false);
         float difficultyScore = _difficultyCalc.CalculateDifficultyScore(deliveryItemType, difficulty);
 
         int reward = _rewardCalc.CalculateReward(difficultyScore, difficulty);
@@ -45,10 +44,15 @@ public class DeliveryGenerator
 
     private float CalculateDistanceForDelivery(DeliveryZone deliveryZone)
     {
+        return CalculateDistanceForDelivery(deliveryZone, true);
+    }
+
+    private float CalculateDistanceForDelivery(DeliveryZone deliveryZone, bool useNavMesh)
+    {
         Vector3 startPos = _deliveryItemSpawner.GetClosestSpawnPosition();
         Vector3 endPos = deliveryZone.transform.position;
 
-        return NavMeshUtils.CalculatePathLength(startPos, endPos);
+        return useNavMesh ? NavMeshUtils.CalculatePathLength(startPos, endPos) : Vector3.Distance(startPos, endPos);
     }
 
     private DeliveryItemType getRandomItemType()

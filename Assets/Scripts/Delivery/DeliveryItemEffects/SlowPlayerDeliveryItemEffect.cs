@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SlowPlayerDeliveryItemEffect : IDeliveryItemEffect
 {
-    private const float speedMultiplier = 0.5f;
+    private const float speedMultiplier = 0.75f;
 
     public void Apply(DeliveryItemEffectContext context)
     {
