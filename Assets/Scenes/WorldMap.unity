@@ -4539,8 +4539,7 @@ PrefabInstance:
       propertyPath: 'waypoints.Array.data[3]'
       value: 
       objectReference: {fileID: 1905997179}
-    m_RemovedComponents:
-    - {fileID: 5074408943946405977, guid: 1d626378e09ec1c40850e4bcf01d073b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

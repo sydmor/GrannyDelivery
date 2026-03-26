@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal.Internal;
 
 public class BullyAI : MonoBehaviour
 {
-    public enum AIState { Patrol, Intercept, Flee, Fall, Scared }
+    public enum AIState { Patrol, Intercept, Flee, Scared, Pause }
     public AIState currentState = AIState.Patrol;
 
     [Header("Movement Settings")]
@@ -23,7 +23,7 @@ public class BullyAI : MonoBehaviour
     public float WaypointStopRange = 2f;
     public float brakeDistance = 3f;
     public int moneyStolen = 10;
-    public float giveupDistance = 8f;
+    public float giveupDistance = 12f;
     public float chaseSpeed = 3.5f;
     public float fleeSpeed = 5f;
 
@@ -72,8 +72,7 @@ public class BullyAI : MonoBehaviour
             case AIState.Scared:
                 UpdateScared();
                 break;
-            case AIState.Fall:
-                // handled by Recover()
+            case AIState.Pause:                
                 break;
         }
 
@@ -123,16 +122,16 @@ public class BullyAI : MonoBehaviour
         //switch to intercept if player gets into field of view
         if (fov.canSeePlayer)
         {
-            currentState = AIState.Intercept;
-            waitTimer = 0; //reset wait time if chasing
-            BullyMusicManager.Instance.AddBully(); //play music when detected
-
             // super bully toast warning
             if(isSuperBully && !hasWarned)
             {
-                string warningMsg = "OH NO! It's your big sister! She runs faster and will take more money from you! HIDE and RUN!!!";
-                GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
-                hasWarned = true;
+                StartCoroutine(SuperBullyWarningRoutine());
+            }
+            else
+            {
+                currentState = AIState.Intercept;
+                waitTimer = 0; //reset wait time if chasing
+                BullyMusicManager.Instance.AddBully(); //play music when detected
             }
         }
     }
@@ -149,26 +148,7 @@ public class BullyAI : MonoBehaviour
         // steal the money if he's close enough
         if (dist < catchDist)
         {
-            Debug.Log("Caught the player! Checking wallet...");
-            BullyMusicManager.Instance.RemoveBully();//stop chase music
-
-            if(PlayerWallet.Instance.CurrentMoney <= 0)
-            {
-                string toastMessage = "Ouch! You don't have any money. The bully took pity on you!";
-                GameContext.Instance.ToastService.Display(toastMessage, ToastType.INFO, 3.0f);
-            }
-            else
-            {
-                PlayerWallet.Instance.LoseMoney(moneyStolen);
-                string toastMessage = "The bully stole " + moneyStolen + " from you!";
-                GameContext.Instance.ToastService.Display(toastMessage, ToastType.WARN, 3.0f);
-            }        
-                        
-            //switch to flee
-            currentState = AIState.Flee;
-            fleeGracePeriod = 2.0f;
-            agent.speed = fleeSpeed;
-            agent.SetDestination(exitPoint.position);
+            StartCoroutine(CatchPlayerRoutine());
         }
         else if (dist > giveupDistance)  //if player runs off, go back to patrol
         {
@@ -245,7 +225,7 @@ public class BullyAI : MonoBehaviour
 
     public void ScareFrom(Vector3 sourcePosition, float duration)
     {
-        if (currentState == AIState.Fall || currentState == AIState.Flee)
+        if (currentState == AIState.Flee)
         {
             return;
         }
@@ -254,27 +234,6 @@ public class BullyAI : MonoBehaviour
         scaredTimer = Mathf.Max(scaredTimer, duration);
         currentState = AIState.Scared;
         SetScaredDestination();
-    }
-
-    public void GetTripped()
-    {
-        //bully fall onto the ground when hit by banana pill
-        currentState = AIState.Fall;
-
-        anim.SetTrigger("onSlipped");
-        agent.isStopped = true;
-        agent.ResetPath();
-
-        // stay on the ground for 2s
-        Invoke("Recover", fallRecoveryTime);
-    }
-
-    void Recover()
-    {
-        agent.isStopped = false;
-        // after he gets up, continue to flee
-        currentState = AIState.Flee;
-        agent.SetDestination(exitPoint.position);
     }
 
     public void PackageRetrieved()
@@ -330,4 +289,56 @@ public class BullyAI : MonoBehaviour
         transform.position += anim.deltaPosition;
         agent.nextPosition = transform.position;
     }
+
+    private System.Collections.IEnumerator SuperBullyWarningRoutine()
+    {
+             
+        hasWarned = true;
+
+        //show the warning
+        string warningMsg = "OH NO! It's your big sister! She runs faster and will take more money from you! HIDE and RUN!";
+        GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
+
+        yield return new WaitForSeconds(0.15f);
+
+
+        //freeze the game so player can read  
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(2f);        
+
+        Time.timeScale = 1f;
+        currentState = AIState.Intercept;
+        waitTimer = 0;
+        BullyMusicManager.Instance.AddBully();
+    }
+
+    private System.Collections.IEnumerator CatchPlayerRoutine()
+    {
+        currentState = AIState.Pause;
+        agent.isStopped = true;
+
+        Debug.Log("Caught the player! Checking wallet...");
+        BullyMusicManager.Instance.RemoveBully();
+
+        if (PlayerWallet.Instance.CurrentMoney <= 0)
+        {
+            string toastMessage = "Ouch! You didn't have any money. The bully took pity on you!";
+            GameContext.Instance.ToastService.Display(toastMessage, ToastType.INFO, 3.0f);
+        }
+        else
+        {
+            PlayerWallet.Instance.LoseMoney(moneyStolen);
+            string toastMsg = "The bully stole " + moneyStolen + "from you!";
+            GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
+        }
+        //pause for 1s before switch to flee
+        yield return new WaitForSeconds(1f);
+
+        currentState = AIState.Flee;
+        fleeGracePeriod = 2.0f;
+        agent.speed = fleeSpeed;
+        agent.isStopped = false;
+        agent.SetDestination(exitPoint.position);
+    }
+
 }
