@@ -292,15 +292,19 @@ public class BullyAI : MonoBehaviour
 
     private System.Collections.IEnumerator SuperBullyWarningRoutine()
     {
-        //freeze the game
-        Time.timeScale = 0f;
+             
         hasWarned = true;
 
         //show the warning
         string warningMsg = "OH NO! It's your big sister! She runs faster and will take more money from you! HIDE and RUN!";
         GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
 
-        yield return new WaitForSecondsRealtime(2f);
+        yield return new WaitForSeconds(0.15f);
+
+
+        //freeze the game so player can read  
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(2f);        
 
         Time.timeScale = 1f;
         currentState = AIState.Intercept;
