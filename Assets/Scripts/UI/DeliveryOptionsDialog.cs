@@ -28,6 +28,7 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubm
         _deliveryCards[0].UpdateOutlineColor("#ffffff");
         _displayedDelivery = options[0];
         _deliveryInfoPanel.RenderDeliverDetails(_displayedDelivery);
+        _displayedDelivery.DeliveryLocation.DisplayFullMapMarker();
 
         void onSubmit()
         {

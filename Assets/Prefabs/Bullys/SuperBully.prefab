@@ -325,7 +325,7 @@ MonoBehaviour:
   WaypointStopRange: 2
   brakeDistance: 5
   moneyStolen: 20
-  giveupDistance: 8
+  giveupDistance: 15
   chaseSpeed: 4
   fleeSpeed: 5
   isSuperBully: 1
@@ -341,7 +341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16c8f32c370bb8b4dbe4bdccc7e360f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 10
+  radius: 8
   angle: 60
   meshResolution: 1
   player: {fileID: 0}

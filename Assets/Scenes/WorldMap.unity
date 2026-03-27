@@ -4539,8 +4539,7 @@ PrefabInstance:
       propertyPath: 'waypoints.Array.data[3]'
       value: 
       objectReference: {fileID: 1905997179}
-    m_RemovedComponents:
-    - {fileID: 5074408943946405977, guid: 1d626378e09ec1c40850e4bcf01d073b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -78733,7 +78732,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e3b3b1f7e81c78942af3d5427baed59f, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -78829,6 +78828,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 033e81e9f4a002e4998b2bab9a5b1488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  backgroundMusic: {fileID: 2002365969}
 --- !u!4 &1248612625
 Transform:
   m_ObjectHideFlags: 0
@@ -121891,6 +121891,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6195843650085260398, guid: fb2862f0aabcb4d2096d65a55c73367c, type: 3}
   m_PrefabInstance: {fileID: 2001941066}
   m_PrefabAsset: {fileID: 0}
+--- !u!82 &2002365969 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 1452567052133476755, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+  m_PrefabInstance: {fileID: 7700174040179944042}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2003331901 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4595555724214915955, guid: fb2862f0aabcb4d2096d65a55c73367c, type: 3}
@@ -131299,6 +131304,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2929443132527926534, guid: b64af5b89f2727d43805ed4de90070d6, type: 3}
   m_PrefabInstance: {fileID: 3286456562925330110}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7700174040179944042
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1041818658602455422, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_Name
+      value: OverworldAudio
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059098761869492650, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 069ec930f54a6ae47af565c40c4af3b0, type: 3}
 --- !u!1001 &8162387467639027782
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131967,3 +132029,4 @@ SceneRoots:
   - {fileID: 1179519849}
   - {fileID: 1269984411}
   - {fileID: 1705536210}
+  - {fileID: 7700174040179944042}
