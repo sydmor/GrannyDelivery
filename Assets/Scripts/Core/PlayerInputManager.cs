@@ -10,6 +10,7 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private PlayerInputInteractionHandler _interactionHandler;
     [SerializeField] private PlayerInputMovementHandler _movementHandler;
     [SerializeField] private PlayerInputUIHandler _uiHandler;
+    [SerializeField] private PlayerInputMapToggleHander _mapToggleHandler;
 
     public void EnterUIMode()
     {
@@ -17,6 +18,7 @@ public class PlayerInputManager : MonoBehaviour
         _uiHandler.enabled = true;
         _movementHandler.enabled = false;
         _interactionHandler.enabled = false;
+        _mapToggleHandler.enabled = false;
     }
 
     public void EnterPlayMode()
@@ -25,6 +27,7 @@ public class PlayerInputManager : MonoBehaviour
         _movementHandler.enabled = true;
         _interactionHandler.enabled = true;
         _uiHandler.enabled = false;
+        _mapToggleHandler.enabled = true;
     }
 
     public void DisableMovementInput()

@@ -18,15 +18,16 @@ public class DialogManager : MonoBehaviour
     [SerializeField] private DeliveryOptionsDialog _deliveryOptionsDialog;
     [SerializeField] private DeliveryCompletedDialog _deliveryCompletedDialog;
     [SerializeField] private NotificationDialog _notificationDialog;
+    [SerializeField] private MapDialog _mapDialog;
 
-    private IDialog _currentDialog;
+    public IDialog CurrentDialog { get; private set; }
 
     private float nextAllowedMoveTime = 0f;
     [SerializeField] private float navigateCooldown = 0.3f;
 
     void LateUpdate()
     {
-        if (_currentDialog != null)
+        if (CurrentDialog != null)
         {
             bool close = _playerInputUIHandler.Close;
             if (close)
@@ -34,7 +35,7 @@ public class DialogManager : MonoBehaviour
                 CloseDialog();
             }
         }
-        if (_currentDialog != null && _currentDialog is INavigatable navigatable)
+        if (CurrentDialog != null && CurrentDialog is INavigatable navigatable)
         {
             Vector2 direction = _playerInputUIHandler.Direction;
             if (direction != Vector2.zero)
@@ -46,7 +47,7 @@ public class DialogManager : MonoBehaviour
                 }
             }
         }
-        if (_currentDialog != null && _currentDialog is ISubmittable submittable)
+        if (CurrentDialog != null && CurrentDialog is ISubmittable submittable)
         {
             bool submit = _playerInputUIHandler.Submit;
             if (submit)
@@ -59,22 +60,22 @@ public class DialogManager : MonoBehaviour
 
     private void DisplayDialog(IDialog dialog)
     {
-        if (_currentDialog != null)
+        if (CurrentDialog != null)
         {
             CloseDialog();
         }
         GameContext.Instance.PlayerInputManager.EnterUIMode();
-        _currentDialog = dialog;
-        _currentDialog.Display();
+        CurrentDialog = dialog;
+        CurrentDialog.Display();
         Time.timeScale = 0f;
     }
 
     public void CloseDialog()
     {
-        if (_currentDialog != null)
+        if (CurrentDialog != null)
         {
-            _currentDialog.Reset();
-            _currentDialog = null;
+            CurrentDialog.Reset();
+            CurrentDialog = null;
             Time.timeScale = 1f;
             GameContext.Instance.PlayerInputManager.EnterPlayMode();
         }
@@ -109,6 +110,11 @@ public class DialogManager : MonoBehaviour
         NotificationDialogConfig config = new(title, message, button);
         _notificationDialog.Build(config);
         DisplayDialog(_notificationDialog);
+    }
+
+    public void DisplayMapDialog()
+    {
+        DisplayDialog(_mapDialog);
     }
 
     private Action WrapAction(Action action, IDialog dialog)
