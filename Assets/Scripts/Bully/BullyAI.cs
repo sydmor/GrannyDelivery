@@ -1,5 +1,6 @@
 //Contributor: Xi Xia
 // Contributor: Dev Patel
+// Contributor: Sydney Morisoli
 
 using UnityEngine;
 using UnityEngine.AI;
@@ -328,7 +329,7 @@ public class BullyAI : MonoBehaviour
         else
         {
             PlayerWallet.Instance.LoseMoney(moneyStolen);
-            string toastMsg = "The bully stole " + moneyStolen + "from you!";
+            string toastMsg = "The bully stole $" + moneyStolen + " from you!";
             GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
         }
         //pause for 1s before switch to flee
