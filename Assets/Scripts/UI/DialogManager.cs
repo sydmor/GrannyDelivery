@@ -33,6 +33,7 @@ public class DialogManager : MonoBehaviour
             if (close)
             {
                 CloseDialog();
+                _playerInputUIHandler.ConsumeClose();
             }
         }
         if (CurrentDialog != null && CurrentDialog is INavigatable navigatable)

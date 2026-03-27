@@ -12,7 +12,8 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        DialogManager dialogManager = GameContext.Instance.DialogManager;
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && dialogManager.CurrentDialog == null)
         {
             TogglePause();
         }
