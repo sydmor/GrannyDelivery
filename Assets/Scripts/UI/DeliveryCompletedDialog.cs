@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class DeliveryCompletedDialog : MonoBehaviour, IDialog, ISubmittable
 {
+    public AudioSource backgroundMusic;
+    public AudioSource completeMusic;
     [SerializeField] private Button _button;
     public void Build()
     {
@@ -12,6 +14,8 @@ public class DeliveryCompletedDialog : MonoBehaviour, IDialog, ISubmittable
     }
     public void Display()
     {
+        backgroundMusic.volume = 0.0f;
+        completeMusic.Play();
         gameObject.SetActive(true);
     }
     public void OnSubmit()
@@ -20,6 +24,7 @@ public class DeliveryCompletedDialog : MonoBehaviour, IDialog, ISubmittable
     }
     public void Reset()
     {
+        backgroundMusic.volume = 0.6f;
         gameObject.SetActive(false);
         _button.onClick.RemoveAllListeners();
     }
