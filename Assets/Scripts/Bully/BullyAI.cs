@@ -9,7 +9,7 @@ using UnityEngine.Rendering.Universal.Internal;
 
 public class BullyAI : MonoBehaviour
 {
-    public enum AIState { Patrol, Intercept, Flee, Scared, Pause }
+    public enum AIState { Patrol, Intercept, Flee, Scared}
     public AIState currentState = AIState.Patrol;
 
     [Header("Movement Settings")]
@@ -32,7 +32,6 @@ public class BullyAI : MonoBehaviour
     public bool isSuperBully = false;
     private bool hasWarned = false;
 
-    private float fallRecoveryTime = 2f;
     private int currWaypoint = -1;
     private NavMeshAgent agent;
     private Animator anim;
@@ -72,9 +71,7 @@ public class BullyAI : MonoBehaviour
                 break;
             case AIState.Scared:
                 UpdateScared();
-                break;
-            case AIState.Pause:                
-                break;
+                break;            
         }
 
         //movement and braking
@@ -123,17 +120,18 @@ public class BullyAI : MonoBehaviour
         //switch to intercept if player gets into field of view
         if (fov.canSeePlayer)
         {
+            currentState = AIState.Intercept;
+            waitTimer = 0;
+            BullyMusicManager.Instance.AddBully();
+
             // super bully toast warning
             if(isSuperBully && !hasWarned)
             {
-                StartCoroutine(SuperBullyWarningRoutine());
+                string warningMsg = "OH NO! It's your big sister! She runs faster and takeS more money! RUN and HIDE!";
+                GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
+                hasWarned = true;
             }
-            else
-            {
-                currentState = AIState.Intercept;
-                waitTimer = 0; //reset wait time if chasing
-                BullyMusicManager.Instance.AddBully(); //play music when detected
-            }
+          
         }
     }
 
@@ -149,7 +147,26 @@ public class BullyAI : MonoBehaviour
         // steal the money if he's close enough
         if (dist < catchDist)
         {
-            StartCoroutine(CatchPlayerRoutine());
+            Debug.Log("Caught the player! Checking wallet...");
+            BullyMusicManager.Instance.RemoveBully();
+
+            if(PlayerWallet.Instance.CurrentMoney <= 0)
+            {
+                string toastMessage = "Ouch! You didn't have any money. The bully took pity on you!";
+                GameContext.Instance.ToastService.Display(toastMessage, ToastType.INFO, 3.0f);
+            }
+            else
+            {
+                PlayerWallet.Instance.LoseMoney(moneyStolen);
+                string toastMsg = "The bully stole $" + moneyStolen + " from you!";
+                GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
+            }
+
+            currentState = AIState.Flee;
+            fleeGracePeriod = 2.0f;
+            agent.speed = fleeSpeed;
+            agent.SetDestination(exitPoint.position);
+
         }
         else if (dist > giveupDistance)  //if player runs off, go back to patrol
         {
@@ -291,55 +308,55 @@ public class BullyAI : MonoBehaviour
         agent.nextPosition = transform.position;
     }
 
-    private System.Collections.IEnumerator SuperBullyWarningRoutine()
-    {
+    //private System.Collections.IEnumerator SuperBullyWarningRoutine()
+    //{
              
-        hasWarned = true;
+    //    hasWarned = true;
 
-        //show the warning
-        string warningMsg = "OH NO! It's your big sister! She runs faster and will take more money from you! HIDE and RUN!";
-        GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
+    //    //show the warning
+    //    string warningMsg = "OH NO! It's your big sister! She runs faster and will take more money from you! HIDE and RUN!";
+    //    GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
 
-        yield return new WaitForSeconds(0.15f);
+    //    yield return new WaitForSeconds(0.15f);
 
 
-        //freeze the game so player can read  
-        Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(2f);        
+    //    //freeze the game so player can read  
+    //    Time.timeScale = 0f;
+    //    yield return new WaitForSecondsRealtime(2f);        
 
-        Time.timeScale = 1f;
-        currentState = AIState.Intercept;
-        waitTimer = 0;
-        BullyMusicManager.Instance.AddBully();
-    }
+    //    Time.timeScale = 1f;
+    //    currentState = AIState.Intercept;
+    //    waitTimer = 0;
+    //    BullyMusicManager.Instance.AddBully();
+    //}
 
-    private System.Collections.IEnumerator CatchPlayerRoutine()
-    {
-        currentState = AIState.Pause;
-        agent.isStopped = true;
+    //private System.Collections.IEnumerator CatchPlayerRoutine()
+    //{
+    //    currentState = AIState.Pause;
+    //    agent.isStopped = true;
 
-        Debug.Log("Caught the player! Checking wallet...");
-        BullyMusicManager.Instance.RemoveBully();
+    //    Debug.Log("Caught the player! Checking wallet...");
+    //    BullyMusicManager.Instance.RemoveBully();
 
-        if (PlayerWallet.Instance.CurrentMoney <= 0)
-        {
-            string toastMessage = "Ouch! You didn't have any money. The bully took pity on you!";
-            GameContext.Instance.ToastService.Display(toastMessage, ToastType.INFO, 3.0f);
-        }
-        else
-        {
-            PlayerWallet.Instance.LoseMoney(moneyStolen);
-            string toastMsg = "The bully stole $" + moneyStolen + " from you!";
-            GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
-        }
-        //pause for 1s before switch to flee
-        yield return new WaitForSeconds(1f);
+    //    if (PlayerWallet.Instance.CurrentMoney <= 0)
+    //    {
+    //        string toastMessage = "Ouch! You didn't have any money. The bully took pity on you!";
+    //        GameContext.Instance.ToastService.Display(toastMessage, ToastType.INFO, 3.0f);
+    //    }
+    //    else
+    //    {
+    //        PlayerWallet.Instance.LoseMoney(moneyStolen);
+    //        string toastMsg = "The bully stole $" + moneyStolen + " from you!";
+    //        GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
+    //    }
+    //    //pause for 1s before switch to flee
+    //    yield return new WaitForSeconds(1f);
 
-        currentState = AIState.Flee;
-        fleeGracePeriod = 2.0f;
-        agent.speed = fleeSpeed;
-        agent.isStopped = false;
-        agent.SetDestination(exitPoint.position);
-    }
+    //    currentState = AIState.Flee;
+    //    fleeGracePeriod = 2.0f;
+    //    agent.speed = fleeSpeed;
+    //    agent.isStopped = false;
+    //    agent.SetDestination(exitPoint.position);
+    //}
 
 }
