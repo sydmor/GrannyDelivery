@@ -107,6 +107,12 @@ public class ShopManager : MonoBehaviour
 
     public void BuyItem(ShopItem item)
     {
+        if (playerInventory.HasReachedBuyLimit(item))
+        {
+            ShowError("Purchase limit reached!");
+            return;
+        }
+
         if (!playerInventory.CanAfford(item.price))
         {
             ShowError("Not enough money!");

@@ -21,6 +21,10 @@ public class ShopItem : ScriptableObject
     public Texture2D hotbarIcon;
     public string description;
     public bool isDog;
+
+    [Header("Purchase Limit")]
+    public int buyLimit = 0; // 0 = unlimited 
+
     [Header("Inventory")]
     public bool addToHotbar;
     public bool stackable;

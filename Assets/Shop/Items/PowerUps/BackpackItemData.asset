@@ -15,8 +15,10 @@ MonoBehaviour:
   itemName: Biggie Bag
   price: 15
   item: {fileID: 187504, guid: 09120caaab788df43a11d0469efe8844, type: 3}
+  hotbarIcon: {fileID: 0}
   description: Provides larger inventory.
   isDog: 0
+  buyLimit: 2
   addToHotbar: 0
   stackable: 0
   maxStack: 1
@@ -25,3 +27,7 @@ MonoBehaviour:
   effectDurationSeconds: 0
   inventoryCapacityBonus: 10
   useAnimationTrigger: 
+  deployForwardDistance: 1.25
+  deployUpwardOffset: 0.25
+  deployForwardImpulse: 4
+  deployUpwardImpulse: 1.5

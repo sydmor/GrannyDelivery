@@ -38,6 +38,7 @@ public class PlayerWallet : MonoBehaviour
 
     private int currentMoney;
     private int selectedHotbarIndex;
+    private Dictionary<ShopItem, int> purchaseCounts = new Dictionary<ShopItem, int>();
 
     public int CurrentMoney => currentMoney;
     public int InventoryCap => inventoryCap;
@@ -86,6 +87,13 @@ public class PlayerWallet : MonoBehaviour
 
     public bool HasInventorySpace(ShopItem item) => CanStorePurchasedItem(item);
 
+    public bool HasReachedBuyLimit(ShopItem item)
+    {
+        if (item.buyLimit <= 0) return false;
+        int count = purchaseCounts.TryGetValue(item, out int c) ? c : 0;
+        return count >= item.buyLimit;
+    }
+
     public void AddMoney(int amount)
     {
         if (amount <= 0) return;
@@ -133,6 +141,11 @@ public class PlayerWallet : MonoBehaviour
         {
             AddMoney(item.price);
             return false;
+        }
+
+        if (item.buyLimit > 0)
+        {
+            purchaseCounts[item] = (purchaseCounts.TryGetValue(item, out int c) ? c : 0) + 1;
         }
 
         return true;
