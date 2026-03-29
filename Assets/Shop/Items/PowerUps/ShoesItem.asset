@@ -15,8 +15,10 @@ MonoBehaviour:
   itemName: Super Shoes
   price: 20
   item: {fileID: 0}
+  hotbarIcon: {fileID: 0}
   description: Provides permanent speed boost.
   isDog: 0
+  buyLimit: 1
   addToHotbar: 0
   stackable: 0
   maxStack: 1
@@ -25,3 +27,7 @@ MonoBehaviour:
   effectDurationSeconds: 0
   inventoryCapacityBonus: 0
   useAnimationTrigger: 
+  deployForwardDistance: 1.25
+  deployUpwardOffset: 0.25
+  deployForwardImpulse: 4
+  deployUpwardImpulse: 1.5
