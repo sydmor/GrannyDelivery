@@ -3427,8 +3427,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingMoney: 0
   persistWithPlayerPrefs: 1
-  inventoryCap: 10
-  hotbarSize: 8
+  inventoryCap: 0
+  hotbarSize: 3
   playerMovement: {fileID: 954754342}
   inventory: []
 --- !u!4 &47467870

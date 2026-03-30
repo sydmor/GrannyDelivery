@@ -9,7 +9,8 @@ public enum ShopItemEffectType
     TemporarySpeedBoost,
     PermanentSpeedBoost,
     ExpandInventory,
-    DeployPrefab
+    DeployPrefab,
+    ExpandHotbar
 }
 
 [CreateAssetMenu(menuName = "Shop/Item")]
@@ -35,6 +36,7 @@ public class ShopItem : ScriptableObject
     public float effectMagnitude = 1f;
     public float effectDurationSeconds;
     public int inventoryCapacityBonus;
+    public int hotbarCapacityBonus;
     public string useAnimationTrigger = "drink";
     public float deployForwardDistance = 1.25f;
     public float deployUpwardOffset = 0.25f;
