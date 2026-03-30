@@ -22,10 +22,11 @@ MonoBehaviour:
   addToHotbar: 0
   stackable: 0
   maxStack: 1
-  effectType: 3
+  effectType: 5
   effectMagnitude: 1
   effectDurationSeconds: 0
-  inventoryCapacityBonus: 10
+  inventoryCapacityBonus: 0
+  hotbarCapacityBonus: 3
   useAnimationTrigger: 
   deployForwardDistance: 1.25
   deployUpwardOffset: 0.25

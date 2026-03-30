@@ -29,7 +29,7 @@ public class PlayerWallet : MonoBehaviour
 
     [Header("Inventory")]
     [SerializeField] private int inventoryCap = 10;
-    [SerializeField] private int hotbarSize = 8;
+    [SerializeField] private int hotbarSize = 3;
 
     [Header("References")]
     [SerializeField] private PlayerMovementRootMotion playerMovement;
@@ -269,11 +269,6 @@ public class PlayerWallet : MonoBehaviour
     {
         if (item.addToHotbar)
         {
-            if (inventory.Count >= inventoryCap)
-            {
-                return false;
-            }
-
             return FindSlotForItem(item) >= 0;
         }
 
@@ -411,6 +406,11 @@ public class PlayerWallet : MonoBehaviour
             case ShopItemEffectType.ExpandInventory:
                 inventoryCap += Mathf.Max(0, item.inventoryCapacityBonus);
                 Debug.Log($"Increasing inventory by {item.inventoryCapacityBonus}");
+                return true;
+            case ShopItemEffectType.ExpandHotbar:
+                hotbarSize += Mathf.Max(0, item.hotbarCapacityBonus);
+                EnsureHotbarSlots();
+                Debug.Log($"Expanding hotbar by {item.hotbarCapacityBonus}");
                 return true;
             case ShopItemEffectType.DeployPrefab:
                 return TryDeployPrefab(item);
