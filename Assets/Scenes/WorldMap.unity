@@ -63235,7 +63235,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1226497938}
-  followPoint: {fileID: 0}
+  followPoint: {fileID: 972802125}
   distance: 9
   yawDegrees: 45
   pitchDegrees: 35
@@ -63245,8 +63245,8 @@ MonoBehaviour:
   maxDistance: 12
   zoomStep: 2
   targetLookHeightOffset: 1.5
-  smoothTargetVerticalMotion: 1
-  targetVerticalSmoothTime: 0.12
+  smoothTargetVerticalMotion: 0
+  targetVerticalSmoothTime: 0.3
   rotateOnlyWhileRightMouseHeld: 1
   mouseSensitivity: 0.2
   lockCursorWhileRotating: 1
@@ -64052,6 +64052,53 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0.27400002, y: 1.9230001, z: 0.12200001}
   m_TimeToStationary: 0.5
+--- !u!1 &972802123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 972802125}
+  - component: {fileID: 972802124}
+  m_Layer: 0
+  m_Name: CameraFollowPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &972802124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972802123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e189eca0ee34f0e9889c7a1541525d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 954754320}
+  smoothTime: 0.08
+  offset: {x: 0, y: 1.5, z: 0}
+--- !u!4 &972802125
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972802123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.4171143, y: 25.669739, z: -65.03146}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &973575440 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1683442166029904110, guid: fb2862f0aabcb4d2096d65a55c73367c, type: 3}
@@ -133752,3 +133799,4 @@ SceneRoots:
   - {fileID: 1269984411}
   - {fileID: 1705536210}
   - {fileID: 7700174040179944042}
+  - {fileID: 972802125}
