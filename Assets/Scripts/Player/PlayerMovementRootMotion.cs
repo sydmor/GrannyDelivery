@@ -106,11 +106,6 @@ public class PlayerMovementRootMotion : MonoBehaviour
             _rb.MoveRotation(newRootRotation);
         }
 
-        bool isRolling = _anim.GetCurrentAnimatorStateInfo(0).IsName("Roll from Run Sprint");
-
-        Debug.Log(_anim.deltaPosition);
-
-
         // Apply root motion
         _rb.MovePosition(_rb.position + _anim.deltaPosition * rootMovementSpeed);
     }
