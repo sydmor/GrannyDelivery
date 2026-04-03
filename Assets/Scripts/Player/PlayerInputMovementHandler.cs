@@ -12,8 +12,11 @@ public class PlayerInputMovementHandler : MonoBehaviour
 {
     public Vector2 Movement { get; private set; }
     public Vector3 Direction { get; private set; }
+    public bool IsSprinting { get; private set; }
+    public bool RollPressed { get; private set; }
 
     private InputAction _moveAction;
+    private InputAction _sprintAction;
 
     public void Awake()
     {
@@ -25,6 +28,9 @@ public class PlayerInputMovementHandler : MonoBehaviour
             _moveAction = playerInput.actions["Move"];
             if (_moveAction == null)
                 Debug.LogError("Move action does not exist for playerInput");
+            _sprintAction = playerInput.actions["Sprint"];
+            if (_sprintAction == null)
+                Debug.LogError("Sprint action does not exist for playerInput");
         }
     }
 
@@ -32,6 +38,22 @@ public class PlayerInputMovementHandler : MonoBehaviour
     {
         MapMoveInputValue(value.Get<Vector2>());
     }
+
+    public bool IsSprintButtonPressed()
+    {
+        return _sprintAction != null && _sprintAction.IsPressed();
+    }
+
+    public void OnRoll(InputValue value)
+    {
+        RollPressed = true;
+    }
+
+    public void ConsumeRoll()
+    {
+        RollPressed = false;
+    }
+
 
     /*
     Maps the input value (Vector2) for Move action to Movement and Direction vectors

@@ -18,9 +18,12 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
     private Vector2 movementInput;
     private Vector3 directionInput;
+    private bool sprinting;
+    private bool shouldRole;
 
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
+    public float rollSpeed = 2f;
     private float defaultRootMovementSpeed;
     private float initialRootMovementSpeed;
     private float permanentSpeedMultiplier = 1f;
@@ -59,6 +62,8 @@ public class PlayerMovementRootMotion : MonoBehaviour
         {
             movementInput = _playerInputMovementHandler.Movement;
             directionInput = GetCameraRelativeDirection(movementInput);
+            sprinting = _playerInputMovementHandler.IsSprintButtonPressed();
+            shouldRole = _playerInputMovementHandler.RollPressed;
         }
     }
 
@@ -70,6 +75,12 @@ public class PlayerMovementRootMotion : MonoBehaviour
     void UpdateAnimatorParams()
     {
         _anim.SetFloat("move_forward", movementInput.magnitude);
+        _anim.SetBool("sprinting", sprinting);
+        if (shouldRole)
+        {
+            _anim.SetTrigger("roll");
+            _playerInputMovementHandler.ConsumeRoll();
+        }
 
         if (directionInput.sqrMagnitude > 0.0001)
         {
@@ -94,6 +105,11 @@ public class PlayerMovementRootMotion : MonoBehaviour
             Quaternion newRootRotation = Quaternion.Slerp(_rb.rotation, targetRotation, rootRotationSpeed * Time.deltaTime);
             _rb.MoveRotation(newRootRotation);
         }
+
+        bool isRolling = _anim.GetCurrentAnimatorStateInfo(0).IsName("Roll from Run Sprint");
+
+        Debug.Log(_anim.deltaPosition);
+
 
         // Apply root motion
         _rb.MovePosition(_rb.position + _anim.deltaPosition * rootMovementSpeed);
