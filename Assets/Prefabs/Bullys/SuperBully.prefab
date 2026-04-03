@@ -319,7 +319,7 @@ MonoBehaviour:
   - {fileID: 0}
   player: {fileID: 0}
   exitPoint: {fileID: 0}
-  waypointWaitTime: 2
+  waypointWaitTime: 3
   patrolSpeed: 1.5
   catchDist: 3
   WaypointStopRange: 2
@@ -327,8 +327,14 @@ MonoBehaviour:
   moneyStolen: 20
   giveupDistance: 15
   chaseSpeed: 4
-  fleeSpeed: 5
+  fleeSpeed: 4
   isSuperBully: 1
+  searchDuration: 5
+  sweepSpeed: 3
+  sweepAngle: 90
+  hasStolenMoney: 0
+  stealDistance: 2.5
+  searchTimer: 0
 --- !u!114 &5132440637459946987
 MonoBehaviour:
   m_ObjectHideFlags: 0

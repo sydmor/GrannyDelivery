@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations;
 using UnityEngine.Rendering.Universal.Internal;
+using UnityEngine.InputSystem;
 
 public class BullyAI : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class BullyAI : MonoBehaviour
     public GameObject[] waypoints;
     public Transform player;
     public Transform exitPoint;
-    public float waypointWaitTime = 2f;
+    public float waypointWaitTime = 4f;
     public float patrolSpeed = 1f;
 
     [Header("Intercept Settings")]
@@ -25,8 +26,8 @@ public class BullyAI : MonoBehaviour
     public float brakeDistance = 3f;
     public int moneyStolen = 10;
     public float giveupDistance = 12f;
-    public float chaseSpeed = 3.5f;
-    public float fleeSpeed = 5f;
+    public float chaseSpeed = 3f;
+    public float fleeSpeed = 3f;
 
     [Header("Super Bully Settings")]
     public bool isSuperBully = false;
@@ -35,7 +36,14 @@ public class BullyAI : MonoBehaviour
     [Header("Search Settings")]
     public float searchDuration = 5f;
     public float sweepSpeed = 3f;
-    public float sweepAngle = 90f;    
+    public float sweepAngle = 90f;
+
+    [Header("Steal Back Settings")]
+    private bool isInStealZone = false;
+    public bool hasStolenMoney = false;
+    private int currentStolenAmount = 0;
+    public float stealDistance = 2.5f;
+    private float ignorePlayerTimer = 0f;
 
     private int currWaypoint = -1;
     private NavMeshAgent agent;
@@ -65,6 +73,8 @@ public class BullyAI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(ignorePlayerTimer > 0) ignorePlayerTimer -= Time.deltaTime;
+
         switch (currentState)
         {
             case AIState.Patrol:
@@ -83,6 +93,9 @@ public class BullyAI : MonoBehaviour
                 UpdateSearch();
                 break;
         }
+
+        //alwyas listen to player's sneak attack
+        CheckStealBack();
 
         //movement and braking
         float forwardSpeed = agent.velocity.magnitude;
@@ -128,7 +141,7 @@ public class BullyAI : MonoBehaviour
         agent.speed = patrolSpeed;
 
         //switch to intercept if player gets into field of view
-        if (fov.canSeePlayer)
+        if (fov.canSeePlayer && ignorePlayerTimer <= 0)
         {
             currentState = AIState.Intercept;
             waitTimer = 0;
@@ -170,6 +183,9 @@ public class BullyAI : MonoBehaviour
                 PlayerWallet.Instance.LoseMoney(moneyStolen);
                 string toastMsg = "The bully stole $" + moneyStolen + " from you!";
                 GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
+
+                hasStolenMoney = true;
+                currentStolenAmount += moneyStolen;
             }
 
             currentState = AIState.Flee;
@@ -219,17 +235,16 @@ public class BullyAI : MonoBehaviour
         }
 
         //check if reached exit
-
-
-
         if (!agent.pathPending && agent.remainingDistance < WaypointStopRange)
-
         {
-            Debug.Log("Bully escaped with package!");
-            Destroy(gameObject);
+            Debug.Log("Bully reached exit! Starting patrol with stolen money...");
+            ignorePlayerTimer = 3f;
+
+            currentState = AIState.Patrol;
+            agent.speed = patrolSpeed;
+            SetNextWaypoint();
         }
 
-        // if bully is hit by banana peel, he falls and get_up, then continue to flee
     }
 
     void UpdateScared()
@@ -351,6 +366,52 @@ public class BullyAI : MonoBehaviour
     {
         transform.position += anim.deltaPosition;
         agent.nextPosition = transform.position;
+    }
+
+    void CheckStealBack()
+    {
+        if (!hasStolenMoney) return;
+
+        float dist = Vector3.Distance(transform.position, player.position);
+
+        if(dist <= stealDistance)
+        {
+            //checking if the player is behind bully
+            Vector3 directionToPlayer = (player.position - transform.position).normalized;
+            float angle = Vector3.Angle(transform.forward, directionToPlayer);
+
+            if(angle > 135f)
+            {
+                if (!isInStealZone)
+                {
+                    GameContext.Instance.ToastService.Display("Press E to steal back!", ToastType.INFO, 2.0f);
+                    isInStealZone = true;
+                }
+
+                if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    Debug.Log("Player stole their money back!");
+
+                    PlayerWallet.Instance.AddMoney(currentStolenAmount);
+
+                    string toastMsg = "Sneaky! You snatched your $" + currentStolenAmount + " back!";
+                    GameContext.Instance.ToastService.Display(toastMsg, ToastType.INFO, 3.0f);
+
+                    hasStolenMoney = false;
+                    currentStolenAmount = 0;
+
+                    ScareFrom(player.position, 4f);
+                }
+            }
+            else
+            {
+                isInStealZone = false;
+            }
+        }
+        else
+        {
+            isInStealZone = false;
+        }
     }
 
     //private System.Collections.IEnumerator SuperBullyWarningRoutine()
