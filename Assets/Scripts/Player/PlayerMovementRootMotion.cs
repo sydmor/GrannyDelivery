@@ -24,6 +24,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
     public float rollSpeed = 3f;
+    public float skateboardSpeed;
     private float defaultRootMovementSpeed;
     private float initialRootMovementSpeed;
     private float permanentSpeedMultiplier = 1f;
@@ -36,7 +37,8 @@ public class PlayerMovementRootMotion : MonoBehaviour
     public enum PlayerState
     {
         NORMAL,
-        SKATEBOARDING
+        SKATEBOARDING,
+        ROLLING
     }
 
     public PlayerState CurrentState { get; private set; } = PlayerState.NORMAL;
@@ -76,7 +78,14 @@ public class PlayerMovementRootMotion : MonoBehaviour
             movementInput = _playerInputMovementHandler.Movement;
             directionInput = GetCameraRelativeDirection(movementInput);
             sprinting = _playerInputMovementHandler.IsSprintButtonPressed();
-            shouldRole = _playerInputMovementHandler.RollPressed;
+            if (CurrentState == PlayerState.NORMAL && _playerInputMovementHandler.RollPressed)
+            {
+                EnterRoll();
+            }
+            else if (CurrentState == PlayerState.ROLLING && !_anim.GetCurrentAnimatorStateInfo(0).IsTag("Roll"))
+            {
+                CurrentState = PlayerState.NORMAL;
+            }
         }
     }
 
@@ -120,6 +129,13 @@ public class PlayerMovementRootMotion : MonoBehaviour
         }
     }
 
+    private void EnterRoll()
+    {
+        CurrentState = PlayerState.ROLLING;
+        _anim.SetTrigger("roll");
+        _playerInputMovementHandler.ConsumeRoll();
+    }
+
     void FixedUpdate()
     {
         UpdateAnimatorParams();
@@ -159,24 +175,16 @@ public class PlayerMovementRootMotion : MonoBehaviour
             _rb.MoveRotation(newRootRotation);
         }
 
-        // Detect if rolling
-        bool isRolling = _anim.GetCurrentAnimatorStateInfo(0).IsTag("Roll");
-
-        float speedMultiplier = isRolling ? rollSpeed : rootMovementSpeed;
-
         Vector3 animDeltaPosition = _anim.deltaPosition;
 
-        if (CurrentState == PlayerState.SKATEBOARDING)
-        {
-            speedMultiplier *= 1.5f;
-            animDeltaPosition.y = 0f;
-            _anim.SetBool("skateboard", true);
-        }
-        else
-        {
-            _anim.SetBool("skateboard", false);
-        }
+        float speedMultiplier = rootMovementSpeed;
 
+        if (CurrentState == PlayerState.ROLLING)
+            speedMultiplier = rollSpeed;
+        else if (CurrentState == PlayerState.SKATEBOARDING)
+            speedMultiplier *= skateboardSpeed;
+
+        _rb.MovePosition(_rb.position + _anim.deltaPosition * speedMultiplier);
 
         // Apply root motion
         _rb.MovePosition(_rb.position + animDeltaPosition * speedMultiplier);
