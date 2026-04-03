@@ -23,11 +23,13 @@ public class PlayerMovementRootMotion : MonoBehaviour
 
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
-    public float rollSpeed = 2f;
+    public float rollSpeed = 3f;
     private float defaultRootMovementSpeed;
     private float initialRootMovementSpeed;
     private float permanentSpeedMultiplier = 1f;
     private float activeTemporaryMultiplier = 1f;
+
+
 
     // Variables used for speed boost
     private Coroutine speedBoostCoroutine;
@@ -106,8 +108,13 @@ public class PlayerMovementRootMotion : MonoBehaviour
             _rb.MoveRotation(newRootRotation);
         }
 
+        // Detect if rolling
+        bool isRolling = _anim.GetCurrentAnimatorStateInfo(0).IsTag("Roll");
+
+        float speedMultiplier = isRolling ? rollSpeed : rootMovementSpeed;
+
         // Apply root motion
-        _rb.MovePosition(_rb.position + _anim.deltaPosition * rootMovementSpeed);
+        _rb.MovePosition(_rb.position + _anim.deltaPosition * speedMultiplier);
     }
 
     private Vector3 GetCameraRelativeDirection(Vector2 input)
