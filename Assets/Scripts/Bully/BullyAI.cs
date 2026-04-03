@@ -9,7 +9,7 @@ using UnityEngine.Rendering.Universal.Internal;
 
 public class BullyAI : MonoBehaviour
 {
-    public enum AIState { Patrol, Intercept, Flee, Scared}
+    public enum AIState { Patrol, Intercept, Flee, Scared, Search}
     public AIState currentState = AIState.Patrol;
 
     [Header("Movement Settings")]
@@ -32,6 +32,11 @@ public class BullyAI : MonoBehaviour
     public bool isSuperBully = false;
     private bool hasWarned = false;
 
+    [Header("Search Settings")]
+    public float searchDuration = 5f;
+    public float sweepSpeed = 3f;
+    public float sweepAngle = 90f;    
+
     private int currWaypoint = -1;
     private NavMeshAgent agent;
     private Animator anim;
@@ -41,6 +46,8 @@ public class BullyAI : MonoBehaviour
     private float scaredTimer = 0f;
     private Vector3 scareSourcePosition;
     private const float scaredMoveDistance = 8f;
+    private Quaternion searchStartRotation;
+    public float searchTimer = 0f;
 
     private void Start()
     {
@@ -71,7 +78,10 @@ public class BullyAI : MonoBehaviour
                 break;
             case AIState.Scared:
                 UpdateScared();
-                break;            
+                break;  
+            case AIState.Search:
+                UpdateSearch();
+                break;
         }
 
         //movement and braking
@@ -178,6 +188,14 @@ public class BullyAI : MonoBehaviour
             agent.speed = patrolSpeed;
             SetNextWaypoint();
         }
+        else if (!fov.canSeePlayer) //if player hides from view, bully stop and search
+        {
+            Debug.Log("Player hid! Searching...");
+            currentState = AIState.Search;
+            searchTimer = 0;
+            searchStartRotation = transform.rotation; //save the current facing direction
+            agent.isStopped = true;
+        }
     }
 
     void UpdateFlee()
@@ -238,6 +256,33 @@ public class BullyAI : MonoBehaviour
                 agent.speed = patrolSpeed;
                 SetNextWaypoint();
             }
+        }
+    }
+
+    void UpdateSearch()
+    {
+        searchTimer += Time.deltaTime;
+
+        //sweep rotation from left to right
+        float currentAngle = Mathf.Sin(searchTimer * sweepSpeed) * sweepAngle;
+        transform.rotation = searchStartRotation * Quaternion.Euler(0, currentAngle, 0);
+
+        //if bully spots the player again, resume the chase
+        if (fov.canSeePlayer)
+        {
+            currentState = AIState.Intercept;
+            agent.isStopped = false;
+            return;
+        }
+
+        if(searchTimer >= searchDuration)
+        {
+            Debug.Log("Couldn't find player. Back to patol.");
+            BullyMusicManager.Instance.RemoveBully();
+
+            currentState = AIState.Patrol;
+            agent.isStopped = false;
+            SetNextWaypoint();
         }
     }
 
