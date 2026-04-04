@@ -3,6 +3,7 @@
 
 using UnityEngine;
 using System.Collections;
+using UnityEditor.Build;
 
 [RequireComponent(typeof(PlayerInputMovementHandler))]
 [RequireComponent(typeof(Animator))]
@@ -19,7 +20,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
     private Vector2 movementInput;
     private Vector3 directionInput;
     private bool sprinting;
-    private bool shouldRole;
+    private bool rollIntent;
 
     public float rootMovementSpeed = 1f;
     public float rootRotationSpeed = 10f;
@@ -33,15 +34,15 @@ public class PlayerMovementRootMotion : MonoBehaviour
     [SerializeField] private GameObject skateboardPrefab;
     [SerializeField] private Transform skateboardMount;
 
-    private GameObject currentSkateboard;
-    public enum PlayerState
-    {
-        NORMAL,
-        SKATEBOARDING,
-        ROLLING
-    }
+    // private GameObject currentSkateboard;
+    // public enum PlayerState
+    // {
+    //     NORMAL,
+    //     SKATEBOARDING,
+    //     ROLLING
+    // }
 
-    public PlayerState CurrentState { get; private set; } = PlayerState.NORMAL;
+    // public PlayerState CurrentState { get; private set; } = PlayerState.NORMAL;
 
 
     // Variables used for speed boost
@@ -50,6 +51,14 @@ public class PlayerMovementRootMotion : MonoBehaviour
     public float CurrentSpeed => rootMovementSpeed;
     public float BaseSpeed => defaultRootMovementSpeed;
 
+    private StateManager _stateManager = new();
+    private StateContext _stateContext;
+    private NormalPlayerMovementState _normalPlayerMovementState = new();
+    private RollPlayerMovementState _rollPlayerMovementState = new();
+    private SkateboardPlayerMovementState _skateboardPlayerMovementState = new();
+
+    public void StartSkateboarding() => ChangeState("skateboard");
+
     void Awake()
     {
         _anim = GetComponent<Animator>();
@@ -57,6 +66,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
         _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
         defaultRootMovementSpeed = rootMovementSpeed;
         initialRootMovementSpeed = rootMovementSpeed;
+        _stateContext = BuildStateContext();
 
         // Camera jitter is common when following a non-interpolated Rigidbody.
         if (_rb.interpolation == RigidbodyInterpolation.None)
@@ -70,124 +80,160 @@ public class PlayerMovementRootMotion : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        _stateManager.ChangeState(_normalPlayerMovementState, _stateContext);
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (_playerInputMovementHandler.enabled)
+        // if (_playerInputMovementHandler.enabled)
+        // {
+        //     movementInput = _playerInputMovementHandler.Movement;
+        //     directionInput = GetCameraRelativeDirection(movementInput);
+        //     sprinting = _playerInputMovementHandler.IsSprintButtonPressed();
+        //     rollIntent = _playerInputMovementHandler.RollPressed;
+        // }
+        IState state = _stateManager.CurrentState;
+        state.Tick(_stateContext);
+    }
+
+    private StateContext BuildStateContext()
+    {
+        StateContext stateContext = new(this.gameObject, ChangeState);
+        stateContext.SetData("skateboardMountTransform", skateboardMount);
+        stateContext.SetData("skateboardPrefab", skateboardPrefab);
+        return stateContext;
+    }
+
+    private void ChangeState(string state)
+    {
+        if (string.Equals(state, "roll", System.StringComparison.OrdinalIgnoreCase))
         {
-            movementInput = _playerInputMovementHandler.Movement;
-            directionInput = GetCameraRelativeDirection(movementInput);
-            sprinting = _playerInputMovementHandler.IsSprintButtonPressed();
-            if (CurrentState == PlayerState.NORMAL && _playerInputMovementHandler.RollPressed)
-            {
-                EnterRoll();
-            }
-            else if (CurrentState == PlayerState.ROLLING && !_anim.GetCurrentAnimatorStateInfo(0).IsTag("Roll"))
-            {
-                CurrentState = PlayerState.NORMAL;
-            }
+            _stateManager.ChangeState(_rollPlayerMovementState, _stateContext);
         }
-    }
-
-    public void EnterSkateboard()
-    {
-        CurrentState = PlayerState.SKATEBOARDING;
-
-        // Spawn skateboard slightly above mount
-        Vector3 skateboardPos = skateboardMount.position + Vector3.up * 0.1f;
-        GameObject skateboard = Instantiate(skateboardPrefab, skateboardPos, skateboardMount.rotation);
-
-        // Make skateboard kinematic to avoid physics push
-        Rigidbody skateboardRb = skateboard.GetComponent<Rigidbody>();
-        if (skateboardRb != null)
+        else if (string.Equals(state, "normal", System.StringComparison.OrdinalIgnoreCase))
         {
-            skateboardRb.isKinematic = true;
+            _stateManager.ChangeState(_normalPlayerMovementState, _stateContext);
         }
-
-        // Reset player velocity to prevent sudden launch
-        _rb.linearVelocity = Vector3.zero;
-        _rb.angularVelocity = Vector3.zero;
-
-        // Snap player on top of skateboard mount
-        transform.position = skateboardMount.position + Vector3.up * 0.05f;
-        transform.rotation = skateboardMount.rotation;
-
-        // Parent skateboard to player mount
-        skateboard.transform.SetParent(skateboardMount);
-
-        // Set animator
-        _anim.SetBool("skateboard", true);
-        _anim.SetTrigger("skateboardTrigger");
-    }
-
-    private void ExitSkateboard()
-    {
-        if (currentSkateboard != null)
+        else if (string.Equals(state, "skateboard", System.StringComparison.OrdinalIgnoreCase))
         {
-            Destroy(currentSkateboard);
-            currentSkateboard = null;
-        }
-    }
-
-    private void EnterRoll()
-    {
-        CurrentState = PlayerState.ROLLING;
-        _anim.SetTrigger("roll");
-        _playerInputMovementHandler.ConsumeRoll();
-    }
-
-    void FixedUpdate()
-    {
-        UpdateAnimatorParams();
-    }
-
-    void UpdateAnimatorParams()
-    {
-        _anim.SetFloat("move_forward", movementInput.magnitude);
-        _anim.SetBool("sprinting", sprinting);
-        if (shouldRole)
-        {
-            _anim.SetTrigger("roll");
-            _playerInputMovementHandler.ConsumeRoll();
-        }
-
-        if (directionInput.sqrMagnitude > 0.0001)
-        {
-            Vector3 currPlayerDirection = transform.forward;
-            float angleBetweenCurrAndTargetDirections = Vector3.SignedAngle(currPlayerDirection, directionInput.normalized, Vector3.up);
-            float normalizedTurn = Mathf.Clamp(angleBetweenCurrAndTargetDirections / 180f, -1f, 1f);
-            _anim.SetFloat("turn", normalizedTurn);
+            _stateManager.ChangeState(_skateboardPlayerMovementState, _stateContext);
         }
         else
         {
-            _anim.SetFloat("turn", 0f);
+            Debug.LogError(state + " does not have a proper state mapping.");
         }
-
     }
+
+    // public void EnterSkateboard()
+    // {
+    //     CurrentState = PlayerState.SKATEBOARDING;
+
+    //     // Spawn skateboard slightly above mount
+    //     Vector3 skateboardPos = skateboardMount.position + Vector3.up * 0.1f;
+    //     GameObject skateboard = Instantiate(skateboardPrefab, skateboardPos, skateboardMount.rotation);
+
+    //     // Make skateboard kinematic to avoid physics push
+    //     Rigidbody skateboardRb = skateboard.GetComponent<Rigidbody>();
+    //     if (skateboardRb != null)
+    //     {
+    //         skateboardRb.isKinematic = true;
+    //     }
+
+    //     // Reset player velocity to prevent sudden launch
+    //     _rb.linearVelocity = Vector3.zero;
+    //     _rb.angularVelocity = Vector3.zero;
+
+    //     // Snap player on top of skateboard mount
+    //     transform.position = skateboardMount.position + Vector3.up * 0.05f;
+    //     transform.rotation = skateboardMount.rotation;
+
+    //     // Parent skateboard to player mount
+    //     skateboard.transform.SetParent(skateboardMount);
+
+    //     // Set animator
+    //     _anim.SetBool("skateboard", true);
+    //     _anim.SetTrigger("skateboardTrigger");
+    // }
+
+    // private void ExitSkateboard()
+    // {
+    //     if (currentSkateboard != null)
+    //     {
+    //         Destroy(currentSkateboard);
+    //         currentSkateboard = null;
+    //     }
+    // }
+
+    // private void EnterRoll()
+    // {
+    //     CurrentState = PlayerState.ROLLING;
+    //     _anim.SetTrigger("roll");
+    //     _playerInputMovementHandler.ConsumeRoll();
+    // }
+
+    void FixedUpdate()
+    {
+        IState state = _stateManager.CurrentState;
+        if (state is IFixedUpdate fixedUpdateState)
+        {
+            fixedUpdateState.FixedUpdate(_stateContext);
+        }
+        // UpdateAnimatorParams();
+    }
+
+    // void UpdateAnimatorParams()
+    // {
+    // _anim.SetFloat("move_forward", movementInput.magnitude);
+    // _anim.SetBool("sprinting", sprinting);
+    // if (rollIntent)
+    // {
+    //     _anim.SetTrigger("roll");
+    //     _playerInputMovementHandler.ConsumeRoll();
+    // }
+
+    // if (directionInput.sqrMagnitude > 0.0001)
+    // {
+    //     Vector3 currPlayerDirection = transform.forward;
+    //     float angleBetweenCurrAndTargetDirections = Vector3.SignedAngle(currPlayerDirection, directionInput.normalized, Vector3.up);
+    //     float normalizedTurn = Mathf.Clamp(angleBetweenCurrAndTargetDirections / 180f, -1f, 1f);
+    //     _anim.SetFloat("turn", normalizedTurn);
+    // }
+    // else
+    // {
+    //     _anim.SetFloat("turn", 0f);
+    // }
+
+    // }
 
     void OnAnimatorMove()
     {
-        // Apply root rotation
-        if (directionInput.sqrMagnitude > 0.001)
+        IState state = _stateManager.CurrentState;
+        if (state is IOnAnimatorMove onAnimMoveState)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(directionInput.normalized, Vector3.up);
-            Quaternion newRootRotation = Quaternion.Slerp(_rb.rotation, targetRotation, rootRotationSpeed * Time.deltaTime);
-            _rb.MoveRotation(newRootRotation);
+            onAnimMoveState.OnAnimatorMove(_stateContext);
         }
+        // Apply root rotation
+        // if (directionInput.sqrMagnitude > 0.001)
+        // {
+        //     Quaternion targetRotation = Quaternion.LookRotation(directionInput.normalized, Vector3.up);
+        //     Quaternion newRootRotation = Quaternion.Slerp(_rb.rotation, targetRotation, rootRotationSpeed * Time.deltaTime);
+        //     _rb.MoveRotation(newRootRotation);
+        // }
 
-        Vector3 animDeltaPosition = _anim.deltaPosition;
+        // Vector3 animDeltaPosition = _anim.deltaPosition;
 
-        float speedMultiplier = rootMovementSpeed;
+        // float speedMultiplier = rootMovementSpeed;
 
-        if (CurrentState == PlayerState.ROLLING)
-            speedMultiplier = rollSpeed;
-        else if (CurrentState == PlayerState.SKATEBOARDING)
-            speedMultiplier *= skateboardSpeed;
+        // if (CurrentState == PlayerState.ROLLING)
+        //     speedMultiplier = rollSpeed;
+        // else if (CurrentState == PlayerState.SKATEBOARDING)
+        //     speedMultiplier *= skateboardSpeed;
 
-        _rb.MovePosition(_rb.position + _anim.deltaPosition * speedMultiplier);
-
-        // Apply root motion
-        _rb.MovePosition(_rb.position + animDeltaPosition * speedMultiplier);
+        // // Apply root motion
+        // _rb.MovePosition(_rb.position + animDeltaPosition * speedMultiplier);
     }
 
     private Vector3 GetCameraRelativeDirection(Vector2 input)

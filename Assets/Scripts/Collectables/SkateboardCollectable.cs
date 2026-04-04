@@ -9,7 +9,7 @@ public class SkateboardCollectable : AbstractCollectable
     {
         Instantiate(_smokePrefab, transform.position, Quaternion.identity);
 
-        player.GetComponent<PlayerMovementRootMotion>().EnterSkateboard();
+        player.GetComponent<PlayerMovementRootMotion>().StartSkateboarding();
 
         Destroy(this.gameObject);
     }

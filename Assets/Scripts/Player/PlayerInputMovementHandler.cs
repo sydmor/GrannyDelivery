@@ -12,7 +12,6 @@ public class PlayerInputMovementHandler : MonoBehaviour
 {
     public Vector2 Movement { get; private set; }
     public Vector3 Direction { get; private set; }
-    public bool IsSprinting { get; private set; }
     public bool RollPressed { get; private set; }
 
     private InputAction _moveAction;
