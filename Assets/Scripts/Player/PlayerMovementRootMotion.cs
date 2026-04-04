@@ -9,8 +9,6 @@ using System.Collections;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovementRootMotion : MonoBehaviour
 {
-    [Header("Camera Relative Movement")]
-    [SerializeField] private Transform cameraTransform;
 
     [Header("Skateboard Settings")]
     [SerializeField] private GameObject skateboardPrefab;
@@ -60,10 +58,6 @@ public class PlayerMovementRootMotion : MonoBehaviour
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
         }
 
-        if (cameraTransform == null && Camera.main != null)
-        {
-            cameraTransform = Camera.main.transform;
-        }
     }
 
     void Start()
