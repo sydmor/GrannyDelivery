@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SkateboardPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
+public class SkateboardPlayerMovementState : IState, IFixedUpdate
 {
     public void Enter(StateContext context)
     {
@@ -29,11 +29,10 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMo
 
         skateboard.transform.SetParent(skateboardMount);
 
+        anim.applyRootMotion = false;
         anim.SetBool("skateboard", true);
         anim.SetTrigger("skateboardTrigger");
     }
-
-
 
     public void Tick(StateContext context)
     {
@@ -42,41 +41,54 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMo
 
     public void FixedUpdate(StateContext context)
     {
-        Animator anim = context.Anim;
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
-
-        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
-
-        PlayerAnimatorUtil.SetMoveForward(anim, playerInputMovementHandler.Movement.magnitude);
-        PlayerAnimatorUtil.SetTurn(anim, context.GameObject.transform.forward, targetDirection);
-    }
-
-    public void OnAnimatorMove(StateContext context)
-    {
         Animator anim = context.Anim;
         Rigidbody rb = context.GameObject.GetComponent<Rigidbody>();
         PlayerMovementRootMotion playerMovementRootMotion = context.GameObject.GetComponent<PlayerMovementRootMotion>();
-        PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
 
-        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
+        Vector2 moveInput = playerInputMovementHandler.Movement;
+        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(moveInput);
 
-        float movementSpeedMultiplier = playerMovementRootMotion.SkateSpeed;
-        float rotationSpeed = playerMovementRootMotion.RotationSpeed;
+        if (targetDirection.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRot = Quaternion.LookRotation(targetDirection);
+            Quaternion newRot = Quaternion.Slerp(
+                rb.rotation,
+                targetRot,
+                playerMovementRootMotion.RotationSpeed * Time.fixedDeltaTime
+            );
 
-        PlayerAnimatorUtil.ApplyRootMotionRotation(rb, targetDirection, rotationSpeed);
-        PlayerAnimatorUtil.ApplyRootMotionMovement(anim, rb, movementSpeedMultiplier);
+            rb.MoveRotation(newRot);
+        }
+
+        Vector3 forward = context.GameObject.transform.forward;
+        Vector3 targetVelocity = forward * playerMovementRootMotion.SkateSpeed;
+
+        rb.linearVelocity = Vector3.Lerp(
+            rb.linearVelocity,
+            targetVelocity,
+            Time.fixedDeltaTime * 5f
+        );
+
+        PlayerAnimatorUtil.SetMoveForward(anim, moveInput.magnitude);
+        PlayerAnimatorUtil.SetTurn(anim, forward, targetDirection);
+
+        Debug.DrawRay(context.GameObject.transform.position, forward * 3f, Color.blue);
+        Debug.DrawRay(context.GameObject.transform.position, targetDirection * 3f, Color.green);
     }
 
     public void Exit(StateContext context)
     {
         Animator anim = context.Anim;
-        anim.SetBool("skateboard", true);
+        anim.SetBool("skateboard", false);
         GameObject currentSkateboard = context.GetData<GameObject>("skateboardInstance");
 
         if (currentSkateboard != null)
         {
             Object.Destroy(currentSkateboard);
         }
+
+        anim.applyRootMotion = true;
     }
 
 }
