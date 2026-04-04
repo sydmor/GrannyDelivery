@@ -12,7 +12,13 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
         if (playerInputMovementHandler.RollPressed)
         {
-            context.ChangeState("roll");
+            playerInputMovementHandler.ConsumeRoll();
+
+            PlayerStamina playerStamina = context.GameObject.GetComponent<PlayerStamina>();
+            if (playerStamina.CanRoll())
+            {
+                context.ChangeState("roll");
+            }
         }
     }
 
@@ -20,11 +26,20 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
     {
         Animator anim = context.Anim;
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
+        PlayerStamina playerStamina = context.GameObject.GetComponent<PlayerStamina>();
 
         Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
 
         PlayerAnimatorUtil.SetMoveForward(anim, playerInputMovementHandler.Movement.magnitude);
-        PlayerAnimatorUtil.SetSprinting(anim, playerInputMovementHandler.IsSprintButtonPressed());
+        if (playerStamina.CanSprint() && playerInputMovementHandler.IsSprintButtonPressed())
+        {
+            PlayerAnimatorUtil.SetSprinting(anim, true);
+            playerStamina.DrainSprint(Time.deltaTime);
+        }
+        else
+        {
+            PlayerAnimatorUtil.SetSprinting(anim, false);
+        }
         PlayerAnimatorUtil.SetTurn(anim, context.GameObject.transform.forward, targetDirection);
     }
 

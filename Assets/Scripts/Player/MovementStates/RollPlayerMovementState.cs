@@ -4,10 +4,10 @@ public class RollPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
 {
     public void Enter(StateContext context)
     {
-        PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
         Animator anim = context.Anim;
-        playerInputMovementHandler.ConsumeRoll();
         PlayerAnimatorUtil.SetRoll(anim);
+        PlayerStamina playerStamina = context.GameObject.GetComponent<PlayerStamina>();
+        playerStamina.ConsumeRoll();
     }
 
     public void Tick(StateContext context)
