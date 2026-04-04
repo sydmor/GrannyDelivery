@@ -1501,6 +1501,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6c3659402e8c463aad2a11725e425be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1794439402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794439384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d70ac630add14cedb74583a60ee5141, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraTransform: {fileID: 1123459287}
 --- !u!1 &1823109243
 GameObject:
   m_ObjectHideFlags: 0
@@ -1939,6 +1952,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2291009822345921957, guid: 257bdd352aa6f437987daf6481d8ca39, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1794439395}
+    - targetCorrespondingSourceObject: {fileID: 2291009822345921957, guid: 257bdd352aa6f437987daf6481d8ca39, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1794439402}
   m_SourcePrefab: {fileID: 100100000, guid: 257bdd352aa6f437987daf6481d8ca39, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

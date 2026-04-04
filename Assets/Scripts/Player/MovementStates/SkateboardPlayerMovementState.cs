@@ -4,7 +4,7 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMo
 {
     public void Enter(StateContext context)
     {
-        Rigidbody rb = context.Agent.GetComponent<Rigidbody>();
+        Rigidbody rb = context.GameObject.GetComponent<Rigidbody>();
         Animator anim = context.Anim;
 
         Transform skateboardMount = context.GetData<Transform>("skateboardMountTransform");
@@ -45,21 +45,25 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMo
         Animator anim = context.Anim;
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
 
+        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
+
         PlayerAnimatorUtil.SetMoveForward(anim, playerInputMovementHandler.Movement.magnitude);
-        PlayerAnimatorUtil.SetTurn(anim, context.Agent.transform.forward, playerInputMovementHandler.Direction);
+        PlayerAnimatorUtil.SetTurn(anim, context.GameObject.transform.forward, targetDirection);
     }
 
     public void OnAnimatorMove(StateContext context)
     {
         Animator anim = context.Anim;
-        Rigidbody rb = context.Agent.GetComponent<Rigidbody>();
+        Rigidbody rb = context.GameObject.GetComponent<Rigidbody>();
         PlayerMovementRootMotion playerMovementRootMotion = context.GameObject.GetComponent<PlayerMovementRootMotion>();
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
 
-        float movementSpeedMultiplier = playerMovementRootMotion.rootMovementSpeed;
-        float rotationSpeed = playerMovementRootMotion.rootRotationSpeed;
+        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
 
-        PlayerAnimatorUtil.ApplyRootMotionRotation(rb, playerInputMovementHandler.Direction, rotationSpeed);
+        float movementSpeedMultiplier = playerMovementRootMotion.SkateSpeed;
+        float rotationSpeed = playerMovementRootMotion.RotationSpeed;
+
+        PlayerAnimatorUtil.ApplyRootMotionRotation(rb, targetDirection, rotationSpeed);
         PlayerAnimatorUtil.ApplyRootMotionMovement(anim, rb, movementSpeedMultiplier);
     }
 

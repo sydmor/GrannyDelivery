@@ -21,9 +21,11 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
         Animator anim = context.Anim;
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
 
+        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
+
         PlayerAnimatorUtil.SetMoveForward(anim, playerInputMovementHandler.Movement.magnitude);
         PlayerAnimatorUtil.SetSprinting(anim, playerInputMovementHandler.IsSprintButtonPressed());
-        PlayerAnimatorUtil.SetTurn(anim, context.GameObject.transform.forward, playerInputMovementHandler.Direction);
+        PlayerAnimatorUtil.SetTurn(anim, context.GameObject.transform.forward, targetDirection);
     }
 
 
@@ -34,10 +36,12 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
         PlayerMovementRootMotion playerMovementRootMotion = context.GameObject.GetComponent<PlayerMovementRootMotion>();
         PlayerInputMovementHandler playerInputMovementHandler = context.GameObject.GetComponent<PlayerInputMovementHandler>();
 
-        float movementSpeedMultiplier = playerMovementRootMotion.rootMovementSpeed;
-        float rotationSpeed = playerMovementRootMotion.rootRotationSpeed;
+        Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
 
-        PlayerAnimatorUtil.ApplyRootMotionRotation(rb, playerInputMovementHandler.Direction, rotationSpeed);
+        float movementSpeedMultiplier = playerMovementRootMotion.CurrentSpeed;
+        float rotationSpeed = playerMovementRootMotion.RotationSpeed;
+
+        PlayerAnimatorUtil.ApplyRootMotionRotation(rb, targetDirection, rotationSpeed);
         PlayerAnimatorUtil.ApplyRootMotionMovement(anim, rb, movementSpeedMultiplier);
     }
 
