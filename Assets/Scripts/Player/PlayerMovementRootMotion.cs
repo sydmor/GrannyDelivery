@@ -37,6 +37,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
     private SkateboardPlayerMovementState _skateboardPlayerMovementState = new();
 
     public void StartSkateboarding() => ChangeState("skateboard");
+    public void EndSkateboarding() => ChangeState("normal");
     public float CurrentSpeed => rootMovementSpeed;
     public float BaseSpeed => defaultRootMovementSpeed;
     public float RotationSpeed => rootRotationSpeed;

@@ -30,6 +30,7 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
         skateboard.transform.SetParent(skateboardMount);
 
         anim.applyRootMotion = false;
+        GameContext.Instance.ParticleService.SpawnMagicPoof(context.GameObject.transform.position);
         anim.SetBool("skateboard", true);
         anim.SetTrigger("skateboardTrigger");
     }
@@ -62,13 +63,9 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
         }
 
         Vector3 forward = context.GameObject.transform.forward;
-        Vector3 targetVelocity = forward * playerMovementRootMotion.SkateSpeed;
+        Vector3 velocity = forward * playerMovementRootMotion.SkateSpeed;
 
-        rb.linearVelocity = Vector3.Lerp(
-            rb.linearVelocity,
-            targetVelocity,
-            Time.fixedDeltaTime * 5f
-        );
+        rb.linearVelocity = velocity;
 
         PlayerAnimatorUtil.SetMoveForward(anim, moveInput.magnitude);
         PlayerAnimatorUtil.SetTurn(anim, forward, targetDirection);
@@ -80,6 +77,7 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
     public void Exit(StateContext context)
     {
         Animator anim = context.Anim;
+        GameContext.Instance.ParticleService.SpawnMagicPoof(context.GameObject.transform.position);
         anim.SetBool("skateboard", false);
         GameObject currentSkateboard = context.GetData<GameObject>("skateboardInstance");
 
