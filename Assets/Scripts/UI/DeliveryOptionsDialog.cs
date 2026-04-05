@@ -123,6 +123,13 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubm
         }
     }
 
+    public void OnClickCard(int index)
+    {
+        currIndex = index;
+        UpdateSelection();
+        OnSubmit();
+    }
+
     private void UpdateSelection()
     {
         for (int i = 0; i < _deliveryCards.Length; i++)
