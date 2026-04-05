@@ -13,6 +13,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
     [Header("Skateboard Settings")]
     [SerializeField] private GameObject skateboardPrefab;
     [SerializeField] private Transform skateboardMount;
+    [SerializeField] private AudioClip skatingSound;
 
     [Header("Speed Settings")]
     [SerializeField] private float rootMovementSpeed = 1f;
@@ -78,6 +79,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
         StateContext stateContext = new(this.gameObject, ChangeState);
         stateContext.SetData("skateboardMountTransform", skateboardMount);
         stateContext.SetData("skateboardPrefab", skateboardPrefab);
+        stateContext.SetData("skatingSound", skatingSound);
         return stateContext;
     }
 

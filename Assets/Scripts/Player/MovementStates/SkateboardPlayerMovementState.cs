@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SkateboardPlayerMovementState : IState, IFixedUpdate
@@ -6,9 +7,11 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
     {
         Rigidbody rb = context.GameObject.GetComponent<Rigidbody>();
         Animator anim = context.Anim;
+        AudioSource audioSource = context.GameObject.GetComponent<AudioSource>();
 
         Transform skateboardMount = context.GetData<Transform>("skateboardMountTransform");
         GameObject skateboardPrefab = context.GetData<GameObject>("skateboardPrefab");
+        AudioClip skatingSound = context.GetData<AudioClip>("skatingSound");
 
         Vector3 skateboardPos = skateboardMount.position + Vector3.up * 0.1f;
         GameObject skateboard = Object.Instantiate(skateboardPrefab, skateboardPos, skateboardMount.rotation);
@@ -33,6 +36,10 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
         GameContext.Instance.ParticleService.SpawnMagicPoof(context.GameObject.transform.position);
         anim.SetBool("skateboard", true);
         anim.SetTrigger("skateboardTrigger");
+
+        audioSource.clip = skatingSound;
+        audioSource.loop = true;
+        audioSource.Play();
     }
 
     public void Tick(StateContext context)
@@ -77,6 +84,8 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
     public void Exit(StateContext context)
     {
         Animator anim = context.Anim;
+        AudioSource audioSource = context.GameObject.GetComponent<AudioSource>();
+
         GameContext.Instance.ParticleService.SpawnMagicPoof(context.GameObject.transform.position);
         anim.SetBool("skateboard", false);
         GameObject currentSkateboard = context.GetData<GameObject>("skateboardInstance");
@@ -87,6 +96,8 @@ public class SkateboardPlayerMovementState : IState, IFixedUpdate
         }
 
         anim.applyRootMotion = true;
+        audioSource.Stop();
+
     }
 
 }

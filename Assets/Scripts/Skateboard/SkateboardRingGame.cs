@@ -6,7 +6,8 @@ public class SkateboardRingGame : MonoBehaviour
     [SerializeField] private SkateboardCollectable skateboardCollectable;
     [SerializeField] private SkateRing[] skateRings;
     [SerializeField] private float timeLimit;
-
+    [SerializeField] private AudioClip successAudioClip;
+    [SerializeField] private AudioSource playerAudioSource;
     [SerializeField] private UnityEvent skateboardGameEndEvent;
 
     private int _enteredRings = 0;
@@ -49,6 +50,7 @@ public class SkateboardRingGame : MonoBehaviour
     public void OnRingEntered()
     {
         _enteredRings += 1;
+        playerAudioSource.PlayOneShot(successAudioClip);
     }
 
     private void OnGameSuccess()
