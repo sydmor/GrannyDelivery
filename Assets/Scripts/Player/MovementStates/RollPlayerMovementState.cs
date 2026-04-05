@@ -5,9 +5,14 @@ public class RollPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
     public void Enter(StateContext context)
     {
         Animator anim = context.Anim;
-        PlayerAnimatorUtil.SetRoll(anim);
+        AudioSource audioSource = context.GameObject.GetComponent<AudioSource>();
         PlayerStamina playerStamina = context.GameObject.GetComponent<PlayerStamina>();
+
+        AudioClip rollSound = context.GetData<AudioClip>("rollSound");
+
+        PlayerAnimatorUtil.SetRoll(anim);
         playerStamina.ConsumeRoll();
+        audioSource.PlayOneShot(rollSound);
     }
 
     public void Tick(StateContext context)

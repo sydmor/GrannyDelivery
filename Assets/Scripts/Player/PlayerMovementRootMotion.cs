@@ -18,8 +18,11 @@ public class PlayerMovementRootMotion : MonoBehaviour
     [Header("Speed Settings")]
     [SerializeField] private float rootMovementSpeed = 1f;
     [SerializeField] private float rootRotationSpeed = 10f;
-    [SerializeField] private float rollSpeed = 3f;
     [SerializeField] private float skateboardSpeed = 5f;
+
+    [Header("Roll Settings")]
+    [SerializeField] private float rollSpeed = 3f;
+    [SerializeField] private AudioClip rollSound;
 
     private Animator _anim;
     private Rigidbody _rb;
@@ -80,6 +83,7 @@ public class PlayerMovementRootMotion : MonoBehaviour
         stateContext.SetData("skateboardMountTransform", skateboardMount);
         stateContext.SetData("skateboardPrefab", skateboardPrefab);
         stateContext.SetData("skatingSound", skatingSound);
+        stateContext.SetData("rollSound", rollSound);
         return stateContext;
     }
 

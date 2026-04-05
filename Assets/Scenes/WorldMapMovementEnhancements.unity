@@ -62739,11 +62739,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6399b1ab535db463081ca30daf5ef376, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &954754363
+--- !u!114 &954754363 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 9021399295905279174, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
+  m_PrefabInstance: {fileID: 1888892336}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326164993}
   m_Enabled: 1
@@ -62751,11 +62750,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8092910cf8c94a0bafec5bf147ace46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxStamina: 100
-  regenRate: 40
-  sprintDrainRate: 10
-  rollCost: 20
-  regenDelay: 1.5
 --- !u!82 &954754366 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 6927201568667078754, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
@@ -117694,14 +117688,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    - target: {fileID: 8490434819165929563, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
-      propertyPath: skatingSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 43449ec3f235f47d4a09a2faf1376805, type: 3}
-    - target: {fileID: 8490434819165929563, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
-      propertyPath: skateboardSpeed
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 8530668854826803255, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -117747,11 +117733,8 @@ PrefabInstance:
       addedObject: {fileID: 1226497938}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6887286721454646265, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
-      insertIndex: -1
+      insertIndex: 18
       addedObject: {fileID: 954754327}
-    - targetCorrespondingSourceObject: {fileID: 6887286721454646265, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 954754363}
   m_SourcePrefab: {fileID: 100100000, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
 --- !u!1001 &1889498480
 PrefabInstance:
@@ -132273,6 +132256,14 @@ PrefabInstance:
     - target: {fileID: 5377165301564014506, guid: 315acb923a6084abeafc1c6177ce260d, type: 3}
       propertyPath: m_Name
       value: Skateboard Game Route 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5511861982536430021, guid: 315acb923a6084abeafc1c6177ce260d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5511861982536430021, guid: 315acb923a6084abeafc1c6177ce260d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.62
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

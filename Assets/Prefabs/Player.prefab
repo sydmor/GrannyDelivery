@@ -1356,6 +1356,7 @@ GameObject:
   - component: {fileID: 7200022314772249295}
   - component: {fileID: 2710546637582478169}
   - component: {fileID: 2021058599851671959}
+  - component: {fileID: 9021399295905279174}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1597,10 +1598,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skateboardPrefab: {fileID: 8268452810887530088, guid: 5d78f8ffffa214793bbb9a5fb6c97c72, type: 3}
   skateboardMount: {fileID: 9043773057693216112}
+  skatingSound: {fileID: 8300000, guid: 43449ec3f235f47d4a09a2faf1376805, type: 3}
   rootMovementSpeed: 2.5
   rootRotationSpeed: 10
+  skateboardSpeed: 10
   rollSpeed: 3
-  skateboardSpeed: 5
+  rollSound: {fileID: 8300000, guid: b9217ba00851d4ae8a9ddd780d0d8f8c, type: 3}
 --- !u!114 &1622554588532455729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1864,6 +1867,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraTransform: {fileID: 0}
+--- !u!114 &9021399295905279174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6887286721454646265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8092910cf8c94a0bafec5bf147ace46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxStamina: 100
+  regenRate: 40
+  sprintDrainRate: 10
+  rollCost: 20
+  regenDelay: 1.5
 --- !u!1 &6952005747138601442
 GameObject:
   m_ObjectHideFlags: 0
