@@ -13,26 +13,28 @@ public class Carousel : MonoBehaviour
     [SerializeField] private Button _rightButton;
     [SerializeField] private Button _closeButton;
 
-    private GameObject[] _panels;
+    private GameObject[] _prefabs;
+    private GameObject[] _instances;
     private int _currentIndex;
 
-    public void Build(GameObject[] panels, UnityAction close)
+    public void Build(GameObject[] panelPrefabs, UnityAction close)
     {
-        _panels = panels;
+        _prefabs = panelPrefabs;
+        _instances = new GameObject[panelPrefabs.Length];
         _currentIndex = 0;
 
-        _progressBar.Build(panels.Length);
+        _progressBar.Build(panelPrefabs.Length);
 
         foreach (Transform child in _contentPanel)
         {
             Destroy(child.gameObject);
         }
 
-        for (int i = 0; i < _panels.Length; i++)
+        for (int i = 0; i < _prefabs.Length; i++)
         {
-            GameObject panelInstance = Instantiate(_panels[i], _contentPanel);
-            panelInstance.SetActive(i == 0);
-            _panels[i] = panelInstance;
+            GameObject instance = Instantiate(_prefabs[i], _contentPanel);
+            instance.SetActive(i == 0);
+            _instances[i] = instance;
         }
 
         UpdateButtons();
@@ -49,11 +51,11 @@ public class Carousel : MonoBehaviour
 
     public void OnSlideRight()
     {
-        if (_currentIndex >= _panels.Length - 1) return;
+        if (_currentIndex >= _instances.Length - 1) return;
 
-        _panels[_currentIndex].SetActive(false);
+        _instances[_currentIndex].SetActive(false);
         _currentIndex++;
-        _panels[_currentIndex].SetActive(true);
+        _instances[_currentIndex].SetActive(true);
 
         _progressBar.IncrementProgress();
         UpdateButtons();
@@ -63,17 +65,12 @@ public class Carousel : MonoBehaviour
     {
         if (_currentIndex <= 0) return;
 
-        _panels[_currentIndex].SetActive(false);
+        _instances[_currentIndex].SetActive(false);
         _currentIndex--;
-        _panels[_currentIndex].SetActive(true);
+        _instances[_currentIndex].SetActive(true);
 
         _progressBar.DecrementProgress();
         UpdateButtons();
-    }
-
-    public void OnClose()
-    {
-
     }
 
     private void UpdateButtons()
@@ -81,7 +78,7 @@ public class Carousel : MonoBehaviour
         _leftButton.interactable = _currentIndex > 0;
         _leftButton.gameObject.SetActive(_currentIndex > 0);
 
-        _rightButton.interactable = _currentIndex < _panels.Length - 1;
-        _rightButton.gameObject.SetActive(_currentIndex < _panels.Length - 1);
+        _rightButton.interactable = _currentIndex < _instances.Length - 1;
+        _rightButton.gameObject.SetActive(_currentIndex < _instances.Length - 1);
     }
 }
