@@ -1,5 +1,6 @@
 // Contributor: Michael Klein
 
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -7,10 +8,10 @@ public class CarouselManager : MonoBehaviour
 {
 
     [SerializeField] private PlayerInputUIHandler _playerInputUIHandler;
-    [SerializeField] private Carousel _howToPlayCarousel;
+    [SerializeField] private GameObject[] _howToPlayCarouselPanels;
     [SerializeField] private float _panelChangeCooldown = 0.3f;
 
-    private Carousel _carousel;
+    [SerializeField] private Carousel _carousel;
     private int _currentPanelIndex;
     private float _nextAllowedPanelChange;
     private bool _shouldClose;
@@ -25,21 +26,12 @@ public class CarouselManager : MonoBehaviour
         if (Time.unscaledTime >= _nextAllowedPanelChange && (slideLeft || slideRight))
         {
             if (slideRight)
-                _currentPanelIndex = Mathf.Clamp(_currentPanelIndex + 1, 0, _carousel.Panels.Count() - 1);
+                _carousel.OnSlideRight();
             else if (slideLeft)
-                _currentPanelIndex = Mathf.Clamp(_currentPanelIndex - 1, 0, _carousel.Panels.Count() - 1);
+                _carousel.OnSlideLeft();
 
             if (Time.unscaledTime >= _nextAllowedPanelChange)
                 _nextAllowedPanelChange = Time.unscaledTime + _panelChangeCooldown;
-        }
-
-        if (_playerInputUIHandler.Submit)
-        {
-            if (_currentPanelIndex == _carousel.Panels.Count() - 1)
-                _shouldClose = true;
-            else
-                _currentPanelIndex += 1;
-            _playerInputUIHandler.ConsumeSubmit();
         }
 
         if (_playerInputUIHandler.Close)
@@ -51,48 +43,32 @@ public class CarouselManager : MonoBehaviour
 
     void LateUpdate()
     {
-        if (_carousel == null) return;
-
         if (_shouldClose)
         {
             Close();
             return;
         }
-
-        UpdatePanels();
     }
 
-    public void DisplayHowToPlayCarousel() => Display(_howToPlayCarousel);
+    public void DisplayHowToPlayCarousel() => Display(_howToPlayCarouselPanels);
 
-    private void Display(Carousel carousel)
+    private void Display(GameObject[] carouselPanels)
     {
         // Ensures that input values are reset before display
         _playerInputUIHandler.Reset();
-
-        _carousel = carousel;
-        _currentPanelIndex = 0;
+        _carousel.Build(carouselPanels, Close);
         _carousel.gameObject.SetActive(true);
-        UpdatePanels();
+        Time.timeScale = 0f;
         GameContext.Instance?.PlayerInputManager.EnterUIMode();
     }
 
     public void Close()
     {
-        if (_carousel)
-            _carousel.gameObject.SetActive(false);
-        _carousel = null;
+        _carousel.gameObject.SetActive(false);
         _currentPanelIndex = 0;
         _shouldClose = false;
+        Time.timeScale = 1f;
         GameContext.Instance?.PlayerInputManager.EnterPlayMode();
-    }
-
-    private void UpdatePanels()
-    {
-        GameObject[] panels = _carousel.Panels;
-        for (int i = 0; i < panels.Count(); i++)
-        {
-            panels[i].SetActive(i == _currentPanelIndex);
-        }
     }
 
 }
