@@ -1,4 +1,5 @@
 // Contributor: Michael Klein
+// COntributor: Xi Xia
 
 using System.Collections.Generic;
 using UnityEngine;
@@ -102,6 +103,11 @@ public class DeliveryService : MonoBehaviour
         GameContext.Instance.PlayerWallet.AddMoney(rewardAmount);
 
         GameContext.Instance.DialogManager.DisplayDeliveryCompletedDialog();
+
+        //give player 30s grace period from bully after complete a delivery
+        BullyAI.GracePeriodEndTime = Time.time + 30f;
+        GameContext.Instance.ToastService.Display("Granny's bless will shield you from bully for 30s.", ToastType.INFO, 5.0f);
+
         _deliveryItemEffectController.Clear();
         DestroyDeliverable(5);
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
