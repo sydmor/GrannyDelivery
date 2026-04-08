@@ -8,6 +8,7 @@ using UnityEngine.AI;
 public class StateContext
 {
     public NavMeshAgent Agent;
+    public GameObject GameObject;
     public Animator Anim;
     public Dictionary<string, object> _data;
 
@@ -16,6 +17,7 @@ public class StateContext
     public StateContext(GameObject agent, Action<string> changeState)
     {
         ChangeState = changeState;
+        GameObject = agent;
         Agent = agent.GetComponent<NavMeshAgent>();
         Anim = agent.GetComponent<Animator>();
         _data = new Dictionary<string, object>();

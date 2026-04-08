@@ -17,6 +17,7 @@ public class GameContext : MonoBehaviour
     public DialogManager DialogManager { get; private set; }
     public ToastService ToastService { get; private set; }
     public CarouselManager CarouselManager { get; private set; }
+    public ParticleService ParticleService { get; private set; }
 
     void Awake()
     {
@@ -67,7 +68,10 @@ public class GameContext : MonoBehaviour
         if (CarouselManager == null)
             Debug.LogError("CarouselManager was not found.  Be sure there is a CarouselManager in GameContext.");
 
-
+        ParticleService = GetComponentInChildren<ParticleService>();
+        if (ParticleService == null)
+            Debug.LogError("ParticleService was not found.  Be sure there is a ParticleService in GameContext.");
+            
         DeliveryHelper = new DeliveryHelper(SpriteManager);
     }
 }

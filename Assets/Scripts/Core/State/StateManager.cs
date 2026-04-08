@@ -4,18 +4,18 @@ using UnityEngine;
 
 public class StateManager
 {
-    private IState _currState;
+    public IState CurrentState { get; private set; }
 
     public void ChangeState(IState targetState, StateContext context)
     {
         //Debug.Log("Changing State from " + _currState?.GetType().Name + " to " + targetState.GetType().Name);
-        _currState?.Exit(context);
-        _currState = targetState;
-        _currState.Enter(context);
+        CurrentState?.Exit(context);
+        CurrentState = targetState;
+        CurrentState.Enter(context);
     }
 
     public void Tick(StateContext context)
     {
-        _currState.Tick(context);
+        CurrentState.Tick(context);
     }
 }

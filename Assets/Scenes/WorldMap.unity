@@ -23126,6 +23126,7 @@ Transform:
   - {fileID: 199110161}
   - {fileID: 2037012545}
   - {fileID: 1450273606}
+  - {fileID: 567327808}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &388355272
@@ -36153,6 +36154,51 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!1 &567327807
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 567327808}
+  - component: {fileID: 567327809}
+  m_Layer: 0
+  m_Name: ParticleService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &567327808
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567327807}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 388355271}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &567327809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567327807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdf11c618cfb94a62bc9c85c5b10c572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _magicPoofPrefab: {fileID: 9157105887711914197, guid: ce41fa7edeece42cbb91cb2258db081e, type: 3}
 --- !u!1 &567355719
 GameObject:
   m_ObjectHideFlags: 0
@@ -62856,6 +62902,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6399b1ab535db463081ca30daf5ef376, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &954754352 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9021399295905279174, guid: c18253d384f7941d5b93ae104d08f6a0, type: 3}
+  m_PrefabInstance: {fileID: 1888892336}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326164993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8092910cf8c94a0bafec5bf147ace46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &956795853
@@ -132795,6 +132852,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1468618444}
+    - target: {fileID: 7033949951334610755, guid: 0d7aaa942c34e4e1088954784b8e408d, type: 3}
+      propertyPath: _playerStamina
+      value: 
+      objectReference: {fileID: 954754352}
     - target: {fileID: 7868478714230533697, guid: 0d7aaa942c34e4e1088954784b8e408d, type: 3}
       propertyPath: m_Name
       value: HUDCanvas

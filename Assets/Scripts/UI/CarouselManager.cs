@@ -18,7 +18,7 @@ public class CarouselManager : MonoBehaviour
 
     void Update()
     {
-        if (_carousel == null) return;
+        if (_carousel == null || !_carousel.isActiveAndEnabled) return;
 
         bool slideLeft = _playerInputUIHandler.Direction == Vector2.left;
         bool slideRight = _playerInputUIHandler.Direction == Vector2.right;
