@@ -106,7 +106,7 @@ public class DeliveryService : MonoBehaviour
 
         //give player 30s grace period from bully after complete a delivery
         BullyAI.GracePeriodEndTime = Time.time + 30f;
-        GameContext.Instance.ToastService.Display("Granny's bless will shield you from bully for 30s.", ToastType.INFO, 5.0f);
+        GameContext.Instance.ToastService.Display("Granny's gratitude will shield you from bully for 30s.", ToastType.INFO, 5.0f);
 
         _deliveryItemEffectController.Clear();
         DestroyDeliverable(5);

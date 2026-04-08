@@ -132943,6 +132943,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 639578142}
     - target: {fileID: 5045092731664707819, guid: 3fc8c4b37e2ce394fbcd2a33ec3f0411, type: 3}
+      propertyPath: patrolSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045092731664707819, guid: 3fc8c4b37e2ce394fbcd2a33ec3f0411, type: 3}
+      propertyPath: WaypointStopRange
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045092731664707819, guid: 3fc8c4b37e2ce394fbcd2a33ec3f0411, type: 3}
       propertyPath: 'waypoints.Array.data[0]'
       value: 
       objectReference: {fileID: 177890943}
