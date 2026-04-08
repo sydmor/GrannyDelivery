@@ -44,6 +44,7 @@ public class BullyAI : MonoBehaviour
     private int currentStolenAmount = 0;
     public float stealDistance = 2.5f;
     private float ignorePlayerTimer = 0f;
+    public static float GracePeriodEndTime = 0f;
 
     private int currWaypoint = -1;
     private NavMeshAgent agent;
@@ -140,8 +141,8 @@ public class BullyAI : MonoBehaviour
 
         agent.speed = patrolSpeed;
 
-        //switch to intercept if player gets into field of view
-        if (fov.canSeePlayer && ignorePlayerTimer <= 0)
+        //switch to intercept if player gets into field of view, not on cooldown, and not in grace period
+        if (fov.canSeePlayer && ignorePlayerTimer <= 0 && Time.time > GracePeriodEndTime)
         {
             currentState = AIState.Intercept;
             waitTimer = 0;
@@ -180,12 +181,15 @@ public class BullyAI : MonoBehaviour
             }
             else
             {
-                PlayerWallet.Instance.LoseMoney(moneyStolen);
-                string toastMsg = "The bully stole $" + moneyStolen + " from you!";
+                //check how much does player has
+                int actualStolen = Mathf.Min(PlayerWallet.Instance.CurrentMoney, moneyStolen);
+
+                PlayerWallet.Instance.LoseMoney(actualStolen);
+                string toastMsg = "The bully stole $" + actualStolen + " from you!";
                 GameContext.Instance.ToastService.Display(toastMsg, ToastType.WARN, 3.0f);
 
                 hasStolenMoney = true;
-                currentStolenAmount += moneyStolen;
+                currentStolenAmount += actualStolen;
             }
 
             currentState = AIState.Flee;

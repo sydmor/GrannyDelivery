@@ -320,9 +320,9 @@ MonoBehaviour:
   player: {fileID: 0}
   exitPoint: {fileID: 0}
   waypointWaitTime: 3
-  patrolSpeed: 1.5
+  patrolSpeed: 1
   catchDist: 3
-  WaypointStopRange: 2
+  WaypointStopRange: 3
   brakeDistance: 5
   moneyStolen: 20
   giveupDistance: 15

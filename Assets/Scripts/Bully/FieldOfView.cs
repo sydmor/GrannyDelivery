@@ -59,29 +59,38 @@ public class FieldOfView:MonoBehaviour
         if (rangeChecks.Length != 0)
         {
             Transform target = rangeChecks[0].transform;
-            Vector3 targetCenter = target.position + Vector3.up * 1f;
-            Vector3 directionToTarget = (targetCenter - origin).normalized;
 
-            //check if target is inside the view angle
-            if (Vector3.Angle(transform.forward, directionToTarget) < angle / 2)
+            if (target.CompareTag("Player"))
             {
-                float distanceToTarget = Vector3.Distance(origin, targetCenter);
+                Vector3 targetCenter = target.position + Vector3.up * 1f;
+                Vector3 directionToTarget = (targetCenter - origin).normalized;
 
-                //raycast to see if obstacle blocks the view
-                if(!Physics.Raycast(origin, directionToTarget, distanceToTarget, obstructionMask))
+                //check if target is inside the view angle
+                if (Vector3.Angle(transform.forward, directionToTarget) < angle / 2)
                 {
-                    canSeePlayer = true;
+                    float distanceToTarget = Vector3.Distance(origin, targetCenter);
+
+                    //raycast to see if obstacle blocks the view
+                    if (!Physics.Raycast(origin, directionToTarget, distanceToTarget, obstructionMask))
+                    {
+                        canSeePlayer = true;
+                    }
+                    else
+                    {
+                        canSeePlayer = false; //view blocked
+                    }
                 }
                 else
                 {
-                    canSeePlayer = false; //view blocked
+                    canSeePlayer = false; //outside view angle
                 }
             }
             else
             {
-                canSeePlayer = false; //outside view angle
+                canSeePlayer = false; //saw sth not tagged as player
             }
-        }else if (canSeePlayer)
+        }
+        else if (canSeePlayer)
         {
             canSeePlayer = false; //player left radius
         }
