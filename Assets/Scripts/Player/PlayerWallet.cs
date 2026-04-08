@@ -321,7 +321,7 @@ public class PlayerWallet : MonoBehaviour
         return true;
     }
 
-    private bool TryAddToHotbar(ShopItem item)
+    public bool TryAddToHotbar(ShopItem item)
     {
         int slotIndex = FindSlotForItem(item);
         if (slotIndex < 0)

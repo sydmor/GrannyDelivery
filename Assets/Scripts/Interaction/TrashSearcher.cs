@@ -7,6 +7,12 @@ public class TrashSearcher : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip trashSound;
 
+    // Player info (wallet/inventory)
+    [Header("Inventory")]
+    [SerializeField] private PlayerWallet playerInventory;
+    [SerializeField] private ShopItem soda;
+    [SerializeField] private ShopItem dynamite;
+
     private bool hasBeenSearched = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,21 +47,25 @@ public class TrashSearcher : MonoBehaviour
         {
             // Give $1
             message = "You found $1!";
+            playerInventory.AddMoney(1);
         }
         else if (roll < 40)
         {
             // Give $2
             message = "You found $2!";
+            playerInventory.AddMoney(2);
         }
         else if (roll < 50)
         {
             // Give soda
             message = "You found 1 Speedy Soda!";
+            playerInventory.TryAddToHotbar(soda);
         }
         else if (roll < 60)
         {
             // Give dynamite
             message = "You found 1 stick of dynamite!";
+            playerInventory.TryAddToHotbar(dynamite);
         }
         else {
             // Nothing happens

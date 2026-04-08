@@ -144,6 +144,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioSource: {fileID: 323108386776359225}
   trashSound: {fileID: 8300000, guid: 2f45b629931f62d4abc13cd18b479de1, type: 3}
+  playerInventory: {fileID: 0}
+  soda: {fileID: 11400000, guid: 8a8a24dca652e86418b570e26aa55f99, type: 2}
+  dynamite: {fileID: 11400000, guid: 660da41e724543dca9600d442a4a2830, type: 2}
 --- !u!82 &323108386776359225
 AudioSource:
   m_ObjectHideFlags: 0
