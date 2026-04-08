@@ -267,6 +267,11 @@ public class PlayerWallet : MonoBehaviour
 
     private bool CanStorePurchasedItem(ShopItem item)
     {
+        if (item.isDog)
+        {
+            return true;
+        }
+
         if (item.addToHotbar)
         {
             return FindSlotForItem(item) >= 0;

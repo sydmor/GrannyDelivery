@@ -122,19 +122,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 85.05967
+      value: -18.29
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.2078507
+      value: -3.18
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -104.76496
+      value: -87.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6576389
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalRotation.x
@@ -142,7 +142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.75333333
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalRotation.z
@@ -154,7 +154,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 97.76
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0c580bd650b01428c95964b7af073655, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -258,16 +258,22 @@ MonoBehaviour:
   - {fileID: 0}
   player: {fileID: 0}
   exitPoint: {fileID: 0}
-  waypointWaitTime: 2
+  waypointWaitTime: 4
   patrolSpeed: 1
   catchDist: 2
   WaypointStopRange: 2
   brakeDistance: 5
   moneyStolen: 10
   giveupDistance: 12
-  chaseSpeed: 3.5
-  fleeSpeed: 5
+  chaseSpeed: 3
+  fleeSpeed: 3
   isSuperBully: 0
+  searchDuration: 5
+  sweepSpeed: 3
+  sweepAngle: 90
+  hasStolenMoney: 0
+  stealDistance: 2.5
+  searchTimer: 0
 --- !u!114 &912731255695116713
 MonoBehaviour:
   m_ObjectHideFlags: 0
