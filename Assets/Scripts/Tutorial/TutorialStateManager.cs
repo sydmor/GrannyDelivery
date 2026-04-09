@@ -3,7 +3,7 @@ using System.Collections.Generic;
 public class TutorialStateManager : StateManager
 {
 
-    private List<ITutorialStep> _tutorialStates = new List<ITutorialStep>
+    private List<ITutorialStep> _tutorialStates = new()
     {
         new MoveToTargetLocationTutorialStep()
     };

@@ -17,8 +17,7 @@ public class TutorialManager : MonoBehaviour
 
     public void HandleEvent(GameEvent gameEvent)
     {
-        Debug.Log("Callback invoked!");
-        var currState = _tutorialStateManager.CurrState;
+        var currState = _tutorialStateManager.CurrentState;
 
         if (currState is ITutorialStep step)
         {
