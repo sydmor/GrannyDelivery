@@ -494,7 +494,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: If you sneak behind the bully who took money from you, you can steal back
-    the money!
+    your money!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c7abf927c1e34678b7672700784c733, type: 2}
   m_sharedMaterial: {fileID: -405575707023534717, guid: 5c7abf927c1e34678b7672700784c733, type: 2}

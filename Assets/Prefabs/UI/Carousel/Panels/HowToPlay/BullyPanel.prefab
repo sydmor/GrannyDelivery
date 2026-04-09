@@ -144,8 +144,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: You can hide behind cars and pedestrians, or simply run away before he
-    spots you.
+  m_text: You can hide behind cars and pedestrians, or simply run away before they
+    spot you.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5c7abf927c1e34678b7672700784c733, type: 2}
   m_sharedMaterial: {fileID: -405575707023534717, guid: 5c7abf927c1e34678b7672700784c733, type: 2}
