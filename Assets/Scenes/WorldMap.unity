@@ -91642,6 +91642,9 @@ MonoBehaviour:
   - {fileID: 6518162213483826018, guid: f7c0b56ed521c488396b4d075d20bb8f, type: 3}
   - {fileID: 740709359661394818, guid: d7b32eb7c2cb74da2969f4bc548c573e, type: 3}
   - {fileID: 661655526922669762, guid: 54b21dbe9f0bf49249f756de73da5802, type: 3}
+  - {fileID: 740709359661394818, guid: 1651221c801eb904e9cee8a1df9ed910, type: 3}
+  - {fileID: 740709359661394818, guid: 2bd9f2af3e399e640b48fbed368a3f40, type: 3}
+  - {fileID: 740709359661394818, guid: 043d66589cd147245a36ebc2ac8a501d, type: 3}
   _panelChangeCooldown: 0.3
   _carousel: {fileID: 42084356}
 --- !u!1001 &1452084782
