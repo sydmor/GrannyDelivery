@@ -149,12 +149,12 @@ public class BullyAI : MonoBehaviour
             BullyMusicManager.Instance.AddBully();
 
             // super bully toast warning
-            if(isSuperBully && !hasWarned)
-            {
-                string warningMsg = "OH NO! It's your big sister! She runs faster and takeS more money! RUN and HIDE!";
-                GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
-                hasWarned = true;
-            }
+            //if(isSuperBully && !hasWarned)
+            //{
+            //    string warningMsg = "OH NO! It's your big sister! She runs faster and takeS more money! RUN and HIDE!";
+            //    GameContext.Instance.ToastService.Display(warningMsg, ToastType.WARN, 5.0f);
+            //    hasWarned = true;
+            //}
           
         }
     }
