@@ -462,6 +462,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6115710606745139523}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1853784015396441398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9043773057693216112}
+  m_Layer: 0
+  m_Name: Skateboard Mount
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9043773057693216112
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853784015396441398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.25, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6115710606745139523}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1868605810197033932
 GameObject:
   m_ObjectHideFlags: 0
@@ -1324,6 +1355,8 @@ GameObject:
   - component: {fileID: 6927201568667078754}
   - component: {fileID: 7200022314772249295}
   - component: {fileID: 2710546637582478169}
+  - component: {fileID: 2021058599851671959}
+  - component: {fileID: 9021399295905279174}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1348,6 +1381,7 @@ Transform:
   - {fileID: 359862589075090976}
   - {fileID: 4087640722063860048}
   - {fileID: 6983899107427396540}
+  - {fileID: 9043773057693216112}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1965511117582957770
@@ -1408,7 +1442,7 @@ Animator:
   m_GameObject: {fileID: 6887286721454646265}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 55143e835ea824ee8a1d602a4cb25105, type: 3}
-  m_Controller: {fileID: 9100000, guid: 214d2b862573f4b21aaf275b20220735, type: 2}
+  m_Controller: {fileID: 9100000, guid: 08851c7816b5c48aa94b636519015b65, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1562,9 +1596,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d14d950cd04b34f409c19d67bb1218f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cameraTransform: {fileID: 0}
-  rootMovementSpeed: 1
+  skateboardPrefab: {fileID: 8268452810887530088, guid: 5d78f8ffffa214793bbb9a5fb6c97c72, type: 3}
+  skateboardMount: {fileID: 9043773057693216112}
+  skatingSound: {fileID: 8300000, guid: 43449ec3f235f47d4a09a2faf1376805, type: 3}
+  rootMovementSpeed: 2.5
   rootRotationSpeed: 10
+  skateboardSpeed: 10
+  rollSpeed: 3
+  rollSound: {fileID: 8300000, guid: b9217ba00851d4ae8a9ddd780d0d8f8c, type: 3}
 --- !u!114 &1622554588532455729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1815,6 +1854,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6399b1ab535db463081ca30daf5ef376, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2021058599851671959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6887286721454646265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d70ac630add14cedb74583a60ee5141, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraTransform: {fileID: 0}
+--- !u!114 &9021399295905279174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6887286721454646265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8092910cf8c94a0bafec5bf147ace46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxStamina: 100
+  regenRate: 40
+  sprintDrainRate: 10
+  rollCost: 20
+  regenDelay: 1.5
 --- !u!1 &6952005747138601442
 GameObject:
   m_ObjectHideFlags: 0

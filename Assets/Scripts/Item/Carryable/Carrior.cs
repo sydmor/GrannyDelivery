@@ -68,7 +68,7 @@ public class Carrior : MonoBehaviour
 
         if (gameObject.CompareTag("Player"))
         {
-            GameContext.Instance.DeliveryService.ApplyDeliveryItemsEffects();
+            // GameContext.Instance.DeliveryService.ApplyDeliveryItemsEffects();
         }
     }
 

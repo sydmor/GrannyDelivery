@@ -9,18 +9,23 @@ using System.Collections;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovementRootMotion : MonoBehaviour
 {
-    [Header("Camera Relative Movement")]
-    [SerializeField] private Transform cameraTransform;
+
+    [Header("Skateboard Settings")]
+    [SerializeField] private GameObject skateboardPrefab;
+    [SerializeField] private Transform skateboardMount;
+    [SerializeField] private AudioClip skatingSound;
+
+    [Header("Speed Settings")]
+    [SerializeField] private float rootMovementSpeed = 1f;
+    [SerializeField] private float rootRotationSpeed = 10f;
+    [SerializeField] private float skateboardSpeed = 5f;
+
+    [Header("Roll Settings")]
+    [SerializeField] private float rollSpeed = 3f;
+    [SerializeField] private AudioClip rollSound;
 
     private Animator _anim;
     private Rigidbody _rb;
-    private PlayerInputMovementHandler _playerInputMovementHandler;
-
-    private Vector2 movementInput;
-    private Vector3 directionInput;
-
-    public float rootMovementSpeed = 1f;
-    public float rootRotationSpeed = 10f;
     private float defaultRootMovementSpeed;
     private float initialRootMovementSpeed;
     private float permanentSpeedMultiplier = 1f;
@@ -29,16 +34,28 @@ public class PlayerMovementRootMotion : MonoBehaviour
     // Variables used for speed boost
     private Coroutine speedBoostCoroutine;
 
+    private StateManager _stateManager = new();
+    private StateContext _stateContext;
+    private NormalPlayerMovementState _normalPlayerMovementState = new();
+    private RollPlayerMovementState _rollPlayerMovementState = new();
+    private SkateboardPlayerMovementState _skateboardPlayerMovementState = new();
+
+    public void StartSkateboarding() => ChangeState("skateboard");
+    public void EndSkateboarding() => ChangeState("normal");
     public float CurrentSpeed => rootMovementSpeed;
     public float BaseSpeed => defaultRootMovementSpeed;
+    public float RotationSpeed => rootRotationSpeed;
+    public float RollSpeed => rollSpeed;
+    public float SkateSpeed => skateboardSpeed;
+
 
     void Awake()
     {
         _anim = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody>();
-        _playerInputMovementHandler = GetComponent<PlayerInputMovementHandler>();
         defaultRootMovementSpeed = rootMovementSpeed;
         initialRootMovementSpeed = rootMovementSpeed;
+        _stateContext = BuildStateContext();
 
         // Camera jitter is common when following a non-interpolated Rigidbody.
         if (_rb.interpolation == RigidbodyInterpolation.None)
@@ -46,76 +63,69 @@ public class PlayerMovementRootMotion : MonoBehaviour
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
         }
 
-        if (cameraTransform == null && Camera.main != null)
-        {
-            cameraTransform = Camera.main.transform;
-        }
+    }
+
+    void Start()
+    {
+        _stateManager.ChangeState(_normalPlayerMovementState, _stateContext);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (_playerInputMovementHandler.enabled)
+        IState state = _stateManager.CurrentState;
+        state.Tick(_stateContext);
+    }
+
+    private StateContext BuildStateContext()
+    {
+        StateContext stateContext = new(this.gameObject, ChangeState);
+        stateContext.SetData("skateboardMountTransform", skateboardMount);
+        stateContext.SetData("skateboardPrefab", skateboardPrefab);
+        stateContext.SetData("skatingSound", skatingSound);
+        stateContext.SetData("rollSound", rollSound);
+        return stateContext;
+    }
+
+    private void ChangeState(string state)
+    {
+        if (string.Equals(state, "roll", System.StringComparison.OrdinalIgnoreCase))
         {
-            movementInput = _playerInputMovementHandler.Movement;
-            directionInput = GetCameraRelativeDirection(movementInput);
+            _stateManager.ChangeState(_rollPlayerMovementState, _stateContext);
+        }
+        else if (string.Equals(state, "normal", System.StringComparison.OrdinalIgnoreCase))
+        {
+            _stateManager.ChangeState(_normalPlayerMovementState, _stateContext);
+        }
+        else if (string.Equals(state, "skateboard", System.StringComparison.OrdinalIgnoreCase))
+        {
+            _stateManager.ChangeState(_skateboardPlayerMovementState, _stateContext);
+        }
+        else
+        {
+            Debug.LogError(state + " does not have a proper state mapping.");
         }
     }
 
     void FixedUpdate()
     {
-        UpdateAnimatorParams();
+        IState state = _stateManager.CurrentState;
+        if (state is IFixedUpdate fixedUpdateState)
+        {
+            fixedUpdateState.FixedUpdate(_stateContext);
+        }
     }
 
-    void UpdateAnimatorParams()
-    {
-        _anim.SetFloat("move_forward", movementInput.magnitude);
-
-        if (directionInput.sqrMagnitude > 0.0001)
-        {
-            Vector3 currPlayerDirection = transform.forward;
-            float angleBetweenCurrAndTargetDirections = Vector3.SignedAngle(currPlayerDirection, directionInput.normalized, Vector3.up);
-            float normalizedTurn = Mathf.Clamp(angleBetweenCurrAndTargetDirections / 180f, -1f, 1f);
-            _anim.SetFloat("turn", normalizedTurn);
-        }
-        else
-        {
-            _anim.SetFloat("turn", 0f);
-        }
-
-    }
 
     void OnAnimatorMove()
     {
-        // Apply root rotation
-        if (directionInput.sqrMagnitude > 0.001)
+        IState state = _stateManager.CurrentState;
+        if (state is IOnAnimatorMove onAnimMoveState)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(directionInput.normalized, Vector3.up);
-            Quaternion newRootRotation = Quaternion.Slerp(_rb.rotation, targetRotation, rootRotationSpeed * Time.deltaTime);
-            _rb.MoveRotation(newRootRotation);
+            onAnimMoveState.OnAnimatorMove(_stateContext);
         }
-
-        // Apply root motion
-        _rb.MovePosition(_rb.position + _anim.deltaPosition * rootMovementSpeed);
     }
 
-    private Vector3 GetCameraRelativeDirection(Vector2 input)
-    {
-        if (input.sqrMagnitude <= 0.0001f)
-        {
-            return Vector3.zero;
-        }
-
-        // Fallback to world-relative movement if camera reference is missing.
-        if (cameraTransform == null)
-        {
-            return new Vector3(input.x, 0f, input.y).normalized;
-        }
-
-        Vector3 camForward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
-        Vector3 camRight = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
-        return (camForward * input.y + camRight * input.x).normalized;
-    }
 
     // Coroutine used for speed boost
     private IEnumerator SpeedBoostRoutine(float multiplier, float duration)

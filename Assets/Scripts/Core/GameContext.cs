@@ -18,6 +18,7 @@ public class GameContext : MonoBehaviour
     public ToastService ToastService { get; private set; }
     public CarouselManager CarouselManager { get; private set; }
     public GameEventBus GameEventBus { get; private set; }
+    public ParticleService ParticleService { get; private set; }
 
     void Awake()
     {
@@ -72,6 +73,10 @@ public class GameContext : MonoBehaviour
         if (CarouselManager == null)
             Debug.LogError("GameEventBus was not found.  Be sure there is a GameEventBus in GameContext.");
 
+        ParticleService = GetComponentInChildren<ParticleService>();
+        if (ParticleService == null)
+            Debug.LogError("ParticleService was not found.  Be sure there is a ParticleService in GameContext.");
+            
         DeliveryHelper = new DeliveryHelper(SpriteManager);
     }
 }

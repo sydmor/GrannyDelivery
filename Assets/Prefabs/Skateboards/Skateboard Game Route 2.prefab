@@ -1,0 +1,745 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5083349057703483129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3431087550941100484}
+  - component: {fileID: 8103084353739205856}
+  m_Layer: 0
+  m_Name: Skateboard Game Route 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3431087550941100484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5083349057703483129}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.707, y: 1.483, z: -97.067}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8588152133953204813}
+  - {fileID: 7273942248023736235}
+  - {fileID: 1895611625212292116}
+  - {fileID: 2463308430761417894}
+  - {fileID: 1905564114707244153}
+  - {fileID: 564303675512586971}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8103084353739205856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5083349057703483129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f2c6972625884867ba6b9983170feeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skateboardCollectable: {fileID: 5772018674482310269}
+  skateRings:
+  - {fileID: 6074897153256663547}
+  - {fileID: 7795629301453707593}
+  - {fileID: 6084682005883085206}
+  - {fileID: 5319878500765927220}
+  - {fileID: 3094805905668913732}
+  timeLimit: 30
+  skateboardGameEndEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: PlayerMovementRootMotion, Assembly-CSharp
+        m_MethodName: EndSkateboarding
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!1001 &559847579146657320
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3431087550941100484}
+    m_Modifications:
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8103084353739205856}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRingEntered
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SkateboardRingGame, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -112.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 59
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_Name
+      value: Skatboard Path Ring
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+--- !u!114 &3094805905668913732 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 559847579146657320}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e5d49c783d1447ab574895188816c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &7273942248023736235 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 559847579146657320}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1674140475765968264
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3431087550941100484}
+    m_Modifications:
+    - target: {fileID: 2046038933415608260, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_Name
+      value: Skateboard Collectable
+      objectReference: {fileID: 0}
+    - target: {fileID: 2905740326364588903, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f35dd6917595f49fa9a666b8a1300251, type: 2}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8103084353739205856}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Begin
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SkateboardRingGame, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: _collectedSkateboardEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 205.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+--- !u!114 &5772018674482310269 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5125634602514391541, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+  m_PrefabInstance: {fileID: 1674140475765968264}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 066bc81e0b65b431880b4a41038de91e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &8588152133953204813 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6923302810954596293, guid: 152cffa9d062d487eaae04589cd9f0e2, type: 3}
+  m_PrefabInstance: {fileID: 1674140475765968264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4690970087183449381
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3431087550941100484}
+    m_Modifications:
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8103084353739205856}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRingEntered
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SkateboardRingGame, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -110.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 151.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_Name
+      value: Skatboard Path Ring (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+--- !u!4 &2463308430761417894 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 4690970087183449381}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7795629301453707593 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 4690970087183449381}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e5d49c783d1447ab574895188816c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &7269388916081238872
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3431087550941100484}
+    m_Modifications:
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8103084353739205856}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRingEntered
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SkateboardRingGame, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_Name
+      value: Skatboard Path Ring (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+--- !u!4 &564303675512586971 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 7269388916081238872}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5319878500765927220 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 7269388916081238872}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e5d49c783d1447ab574895188816c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &8739004114653169146
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3431087550941100484}
+    m_Modifications:
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8103084353739205856}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRingEntered
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SkateboardRingGame, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -112.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 194.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_Name
+      value: Skatboard Path Ring (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+--- !u!4 &1905564114707244153 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 8739004114653169146}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6084682005883085206 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 8739004114653169146}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e5d49c783d1447ab574895188816c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &8752835199868210583
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3431087550941100484}
+    m_Modifications:
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8103084353739205856}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnRingEntered
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SkateboardRingGame, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: _ringEnteredEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 11.979999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -111.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 109.46
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_Name
+      value: Skatboard Path Ring (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8593286201582781995, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+--- !u!4 &1895611625212292116 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7149114247036739971, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 8752835199868210583}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6074897153256663547 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3257808952020903020, guid: aa4f087309be94413aac05d7ef15d9d2, type: 3}
+  m_PrefabInstance: {fileID: 8752835199868210583}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e5d49c783d1447ab574895188816c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

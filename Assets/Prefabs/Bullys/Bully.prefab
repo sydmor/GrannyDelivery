@@ -261,7 +261,7 @@ MonoBehaviour:
   waypointWaitTime: 4
   patrolSpeed: 1
   catchDist: 2
-  WaypointStopRange: 2
+  WaypointStopRange: 3
   brakeDistance: 5
   moneyStolen: 10
   giveupDistance: 12

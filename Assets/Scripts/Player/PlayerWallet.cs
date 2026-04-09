@@ -321,7 +321,7 @@ public class PlayerWallet : MonoBehaviour
         return true;
     }
 
-    private bool TryAddToHotbar(ShopItem item)
+    public bool TryAddToHotbar(ShopItem item)
     {
         int slotIndex = FindSlotForItem(item);
         if (slotIndex < 0)
@@ -395,7 +395,9 @@ public class PlayerWallet : MonoBehaviour
                     return false;
                 }
 
-                playerMovement.ActivateSpeedBoost(item.effectMagnitude, item.effectDurationSeconds);
+                // playerMovement.ActivateSpeedBoost(item.effectMagnitude, item.effectDurationSeconds);
+                PlayerStamina playerStamina = playerMovement.GetComponent<PlayerStamina>();
+                playerStamina.ActivateInfiniteStamina(item.effectDurationSeconds);
                 Debug.Log($"Activating {item.effectDurationSeconds} second speed boost");
                 return true;
             case ShopItemEffectType.PermanentSpeedBoost:
