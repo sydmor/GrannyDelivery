@@ -4,7 +4,7 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
 {
     public void Enter(StateContext context)
     {
-
+        context.SetData("isSprinting", false);
     }
 
     public void Tick(StateContext context)
@@ -35,9 +35,20 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
         {
             PlayerAnimatorUtil.SetSprinting(anim, true);
             playerStamina.DrainSprint(Time.deltaTime);
+            if (!context.GetData<bool>("isSprinting"))
+            {
+                context.SetData("isSprinting", true);
+                GameContext.Instance.GameEventBus.Emit(new PlayerSprintStartedEvent(context.GameObject));
+            }
+
         }
         else
         {
+            if (context.GetData<bool>("isSprinting"))
+            {
+                context.SetData("isSprinting", false);
+                GameContext.Instance.GameEventBus.Emit(new PlayerSprintEndedEvent(context.GameObject));
+            }
             PlayerAnimatorUtil.SetSprinting(anim, false);
         }
         PlayerAnimatorUtil.SetTurn(anim, context.GameObject.transform.forward, targetDirection);

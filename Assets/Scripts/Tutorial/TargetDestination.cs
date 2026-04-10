@@ -7,6 +7,7 @@ public class TargetDestination : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             GameContext.Instance.GameEventBus.Emit(new DestinationReachedEvent(gameObject));
+            gameObject.SetActive(false);
         }
     }
 }

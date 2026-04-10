@@ -13,6 +13,7 @@ public class RollPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
         PlayerAnimatorUtil.SetRoll(anim);
         playerStamina.ConsumeRoll();
         audioSource.PlayOneShot(rollSound);
+        GameContext.Instance.GameEventBus.Emit(new PlayerRollStartedEvent(context.GameObject));
     }
 
     public void Tick(StateContext context)
@@ -52,6 +53,7 @@ public class RollPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
 
     public void Exit(StateContext context)
     {
+        GameContext.Instance.GameEventBus.Emit(new PlayerRollEndedEvent(context.GameObject));
 
     }
 }

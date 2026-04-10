@@ -10,10 +10,10 @@ public class GameEventBus : MonoBehaviour
         public Delegate OriginalCallback;
         public Action<GameEvent> WrappedCallback;
 
-        public Subscription(Action<GameEvent> callback)
+        public Subscription(Delegate callback, Action<GameEvent> wrapped)
         {
             OriginalCallback = callback;
-            WrappedCallback = (GameEvent e) => callback(e);
+            WrappedCallback = wrapped;
         }
     }
 
@@ -22,7 +22,7 @@ public class GameEventBus : MonoBehaviour
     /*
     * Creates a subscription. Stores callback into event list
     */
-    public void Subscribe<T>(Action<GameEvent> callback) where T : GameEvent
+    public void Subscribe<T>(Action<T> callback) where T : GameEvent
     {
         Type type = typeof(T);
 
@@ -39,13 +39,14 @@ public class GameEventBus : MonoBehaviour
             return;
         }
 
-        subscriptions.Add(new Subscription(callback));
+        Action<GameEvent> wrapped = (GameEvent e) => callback((T)e);
+        subscriptions.Add(new Subscription(callback, wrapped));
     }
 
     /*
     * Unsubscribes a subscriber.  Removes callback from event list.
     */
-    public void Unsubscribe<T>(Action<GameEvent> callback) where T : GameEvent
+    public void Unsubscribe<T>(Action<T> callback) where T : GameEvent
     {
         Type type = typeof(T);
 
