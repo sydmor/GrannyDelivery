@@ -2,7 +2,7 @@ using System;
 
 public class RollTutorialStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(PlayerRollEndedEvent);
+    public Type CompletionEventType => typeof(PlayerRollStartedEvent);
 
     public void Enter(StateContext context)
     {

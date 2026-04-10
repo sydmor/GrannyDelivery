@@ -22,6 +22,7 @@ public class DeliveryZone : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
+            GameContext.Instance.GameEventBus.Emit(new PlayerReachedDeliveryDestinationEvent(gameObject));
             IsPlayerInZone = true;
         }
 

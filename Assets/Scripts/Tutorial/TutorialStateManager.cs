@@ -12,6 +12,9 @@ public class TutorialStateManager : StateManager
         new SprintTutorialStep(),
         new RollTutorialStep(),
         new InteractWithMailboxStep(),
+        new PickupPackageTutorialStep(),
+        new TransportDeliverableTutorialStep(),
+        new DropDeliverableInDeliveryZoneStep()
     };
 
     public TutorialStateManager(StateContext context)

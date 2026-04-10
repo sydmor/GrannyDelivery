@@ -31,7 +31,7 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
         Vector3 targetDirection = PlayerCameraController.Instance.GetCameraRelativeDirection(playerInputMovementHandler.Movement);
 
         PlayerAnimatorUtil.SetMoveForward(anim, playerInputMovementHandler.Movement.magnitude);
-        if (playerStamina.CanSprint() && playerInputMovementHandler.IsSprintButtonPressed())
+        if (playerStamina.CanSprint() && playerInputMovementHandler.IsSprintButtonPressed() && playerInputMovementHandler.Movement.magnitude > 0.01)
         {
             PlayerAnimatorUtil.SetSprinting(anim, true);
             playerStamina.DrainSprint(Time.deltaTime);

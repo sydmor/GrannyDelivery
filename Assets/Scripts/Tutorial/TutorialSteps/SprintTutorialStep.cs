@@ -6,7 +6,7 @@ public class SprintTutorialStep : ITutorialStep
 
     public void Enter(StateContext context)
     {
-        string playerInstruction = "You're moving to slow!  Try sprinting.";
+        string playerInstruction = "Try sprinting to move faster.";
         string playerSubinstruction = "Hold LSHIFT while moving to sprint.";
         DisplayTutorialMessageEvent e = new(context.GameObject, playerInstruction, playerSubinstruction);
         GameContext.Instance.GameEventBus.Emit(e);
