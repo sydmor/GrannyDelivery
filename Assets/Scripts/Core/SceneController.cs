@@ -30,7 +30,7 @@ public class SceneController : MonoBehaviour
         }
         else if (_instance != this)
         {
-            Debug.LogError("An instance of SceneController already exists.");
+            Debug.Log("An instance of SceneController already exists.");
             Destroy(gameObject);
         }
     }

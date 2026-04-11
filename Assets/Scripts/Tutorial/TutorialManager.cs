@@ -9,8 +9,8 @@ public class TutorialManager : MonoBehaviour
 
     void Start()
     {
-        GameEventBus.Instance.Subscribe<GameEvent>(HandleEvent);
-        GameEventBus.Instance.Subscribe<SceneLoadedEvent>(OnSceneLoaded);
+        GameEventBus.Instance.Subscribe<SceneFadeInFinishedEvent>(OnSceneFadeInFinished);
+        GameEventBus.Instance.Subscribe<GameEvent>(OnGameEvent);
     }
 
     void Update()
@@ -20,18 +20,21 @@ public class TutorialManager : MonoBehaviour
 
     void OnDestroy()
     {
-        GameEventBus.Instance.Unsubscribe<GameEvent>(HandleEvent);
+        GameEventBus.Instance.Unsubscribe<SceneFadeInFinishedEvent>(OnSceneFadeInFinished);
+        GameEventBus.Instance.Unsubscribe<GameEvent>(OnGameEvent);
     }
 
-    public void OnSceneLoaded(SceneLoadedEvent e)
+    private void OnSceneFadeInFinished(SceneFadeInFinishedEvent e)
     {
         StateContext context = new(gameObject, null);
         _stateContext = context;
         _tutorialStateManager = new(_stateContext);
     }
 
-    public void HandleEvent(GameEvent gameEvent)
+    public void OnGameEvent(GameEvent gameEvent)
     {
+        if (_tutorialStateManager == null) return;
+        
         IState currState = _tutorialStateManager.CurrentState;
 
         if (currState is ITutorialStep step)
