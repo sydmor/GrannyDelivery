@@ -9,7 +9,7 @@ public class InteractWithMailboxStep : ITutorialStep
         string playerInstruction = "Start a delivery";
         string playerSubinstruction = "Walk up to the mailbox and press E";
         DisplayTutorialMessageEvent e = new DisplayTutorialMessageEvent(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)

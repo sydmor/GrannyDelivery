@@ -9,7 +9,7 @@ public class PickupPackageTutorialStep : ITutorialStep
         string playerInstruction = "Pick up the deliverable.";
         string playerSubinstruction = "Approach the deliverable and press E.";
         DisplayTutorialMessageEvent e = new DisplayTutorialMessageEvent(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)

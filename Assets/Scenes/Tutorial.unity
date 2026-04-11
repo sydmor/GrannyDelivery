@@ -5273,50 +5273,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
   m_PrefabInstance: {fileID: 686471025}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &720574833
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 720574834}
-  - component: {fileID: 720574835}
-  m_Layer: 0
-  m_Name: GameEventBus
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &720574834
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 720574833}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1550.8287, y: -840.64435, z: -14.946071}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1701798146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &720574835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 720574833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8245e418291d4a80a7a13cb795f4572, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &722990282
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6635,6 +6591,7 @@ MonoBehaviour:
   - {fileID: 6518162213483826018, guid: f7c0b56ed521c488396b4d075d20bb8f, type: 3}
   - {fileID: 740709359661394818, guid: d7b32eb7c2cb74da2969f4bc548c573e, type: 3}
   - {fileID: 661655526922669762, guid: 54b21dbe9f0bf49249f756de73da5802, type: 3}
+  _diaryCarouselPanelPrefabs: []
   _panelChangeCooldown: 0.3
   _carousel: {fileID: 0}
 --- !u!1 &993124313
@@ -7664,8 +7621,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8336f20fd669b4fd28e49689f073f599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tutorialUI: {fileID: 1941717533}
-  camera: {fileID: 0}
 --- !u!4 &1243626112
 Transform:
   m_ObjectHideFlags: 0
@@ -10353,7 +10308,6 @@ Transform:
   - {fileID: 1909536203}
   - {fileID: 1275983309}
   - {fileID: 989411868}
-  - {fileID: 720574834}
   - {fileID: 373779219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

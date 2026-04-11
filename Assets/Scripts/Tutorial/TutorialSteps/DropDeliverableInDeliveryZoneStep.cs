@@ -9,7 +9,7 @@ public class DropDeliverableInDeliveryZoneStep : ITutorialStep
         string playerInstruction = "Put delivery anywhere in Granny's yard.";
         string playerSubinstruction = "Press E to drop the deliverable.";
         DisplayTutorialMessageEvent e = new DisplayTutorialMessageEvent(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)

@@ -9,7 +9,7 @@ public class SprintTutorialStep : ITutorialStep
         string playerInstruction = "Try sprinting to move faster.";
         string playerSubinstruction = "Hold LSHIFT while moving to sprint.";
         DisplayTutorialMessageEvent e = new(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)

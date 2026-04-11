@@ -5,34 +5,29 @@ public class TutorialManager : MonoBehaviour
 {
 
     private TutorialStateManager _tutorialStateManager;
-
-    [SerializeField] private TutorialInstructionPanel tutorialUI;
-    [SerializeField] private ThirdPersonCamera camera;
-
     private StateContext _stateContext;
-
-
-    void Awake()
-    {
-        StateContext context = new(gameObject, null);
-        _stateContext = context;
-        _tutorialStateManager = new(_stateContext);
-    }
-
 
     void Start()
     {
-        GameContext.Instance.GameEventBus.Subscribe<GameEvent>(HandleEvent);
+        GameEventBus.Instance.Subscribe<GameEvent>(HandleEvent);
+        GameEventBus.Instance.Subscribe<SceneLoadedEvent>(OnSceneLoaded);
     }
 
     void Update()
     {
-        _tutorialStateManager.Tick(_stateContext);
+        _tutorialStateManager?.Tick(_stateContext);
     }
 
     void OnDestroy()
     {
-        GameContext.Instance.GameEventBus.Unsubscribe<GameEvent>(HandleEvent);
+        GameEventBus.Instance.Unsubscribe<GameEvent>(HandleEvent);
+    }
+
+    public void OnSceneLoaded(SceneLoadedEvent e)
+    {
+        StateContext context = new(gameObject, null);
+        _stateContext = context;
+        _tutorialStateManager = new(_stateContext);
     }
 
     public void HandleEvent(GameEvent gameEvent)

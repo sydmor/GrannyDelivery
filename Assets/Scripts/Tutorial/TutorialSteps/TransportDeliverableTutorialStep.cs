@@ -9,7 +9,7 @@ public class TransportDeliverableTutorialStep : ITutorialStep
         string playerInstruction = "Transport Delivery to Granny House.";
         string playerSubinstruction = "Click the Map icon or press M to view map.";
         DisplayTutorialMessageEvent e = new DisplayTutorialMessageEvent(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)

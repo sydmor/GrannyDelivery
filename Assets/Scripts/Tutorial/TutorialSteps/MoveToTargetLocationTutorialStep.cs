@@ -9,12 +9,12 @@ public class MoveToTargetLocationTutorialStep : ITutorialStep
         string playerInstruction = "Move to the highlighted area.";
         string playerSubinstruction = "Move by pressing the WASD keys.";
         DisplayTutorialMessageEvent e = new DisplayTutorialMessageEvent(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)
     {
-        GameContext.Instance.GameEventBus.Emit(new HideTutorialMessageEvent(context.GameObject));
+        GameEventBus.Instance.Emit(new HideTutorialMessageEvent(context.GameObject));
     }
 
     public void Tick(StateContext context)

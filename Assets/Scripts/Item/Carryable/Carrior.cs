@@ -70,7 +70,7 @@ public class Carrior : MonoBehaviour
         {
             GameContext.Instance.DeliveryService.ApplyDeliveryItemsEffects();
         }
-        GameContext.Instance.GameEventBus.Emit(new CarryablePickedUpEvent(gameObject));
+        GameEventBus.Instance.Emit(new CarryablePickedUpEvent(gameObject));
     }
 
     private void OnPickupFailure()

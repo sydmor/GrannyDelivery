@@ -18,14 +18,14 @@ public class TutorialInstructionPanel : MonoBehaviour
 
     void Start()
     {
-        GameContext.Instance.GameEventBus.Subscribe<DisplayTutorialMessageEvent>(OnShowMessage);
-        GameContext.Instance.GameEventBus.Subscribe<HideTutorialMessageEvent>(OnHide);
+        GameEventBus.Instance.Subscribe<DisplayTutorialMessageEvent>(OnShowMessage);
+        GameEventBus.Instance.Subscribe<HideTutorialMessageEvent>(OnHide);
     }
 
     void OnDestroy()
     {
-        GameContext.Instance.GameEventBus.Unsubscribe<DisplayTutorialMessageEvent>(OnShowMessage);
-        GameContext.Instance.GameEventBus.Unsubscribe<HideTutorialMessageEvent>(OnHide);
+        GameEventBus.Instance.Unsubscribe<DisplayTutorialMessageEvent>(OnShowMessage);
+        GameEventBus.Instance.Unsubscribe<HideTutorialMessageEvent>(OnHide);
     }
 
     private void OnShowMessage(DisplayTutorialMessageEvent e)

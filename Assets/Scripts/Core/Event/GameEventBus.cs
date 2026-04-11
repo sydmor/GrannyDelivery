@@ -4,6 +4,37 @@ using UnityEngine;
 
 public class GameEventBus : MonoBehaviour
 {
+    private static GameEventBus _instance;
+
+    // Since the same instance of GameEventBus is required for all scenes, 
+    // I need to programmatically auto create the Instance at Runtime.
+    // This is necessary because any scene can be loaded from the unity editor.
+    public static GameEventBus Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                GameObject obj = new("GameEventBus");
+                _instance = obj.AddComponent<GameEventBus>();
+            }
+            return _instance;
+        }
+    }
+
+    void Awake()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (_instance != this)
+        {
+            Debug.LogError("An instance of GameEventBus already exists.");
+            Destroy(gameObject);
+        }
+    }
 
     class Subscription
     {

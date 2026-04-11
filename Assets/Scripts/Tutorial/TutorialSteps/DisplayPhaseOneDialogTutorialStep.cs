@@ -6,7 +6,7 @@ public class DisplayPhaseOneDialogTutorialStep : ITutorialStep
 
     public void Enter(StateContext context)
     {
-        void EmitPhaseOnePromptClose() => GameContext.Instance.GameEventBus.Emit(new BeginTutorialPhaseOneEvent(context.GameObject));
+        void EmitPhaseOnePromptClose() => GameEventBus.Instance.Emit(new BeginTutorialPhaseOneEvent(context.GameObject));
 
         UIButton button = new("Start", EmitPhaseOnePromptClose);
         string title = "Training - Phase 1";

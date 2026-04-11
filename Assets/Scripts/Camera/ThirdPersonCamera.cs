@@ -198,7 +198,7 @@ public class ThirdPersonCamera : MonoBehaviour
         {
             Debug.Log("[Camera] Started rotating");
 
-            GameContext.Instance.GameEventBus.Emit(
+            GameEventBus.Instance.Emit(
                 new CameraRotationStartedEvent(gameObject)
             );
         }
@@ -206,7 +206,7 @@ public class ThirdPersonCamera : MonoBehaviour
         {
             Debug.Log("[Camera] Stopped rotating");
 
-            GameContext.Instance.GameEventBus.Emit(
+            GameEventBus.Instance.Emit(
                 new CameraRotationFinishedEvent(gameObject)
             );
         }

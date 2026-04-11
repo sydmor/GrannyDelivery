@@ -7,7 +7,7 @@ public class Boundary : MonoBehaviour
 
     private void Start()
     {
-        GameContext.Instance.GameEventBus.Subscribe<ClearBoundaryEvent>(Remove);
+        GameEventBus.Instance.Subscribe<ClearBoundaryEvent>(Remove);
     }
 
     private void Remove(ClearBoundaryEvent e)

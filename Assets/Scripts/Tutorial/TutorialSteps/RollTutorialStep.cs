@@ -9,13 +9,13 @@ public class RollTutorialStep : ITutorialStep
         string playerInstruction = "Try rolling around.";
         string playerSubinstruction = "Press SPACE to roll.";
         DisplayTutorialMessageEvent e = new(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)
     {
         ClearBoundaryEvent e = new(context.GameObject, "zone1Boundary");
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
 
 
     }

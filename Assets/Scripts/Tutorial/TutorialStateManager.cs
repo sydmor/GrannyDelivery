@@ -6,6 +6,7 @@ public class TutorialStateManager : StateManager
 
     private List<ITutorialStep> _tutorialStates = new()
     {
+        // new DisplayDiaryTutorialStep(),
         new DisplayPhaseOneDialogTutorialStep(),
         new MoveToTargetLocationTutorialStep(),
         new RotateCameraTutorialStep(),

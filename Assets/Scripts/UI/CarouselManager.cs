@@ -9,6 +9,7 @@ public class CarouselManager : MonoBehaviour
 
     [SerializeField] private PlayerInputUIHandler _playerInputUIHandler;
     [SerializeField] private GameObject[] _howToPlayCarouselPanelPrefabs;
+    [SerializeField] private GameObject[] _diaryCarouselPanelPrefabs;
     [SerializeField] private float _panelChangeCooldown = 0.3f;
 
     [SerializeField] private Carousel _carousel;
@@ -51,14 +52,19 @@ public class CarouselManager : MonoBehaviour
     }
 
     public void DisplayHowToPlayCarousel() => Display(_howToPlayCarouselPanelPrefabs);
-
-    private void Display(GameObject[] carouselPanelPrefabs)
+    public void DisplayIntroDiaryCarousel(CarouselConfig config) => Display(_diaryCarouselPanelPrefabs, config);
+    private void Display(GameObject[] carouselPanelPrefabs, CarouselConfig config = null)
     {
+        if (config == null)
+        {
+            config = new();
+        }
+
         // Ensures that input values are reset before display
         _playerInputUIHandler.Reset();
-        _carousel.Build(carouselPanelPrefabs, Close);
+        _carousel.Build(carouselPanelPrefabs, Close, config);
         _carousel.gameObject.SetActive(true);
-        Time.timeScale = 0f;
+        Time.timeScale = config.FreezeTime ? 0f : 1f;
         GameContext.Instance?.PlayerInputManager.EnterUIMode();
     }
 

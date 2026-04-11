@@ -9,7 +9,7 @@ public class RotateCameraTutorialStep : ITutorialStep
         string playerInstruction = "Take a look around.";
         string playerSubinstruction = "Move the camera by holding the right mouse button and dragging the mouse around.";
         DisplayTutorialMessageEvent e = new(context.GameObject, playerInstruction, playerSubinstruction);
-        GameContext.Instance.GameEventBus.Emit(e);
+        GameEventBus.Instance.Emit(e);
     }
 
     public void Exit(StateContext context)

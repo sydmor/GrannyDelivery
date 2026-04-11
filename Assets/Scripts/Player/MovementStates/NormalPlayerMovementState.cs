@@ -38,7 +38,7 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
             if (!context.GetData<bool>("isSprinting"))
             {
                 context.SetData("isSprinting", true);
-                GameContext.Instance.GameEventBus.Emit(new PlayerSprintStartedEvent(context.GameObject));
+                GameEventBus.Instance.Emit(new PlayerSprintStartedEvent(context.GameObject));
             }
 
         }
@@ -47,7 +47,7 @@ public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
             if (context.GetData<bool>("isSprinting"))
             {
                 context.SetData("isSprinting", false);
-                GameContext.Instance.GameEventBus.Emit(new PlayerSprintEndedEvent(context.GameObject));
+                GameEventBus.Instance.Emit(new PlayerSprintEndedEvent(context.GameObject));
             }
             PlayerAnimatorUtil.SetSprinting(anim, false);
         }
