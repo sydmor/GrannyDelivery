@@ -40277,7 +40277,7 @@ PrefabInstance:
       objectReference: {fileID: 2070910083749384932, guid: 72ed2103e0fe7491899c7fd3fbb751fb, type: 3}
     - target: {fileID: 7240982404649968156, guid: 7980a69556d954cc38767be4d96a5e77, type: 3}
       propertyPath: spawnAmount
-      value: 500
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 7240982404649968156, guid: 7980a69556d954cc38767be4d96a5e77, type: 3}
       propertyPath: spawnRadius
@@ -46311,6 +46311,10 @@ PrefabInstance:
     - target: {fileID: 1286485062654053336, guid: a8020603afe244087875996e24ce9fa7, type: 3}
       propertyPath: m_Name
       value: MapDialog
+      objectReference: {fileID: 0}
+    - target: {fileID: 1286485062654053336, guid: a8020603afe244087875996e24ce9fa7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1893709199465243437, guid: a8020603afe244087875996e24ce9fa7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
