@@ -46,6 +46,12 @@ public class DeliveryService : MonoBehaviour
     {
         //RefreshDeliveryOptions();
         _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
+
+        if (ThirdPersonCamera.Instance != null && _deliverable != null)
+        {
+            ThirdPersonCamera.Instance.FocusOnPoint(_deliverable.transform.position, 3f);
+        }
+
         RefreshDeliveryOptions(); // moved so deliveries refresh after spawn of item
 
         void startStopwatch()

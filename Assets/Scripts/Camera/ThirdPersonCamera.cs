@@ -5,6 +5,7 @@
 // vertical smoothing so it doesn't bob up and down with every step,
 // and tighter smoothing while orbiting so it doesn't feel laggy when rotating
 
+using System.Collections;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -61,8 +62,11 @@ public class ThirdPersonCamera : MonoBehaviour
     bool isRotating;
     bool hasInitializedTargetY;
 
+    public static ThirdPersonCamera Instance { get; private set;}
+
     void Awake()
     {
+        Instance = this;
         targetYaw = yawDegrees;
         targetPitch = pitchDegrees;
         targetDistance = Mathf.Clamp(distance, minDistance, maxDistance);
@@ -167,7 +171,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void UpdateCameraInput()
     {
-        if (IsSuspended())
+        if (IsSuspended() || _focusOverride.HasValue)
         {
             isRotating = false;
             return;
@@ -229,6 +233,9 @@ public class ThirdPersonCamera : MonoBehaviour
 
     Vector3 GetTargetPoint()
     {
+        if (_focusOverride.HasValue)
+            return _focusOverride.Value + Vector3.up * targetLookHeightOffset;
+
         if (followPoint != null)
         {
             return followPoint.position;
@@ -285,5 +292,19 @@ public class ThirdPersonCamera : MonoBehaviour
     static bool IsFinite(Vector3 value)
     {
         return IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);
+    }
+
+    private Vector3? _focusOverride = null;
+
+    public void FocusOnPoint(Vector3 worldPos, float duration)
+    {
+        StartCoroutine(FocusCoroutine(worldPos, duration));
+    }
+
+    private IEnumerator FocusCoroutine(Vector3 worldPos, float duration)
+    {
+        _focusOverride = worldPos;
+        yield return new WaitForSeconds(duration);
+        _focusOverride = null;
     }
 }
