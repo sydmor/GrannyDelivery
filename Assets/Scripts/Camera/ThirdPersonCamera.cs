@@ -50,6 +50,11 @@ public class ThirdPersonCamera : MonoBehaviour
     public float collisionRadius = 0.35f;
     public LayerMask collisionLayers = ~0;
 
+    [Header("Delivery Spawn Focus")]
+    public float focusLerpInDuration = 0.8f; // to delivery
+    public float focusHoldDuration = 2f; // on delivery
+    public float focusLerpOutDuration = 0.8f; // back to player
+
     Vector3 posVel;
     float targetYVel;
     float smoothedTargetY;
@@ -171,7 +176,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void UpdateCameraInput()
     {
-        if (IsSuspended() || _focusOverride.HasValue)
+        if (IsSuspended() || _isFocusing)
         {
             isRotating = false;
             return;
@@ -233,15 +238,17 @@ public class ThirdPersonCamera : MonoBehaviour
 
     Vector3 GetTargetPoint()
     {
-        if (_focusOverride.HasValue)
-            return _focusOverride.Value + Vector3.up * targetLookHeightOffset;
+        Vector3 playerPoint = followPoint != null
+            ? followPoint.position
+            : target.position + Vector3.up * targetLookHeightOffset;
 
-        if (followPoint != null)
+        if (_isFocusing)
         {
-            return followPoint.position;
+            Vector3 deliveryPoint = _focusTarget + Vector3.up * targetLookHeightOffset;
+            return Vector3.Lerp(playerPoint, deliveryPoint, _focusBlend);
         }
 
-        return target.position + Vector3.up * targetLookHeightOffset;
+        return playerPoint;
     }
 
     // pause support, stops camera from moving when game is frozen
@@ -294,17 +301,45 @@ public class ThirdPersonCamera : MonoBehaviour
         return IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);
     }
 
-    private Vector3? _focusOverride = null;
+    //private Vector3? _focusOverride = null;
+    private Vector3 _focusTarget;
+    private float _focusBlend = 0f;
+    private bool _isFocusing = false;
 
-    public void FocusOnPoint(Vector3 worldPos, float duration)
+    public void FocusOnPoint(Vector3 worldPos, System.Action onComplete = null)
     {
-        StartCoroutine(FocusCoroutine(worldPos, duration));
+        StartCoroutine(FocusCoroutine(worldPos, onComplete));
     }
 
-    private IEnumerator FocusCoroutine(Vector3 worldPos, float duration)
+    private IEnumerator FocusCoroutine(Vector3 worldPos, System.Action onComplete)
     {
-        _focusOverride = worldPos;
-        yield return new WaitForSeconds(duration);
-        _focusOverride = null;
+        _focusTarget = worldPos;
+        _isFocusing = true;
+
+        // player to delivery item
+        float t = 0f;
+        while (t < focusLerpInDuration)
+        {
+            t += Time.deltaTime;
+            _focusBlend = Mathf.SmoothStep(0f, 1f, t / focusLerpInDuration);
+            yield return null;
+        }
+        _focusBlend = 1f;
+
+        // hold on delivery item
+        yield return new WaitForSeconds(focusHoldDuration);
+
+        // back to player
+        t = 0f;
+        while (t < focusLerpOutDuration)
+        {
+            t += Time.deltaTime;
+            _focusBlend = Mathf.SmoothStep(1f, 0f, t / focusLerpOutDuration);
+            yield return null;
+        }
+        _focusBlend = 0f;
+        _isFocusing = false;
+
+        onComplete?.Invoke();
     }
 }

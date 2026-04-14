@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class TimerModel
@@ -12,6 +13,10 @@ public class TimerModel
     public float RemainingTime;
     public Action OnCompleted;
     private bool _onCompletedInvoked = false;
+    private bool _isPaused = false;
+    
+    public void Pause() { _isPaused = true; }
+    public void Resume() { _isPaused = false; }
 
     public TimerModel(string id, float duration)
     {
@@ -41,6 +46,7 @@ public class TimerModel
     public void Update(float deltaTime)
     {
         if (IsRunning) return;
+        if (_isPaused) return;
 
         RemainingTime -= deltaTime;
 
@@ -159,4 +165,20 @@ public class TimerService : MonoBehaviour
             timerModel.OnCompleted = onCompleted;
         }
     }
+
+    public void StartPausedTimer(string timerId, float duration, Action onCompleted)
+    {
+        TimerModel timerModel = new(timerId, duration, onCompleted);
+        timerModel.Pause();
+        _timers[timerId] = timerModel;
+    }
+
+    public void ResumeTimer(string timerId)
+    {
+        if (_timers.ContainsKey(timerId))
+        {
+            _timers[timerId].Resume();
+        }
+    }
+
 }
