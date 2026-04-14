@@ -46,20 +46,33 @@ public class DeliveryService : MonoBehaviour
     {
         //RefreshDeliveryOptions();
         _deliverable = _deliveryItemSpawner.Spawn(delivery.ItemType);
-        RefreshDeliveryOptions(); // moved so deliveries refresh after spawn of item
+        RefreshDeliveryOptions();
+
+        _currentSession.Start(delivery);
+        _deliveryItemEffectController = new DeliveryItemEffectController(_player, delivery);
+        foreach (IDeliveryItemEffect effect in delivery.DeliveryItemEffects)
+        {
+            _deliveryItemEffectController.AddDeliveryEffect(effect);
+        }
 
         void startStopwatch()
         {
             GameContext.Instance.StopwatchService.StartStopwatch(StopwatchKeys.DELIVERY);
         }
+        GameContext.Instance.TimerService.StartPausedTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit, startStopwatch);
 
-        GameContext.Instance.TimerService.StartTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit, startStopwatch);
-        _currentSession.Start(delivery);
-
-        _deliveryItemEffectController = new DeliveryItemEffectController(_player, delivery);
-        foreach (IDeliveryItemEffect effect in delivery.DeliveryItemEffects)
+        void startTimer()
         {
-            _deliveryItemEffectController.AddDeliveryEffect(effect);
+            GameContext.Instance.TimerService.ResumeTimer(TimerKeys.DELIVERY);
+        }
+
+        if (ThirdPersonCamera.Instance != null && _deliverable != null)
+        {
+            ThirdPersonCamera.Instance.FocusOnPoint(_deliverable.transform.position, startTimer);
+        }
+        else
+        {
+            startTimer();
         }
     }
 
