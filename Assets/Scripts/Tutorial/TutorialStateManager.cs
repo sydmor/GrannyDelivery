@@ -19,8 +19,8 @@ public class TutorialStateManager : StateManager
         new RummageTrashTutorialStep(),
         new PurchaseSodaTutorialStep(),
         new UseSodaTutorialStep(),
-        new DisplayPhaseThreeDialogTutorialStep(),
         new MoveToTargetLocationTutorialStep(false),
+        new DisplayPhaseThreeDialogTutorialStep(),
     };
 
     public TutorialStateManager(StateContext context)

@@ -91,6 +91,6 @@ public class TrashSearcher : MonoBehaviour
         }
         GameEventBus.Instance.Emit(new TrashRummagedEvent(gameObject));
         hasBeenSearched = true;
-        GameContext.Instance.ToastService.Display(message, ToastType.INFO, 2.0f);
+        GameContext.Instance.ToastService.Display(message, ToastType.INFO, 2.0f, true);
     }
 }
