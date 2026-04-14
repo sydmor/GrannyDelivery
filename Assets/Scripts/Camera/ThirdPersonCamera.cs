@@ -5,6 +5,7 @@
 // vertical smoothing so it doesn't bob up and down with every step,
 // and tighter smoothing while orbiting so it doesn't feel laggy when rotating
 
+using System.Collections;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -49,6 +50,11 @@ public class ThirdPersonCamera : MonoBehaviour
     public float collisionRadius = 0.35f;
     public LayerMask collisionLayers = ~0;
 
+    [Header("Delivery Spawn Focus")]
+    public float focusLerpInDuration = 0.8f; // to delivery
+    public float focusHoldDuration = 2f; // on delivery
+    public float focusLerpOutDuration = 0.8f; // back to player
+
     Vector3 posVel;
     float targetYVel;
     float smoothedTargetY;
@@ -61,8 +67,11 @@ public class ThirdPersonCamera : MonoBehaviour
     bool isRotating;
     bool hasInitializedTargetY;
 
+    public static ThirdPersonCamera Instance { get; private set;}
+
     void Awake()
     {
+        Instance = this;
         targetYaw = yawDegrees;
         targetPitch = pitchDegrees;
         targetDistance = Mathf.Clamp(distance, minDistance, maxDistance);
@@ -167,7 +176,7 @@ public class ThirdPersonCamera : MonoBehaviour
 
     void UpdateCameraInput()
     {
-        if (IsSuspended())
+        if (IsSuspended() || _isFocusing)
         {
             isRotating = false;
             return;
@@ -248,12 +257,17 @@ public class ThirdPersonCamera : MonoBehaviour
 
     Vector3 GetTargetPoint()
     {
-        if (followPoint != null)
+        Vector3 playerPoint = followPoint != null
+            ? followPoint.position
+            : target.position + Vector3.up * targetLookHeightOffset;
+
+        if (_isFocusing)
         {
-            return followPoint.position;
+            Vector3 deliveryPoint = _focusTarget + Vector3.up * targetLookHeightOffset;
+            return Vector3.Lerp(playerPoint, deliveryPoint, _focusBlend);
         }
 
-        return target.position + Vector3.up * targetLookHeightOffset;
+        return playerPoint;
     }
 
     // pause support, stops camera from moving when game is frozen
@@ -304,5 +318,47 @@ public class ThirdPersonCamera : MonoBehaviour
     static bool IsFinite(Vector3 value)
     {
         return IsFinite(value.x) && IsFinite(value.y) && IsFinite(value.z);
+    }
+
+    //private Vector3? _focusOverride = null;
+    private Vector3 _focusTarget;
+    private float _focusBlend = 0f;
+    private bool _isFocusing = false;
+
+    public void FocusOnPoint(Vector3 worldPos, System.Action onComplete = null)
+    {
+        StartCoroutine(FocusCoroutine(worldPos, onComplete));
+    }
+
+    private IEnumerator FocusCoroutine(Vector3 worldPos, System.Action onComplete)
+    {
+        _focusTarget = worldPos;
+        _isFocusing = true;
+
+        // player to delivery item
+        float t = 0f;
+        while (t < focusLerpInDuration)
+        {
+            t += Time.deltaTime;
+            _focusBlend = Mathf.SmoothStep(0f, 1f, t / focusLerpInDuration);
+            yield return null;
+        }
+        _focusBlend = 1f;
+
+        // hold on delivery item
+        yield return new WaitForSeconds(focusHoldDuration);
+
+        // back to player
+        t = 0f;
+        while (t < focusLerpOutDuration)
+        {
+            t += Time.deltaTime;
+            _focusBlend = Mathf.SmoothStep(1f, 0f, t / focusLerpOutDuration);
+            yield return null;
+        }
+        _focusBlend = 0f;
+        _isFocusing = false;
+
+        onComplete?.Invoke();
     }
 }
