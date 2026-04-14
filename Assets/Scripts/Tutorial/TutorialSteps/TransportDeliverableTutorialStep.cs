@@ -2,7 +2,10 @@ using System;
 
 public class TransportDeliverableTutorialStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(PlayerReachedDeliveryDestinationEvent);
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is PlayerReachedDeliveryDestinationEvent;
+    }
 
     public void Enter(StateContext context)
     {

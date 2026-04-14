@@ -147,7 +147,7 @@ public class PlayerWallet : MonoBehaviour
         {
             purchaseCounts[item] = (purchaseCounts.TryGetValue(item, out int c) ? c : 0) + 1;
         }
-
+        GameEventBus.Instance.Emit(new ItemPurchasedEvent(gameObject, item));
         return true;
     }
 
@@ -201,6 +201,7 @@ public class PlayerWallet : MonoBehaviour
         }
 
         NotifyInventoryChanged();
+        GameEventBus.Instance.Emit(new ItemUsedEvent(gameObject, item));
         return true;
     }
 

@@ -34,14 +34,14 @@ public class TutorialManager : MonoBehaviour
     public void OnGameEvent(GameEvent gameEvent)
     {
         if (_tutorialStateManager == null) return;
-        
+
         IState currState = _tutorialStateManager.CurrentState;
 
         if (currState is ITutorialStep step)
         {
-            if (step.CompletionEventType.IsAssignableFrom(gameEvent.GetType()))
+            if (step.CanAdvance(gameEvent))
             {
-                _tutorialStateManager.Next();
+                _tutorialStateManager.Advance();
             }
         }
     }

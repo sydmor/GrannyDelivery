@@ -1,6 +1,4 @@
-using System;
-
 public interface ITutorialStep : IState
 {
-    public Type CompletionEventType { get; }
+    public bool CanAdvance(GameEvent e);
 }

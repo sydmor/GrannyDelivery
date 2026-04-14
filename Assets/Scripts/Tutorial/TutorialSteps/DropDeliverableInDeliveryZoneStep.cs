@@ -2,7 +2,17 @@ using System;
 
 public class DropDeliverableInDeliveryZoneStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(DeliveryCompletedEvent);
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is DeliveryCompletedEvent;
+        // if (e is DialogClosedEvent dialogClosedEvent)
+        // {
+        //     return dialogClosedEvent.DialogName.Equals("DeliveryCompletedDialog", StringComparison.OrdinalIgnoreCase);
+        // }
+
+
+        // return false;
+    }
 
     public void Enter(StateContext context)
     {

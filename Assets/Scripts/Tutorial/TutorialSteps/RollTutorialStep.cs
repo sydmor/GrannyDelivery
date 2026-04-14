@@ -2,7 +2,10 @@ using System;
 
 public class RollTutorialStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(PlayerRollStartedEvent);
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is PlayerRollStartedEvent;
+    }
 
     public void Enter(StateContext context)
     {

@@ -2,7 +2,11 @@ using System;
 
 public class SprintTutorialStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(PlayerSprintStartedEvent);
+
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is PlayerSprintStartedEvent;
+    }
 
     public void Enter(StateContext context)
     {

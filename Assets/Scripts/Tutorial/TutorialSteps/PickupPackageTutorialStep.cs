@@ -2,7 +2,10 @@ using System;
 
 public class PickupPackageTutorialStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(CarryablePickedUpEvent);
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is CarryablePickedUpEvent;
+    }
 
     public void Enter(StateContext context)
     {

@@ -2,7 +2,10 @@ using System;
 
 public class RotateCameraTutorialStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(CameraRotationFinishedEvent);
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is CameraRotationFinishedEvent;
+    }
 
     public void Enter(StateContext context)
     {

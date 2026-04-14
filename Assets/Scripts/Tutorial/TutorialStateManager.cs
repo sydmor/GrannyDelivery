@@ -6,7 +6,6 @@ public class TutorialStateManager : StateManager
 
     private List<ITutorialStep> _tutorialStates = new()
     {
-        // new DisplayDiaryTutorialStep(),
         new DisplayPhaseOneDialogTutorialStep(),
         new MoveToTargetLocationTutorialStep(),
         new RotateCameraTutorialStep(),
@@ -15,26 +14,34 @@ public class TutorialStateManager : StateManager
         new InteractWithMailboxStep(),
         new PickupPackageTutorialStep(),
         new TransportDeliverableTutorialStep(),
-        new DropDeliverableInDeliveryZoneStep()
+        new DropDeliverableInDeliveryZoneStep(),
+        new DisplayPhaseTwoDialogTutorialStep(),
+        new RummageTrashTutorialStep(),
+        new PurchaseSodaTutorialStep(),
+        new UseSodaTutorialStep(),
+        new DisplayPhaseThreeDialogTutorialStep(),
+        new MoveToTargetLocationTutorialStep(false),
     };
 
     public TutorialStateManager(StateContext context)
     {
-        context.SetData<Action>("Next", Next);
+        context.SetData<Action>("Next", Advance);
         _context = context;
-        Next();
+        Advance();
     }
 
     private int currIndex = -1;
     private StateContext _context;
 
-    public void Next()
+    public void Advance()
     {
         currIndex += 1;
         if (currIndex < _tutorialStates.Count)
         {
             UnityEngine.Debug.Log("Transitioning to next tutorial step: " + _tutorialStates[currIndex].GetType().Name);
             ChangeState(_tutorialStates[currIndex], _context);
+            if (currIndex > 0)
+                GameEventBus.Instance.Emit(new TutorialStepCompletedEvent(_context.GameObject, _tutorialStates[currIndex - 1]));
         }
     }
 }

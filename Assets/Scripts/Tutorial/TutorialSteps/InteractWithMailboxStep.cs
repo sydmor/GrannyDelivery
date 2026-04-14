@@ -2,7 +2,10 @@ using System;
 
 public class InteractWithMailboxStep : ITutorialStep
 {
-    public Type CompletionEventType => typeof(DeliveryStartedEvent);
+    public bool CanAdvance(GameEvent e)
+    {
+        return e is DeliveryStartedEvent;
+    }
 
     public void Enter(StateContext context)
     {
