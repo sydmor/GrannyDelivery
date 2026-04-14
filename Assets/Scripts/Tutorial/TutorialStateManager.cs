@@ -13,6 +13,7 @@ public class TutorialStateManager : StateManager
         new RollTutorialStep(),
         new InteractWithMailboxStep(),
         new PickupPackageTutorialStep(),
+        new OpenMapTutorialStep(),
         new TransportDeliverableTutorialStep(),
         new DropDeliverableInDeliveryZoneStep(),
         new DisplayPhaseTwoDialogTutorialStep(),

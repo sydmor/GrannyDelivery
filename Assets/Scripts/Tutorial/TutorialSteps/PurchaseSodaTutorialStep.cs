@@ -18,6 +18,8 @@ public class PurchaseSodaTutorialStep : ITutorialStep
         string playerSubinstruction = "Approach the vending machine and press 'E'.";
         DisplayTutorialMessageEvent e = new(context.GameObject, playerInstruction, playerSubinstruction);
         GameEventBus.Instance.Emit(e);
+
+        ThirdPersonCamera.Instance.FocusOnPoint(new UnityEngine.Vector3(-33.87f, 0, -24.4f));
     }
 
     public void Exit(StateContext context)

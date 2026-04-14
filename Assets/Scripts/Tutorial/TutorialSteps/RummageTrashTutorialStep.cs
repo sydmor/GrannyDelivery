@@ -13,6 +13,8 @@ public class RummageTrashTutorialStep : ITutorialStep
         string playerSubinstruction = "Approach the dumpster and press 'E'.";
         DisplayTutorialMessageEvent e = new(context.GameObject, playerInstruction, playerSubinstruction);
         GameEventBus.Instance.Emit(e);
+
+        ThirdPersonCamera.Instance.FocusOnPoint(new UnityEngine.Vector3(-27.03f, 0, -24.11f));
     }
 
     public void Exit(StateContext context)

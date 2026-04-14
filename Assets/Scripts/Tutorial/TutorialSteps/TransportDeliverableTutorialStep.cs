@@ -9,8 +9,8 @@ public class TransportDeliverableTutorialStep : ITutorialStep
 
     public void Enter(StateContext context)
     {
-        string playerInstruction = "Transport Delivery to Granny House.";
-        string playerSubinstruction = "Click the Map icon or press M to view map.";
+        string playerInstruction = "Transport Delivery to Granny's house.";
+        string playerSubinstruction = "Hold LSHIFT to sprint.";
         DisplayTutorialMessageEvent e = new DisplayTutorialMessageEvent(context.GameObject, playerInstruction, playerSubinstruction);
         GameEventBus.Instance.Emit(e);
     }
