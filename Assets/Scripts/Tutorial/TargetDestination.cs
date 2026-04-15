@@ -35,4 +35,9 @@ public class TargetDestination : MonoBehaviour
             if (_disableUponTriggerEnter) gameObject.SetActive(false);
         }
     }
+
+    void OnDestroy()
+    {
+        GameEventBus.Instance.Unsubscribe<TutorialStepCompletedEvent>(OnTutorialStepCompleted);
+    }
 }
