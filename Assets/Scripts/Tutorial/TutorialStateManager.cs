@@ -20,13 +20,17 @@ public class TutorialStateManager : StateManager
         new RummageTrashTutorialStep(),
         new PurchaseSodaTutorialStep(),
         new UseSodaTutorialStep(),
-        new MoveToTargetLocationTutorialStep(false),
+        new MoveToTargetLocationTutorialStep(),
         new DisplayPhaseThreeDialogTutorialStep(),
+        new DisplayBullyTutorialCarouselTutorialStep(),
+        new EnterGateTutorialStep(),
+        new ConfirmLeaveTutorialStep()
     };
 
     public TutorialStateManager(StateContext context)
     {
         context.SetData<Action>("Next", Advance);
+        context.SetData<Action>("Back", Back);
         _context = context;
         Advance();
     }
@@ -43,6 +47,16 @@ public class TutorialStateManager : StateManager
             ChangeState(_tutorialStates[currIndex], _context);
             if (currIndex > 0)
                 GameEventBus.Instance.Emit(new TutorialStepCompletedEvent(_context.GameObject, _tutorialStates[currIndex - 1]));
+        }
+    }
+
+    public void Back()
+    {
+        currIndex -= 1;
+        if (currIndex >= 0)
+        {
+            UnityEngine.Debug.Log("Transitioning back one tutorial step: " + _tutorialStates[currIndex].GetType().Name);
+            ChangeState(_tutorialStates[currIndex], _context);
         }
     }
 }

@@ -4,6 +4,7 @@ public class TargetDestination : MonoBehaviour
 {
 
     [SerializeField] private string _enableOnTutorialStep = "";
+    [SerializeField] private bool _disableUponTriggerEnter = true;
 
     void Start()
     {
@@ -31,7 +32,7 @@ public class TargetDestination : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             GameEventBus.Instance.Emit(new DestinationReachedEvent(gameObject));
-            gameObject.SetActive(false);
+            if (_disableUponTriggerEnter) gameObject.SetActive(false);
         }
     }
 }

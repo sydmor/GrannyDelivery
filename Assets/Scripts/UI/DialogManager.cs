@@ -71,14 +71,14 @@ public class DialogManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    public void CloseDialog()
+    public void CloseDialog(string data = "")
     {
         if (CurrentDialog != null)
         {
             CurrentDialog.Reset();
             Time.timeScale = 1f;
             GameContext.Instance.PlayerInputManager.EnterPlayMode();
-            GameEventBus.Instance.Emit(new DialogClosedEvent(gameObject, CurrentDialog.GetType().Name));
+            GameEventBus.Instance.Emit(new DialogClosedEvent(gameObject, CurrentDialog.GetType().Name, data));
             CurrentDialog = null;
         }
     }
