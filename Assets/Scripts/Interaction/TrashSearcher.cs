@@ -62,14 +62,14 @@ public class TrashSearcher : MonoBehaviour
 
         if (roll < threshold1)
         {
-            // Give $1
-            message = "You found $1!";
+            // Give $_moneyReward1
+            message = "You found $" + _moneyReward1 + "!";
             playerInventory.AddMoney(_moneyReward1);
         }
         else if (roll < threshold2)
         {
-            // Give $2
-            message = "You found $2!";
+            // Give $_moneyReward2
+            message = "You found $" + _moneyReward2 + "!";
             playerInventory.AddMoney(_moneyReward2);
         }
         else if (roll < threshold3)

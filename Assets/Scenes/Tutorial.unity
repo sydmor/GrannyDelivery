@@ -22943,7 +22943,7 @@ PrefabInstance:
     - target: {fileID: 1893709199465243437, guid: a8020603afe244087875996e24ce9fa7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1275983308}
     - target: {fileID: 1893709199465243437, guid: a8020603afe244087875996e24ce9fa7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: CloseDialog
@@ -22972,6 +22972,10 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 6248974099918051409, guid: a8020603afe244087875996e24ce9fa7, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6523392008316583001, guid: a8020603afe244087875996e24ce9fa7, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -23506,31 +23510,32 @@ SceneRoots:
   m_Roots:
   - {fileID: 1677483782}
   - {fileID: 1701798146}
+  - {fileID: 2052532202}
   - {fileID: 1428862172}
-  - {fileID: 968440979}
   - {fileID: 93313424}
+  - {fileID: 968440979}
+  - {fileID: 1291996540}
+  - {fileID: 646805799}
   - {fileID: 1243626112}
+  - {fileID: 1774412639}
   - {fileID: 577259746}
   - {fileID: 1099239477}
-  - {fileID: 1102232983}
+  - {fileID: 1668456846}
   - {fileID: 1342494454}
+  - {fileID: 1331427137}
+  - {fileID: 1102232983}
   - {fileID: 182284412}
+  - {fileID: 163453885}
   - {fileID: 474468418}
   - {fileID: 665598783}
-  - {fileID: 163453885}
   - {fileID: 199181150}
   - {fileID: 1693901136}
-  - {fileID: 1436903754}
-  - {fileID: 2052532202}
-  - {fileID: 1331427137}
   - {fileID: 1025742386}
   - {fileID: 1092780777}
   - {fileID: 1600437328}
   - {fileID: 1555133503}
-  - {fileID: 1668456846}
-  - {fileID: 1774412639}
-  - {fileID: 999784023}
   - {fileID: 1753767672}
+  - {fileID: 999784023}
   - {fileID: 1846412795}
   - {fileID: 921731748}
   - {fileID: 170241175}
@@ -23539,5 +23544,4 @@ SceneRoots:
   - {fileID: 1695898489}
   - {fileID: 1058756502}
   - {fileID: 630674417}
-  - {fileID: 1291996540}
-  - {fileID: 646805799}
+  - {fileID: 1436903754}
