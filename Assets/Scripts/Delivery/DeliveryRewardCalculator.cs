@@ -11,24 +11,40 @@ public class DeliveryRewardCalculator
 
     public int CalculateReward(float difficultyScore, Difficulty difficulty)
     {
-        float scale = 1f;
-        if (difficulty == Difficulty.EASY)
+        //float scale = 1f;
+        //if (difficulty == Difficulty.EASY)
+        //{
+        //    scale = _easyDifficultyScale;
+        //}
+        //else if (difficulty == Difficulty.MED)
+        //{
+        //    scale = _medDifficultyScale;
+        //}
+        //else if (difficulty == Difficulty.HARD)
+        //{
+        //    scale = _hardDifficultyScale;
+        //}
+        //else
+        //{
+        //    Debug.Log("The following Delivery Item has not been assigned a weight.  Defaulting to 1.  " + difficulty);
+        //}
+
+        //return (int)Math.Floor(scale * difficultyScore);
+
+        //Hard code delivery rewards
+        if(difficulty == Difficulty.EASY)
         {
-            scale = _easyDifficultyScale;
+            return 5;
         }
-        else if (difficulty == Difficulty.MED)
+        else if(difficulty == Difficulty.MED)
         {
-            scale = _medDifficultyScale;
+            return 10;
         }
-        else if (difficulty == Difficulty.HARD)
+        else if( difficulty == Difficulty.HARD)
         {
-            scale = _hardDifficultyScale;
-        }
-        else
-        {
-            Debug.Log("The following Delivery Item has not been assigned a weight.  Defaulting to 1.  " + difficulty);
+            return 15;
         }
 
-        return (int)Math.Floor(scale * difficultyScore);
+        return 5;
     }
 }
