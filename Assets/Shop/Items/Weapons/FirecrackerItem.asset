@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: FirecrackerItem
   m_EditorClassIdentifier: 
   itemName: Firecracker
-  price: 10
+  price: 2
   item: {fileID: 1942185097591272270, guid: 325b7c337c6694457a117ac332e02463, type: 3}
   hotbarIcon: {fileID: 2800000, guid: f126d13de649d453b8371ce62be540f6, type: 3}
   description: Toss a firecracker that scares nearby bullies away for a few seconds.
   isDog: 0
+  buyLimit: 0
   addToHotbar: 1
   stackable: 1
   maxStack: 5
@@ -25,6 +26,7 @@ MonoBehaviour:
   effectMagnitude: 1
   effectDurationSeconds: 0
   inventoryCapacityBonus: 0
+  hotbarCapacityBonus: 0
   useAnimationTrigger: 
   deployForwardDistance: 1.5
   deployUpwardOffset: 0.35
