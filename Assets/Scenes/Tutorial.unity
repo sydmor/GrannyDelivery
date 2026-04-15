@@ -363,7 +363,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82bdf085a8e774055938a957fe2c8da0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enableOnTutorialStep: DisplayBullyTutorialCarouselTutorialStep
+  _enableOnTutorialStep: 
+  _disableUponTriggerEnter: 0
 --- !u!65 &49015061
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -450,7 +451,8 @@ Transform:
   m_LocalPosition: {x: -48.5, y: 0.22, z: -17.64}
   m_LocalScale: {x: 3.42, y: 15.34, z: 10.63}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 898924805}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &59231964
@@ -2379,6 +2381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableOnTutorialStep: 
+  _disableUponTriggerEnter: 1
 --- !u!4 &210760234 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 478568, guid: cc10ce20cd2faea4ca8cb6505e5861d5, type: 3}
@@ -10691,6 +10694,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 884901447}
   m_CullTransparentMesh: 1
+--- !u!1 &898924804
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 898924805}
+  - component: {fileID: 898924806}
+  m_Layer: 0
+  m_Name: Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &898924805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898924804}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 49015064}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &898924806
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898924804}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7999523, y: 1, z: 1}
+  m_Center: {x: -0.10002384, y: 0, z: 0}
 --- !u!4 &905039460 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2935272362033313830, guid: 5b2b080b5222e754b8b9cd7e06158498, type: 3}
@@ -11621,6 +11677,7 @@ MonoBehaviour:
   - {fileID: 740709359661394818, guid: 1651221c801eb904e9cee8a1df9ed910, type: 3}
   - {fileID: 740709359661394818, guid: 2bd9f2af3e399e640b48fbed368a3f40, type: 3}
   - {fileID: 740709359661394818, guid: 043d66589cd147245a36ebc2ac8a501d, type: 3}
+  _postTutorialPanelPrefabs: []
   _panelChangeCooldown: 0.3
   _carousel: {fileID: 798793094}
 --- !u!1 &993124313
@@ -14241,7 +14298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerInputUIHandler: {fileID: 98523203}
-  _yesNoDialog: {fileID: 0}
+  _yesNoDialog: {fileID: 505600206}
   _deliveryOptionsDialog: {fileID: 1908535094}
   _deliveryCompletedDialog: {fileID: 1497347471}
   _notificationDialog: {fileID: 1208410418}
@@ -18455,6 +18512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableOnTutorialStep: UseSodaTutorialStep
+  _disableUponTriggerEnter: 1
 --- !u!65 &1693901133
 BoxCollider:
   m_ObjectHideFlags: 0

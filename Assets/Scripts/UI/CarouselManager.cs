@@ -11,6 +11,7 @@ public class CarouselManager : MonoBehaviour
     [SerializeField] private GameObject[] _howToPlayCarouselPanelPrefabs;
     [SerializeField] private GameObject[] _diaryCarouselPanelPrefabs;
     [SerializeField] private GameObject[] _bullyTutorialPanelPrefabs;
+    [SerializeField] private GameObject[] _postTutorialPanelPrefabs;
     [SerializeField] private float _panelChangeCooldown = 0.3f;
 
     [SerializeField] private Carousel _carousel;
@@ -55,6 +56,7 @@ public class CarouselManager : MonoBehaviour
     public void DisplayHowToPlayCarousel() => Display(_howToPlayCarouselPanelPrefabs);
     public void DisplayIntroDiaryCarousel(CarouselConfig config) => Display(_diaryCarouselPanelPrefabs, config);
     public void DisplayBullyTutorialCarousel(CarouselConfig config) => Display(_bullyTutorialPanelPrefabs, config);
+    public void DisplayPostTutorialCarousel() => Display(_postTutorialPanelPrefabs, new(false, false));
     private void Display(GameObject[] carouselPanelPrefabs, CarouselConfig config = null)
     {
         if (config == null)

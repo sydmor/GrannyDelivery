@@ -71,7 +71,12 @@ public class DialogManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    public void CloseDialog(string data = "")
+    public void CloseDialog()
+    {
+        CloseDialog("");
+    }
+
+    public void CloseDialog(string data)
     {
         if (CurrentDialog != null)
         {
