@@ -31,7 +31,7 @@ public class GameEventBus : MonoBehaviour
         }
         else if (_instance != this)
         {
-            Debug.LogError("An instance of GameEventBus already exists.");
+            Debug.Log("An instance of GameEventBus already exists.");
             Destroy(gameObject);
         }
     }
