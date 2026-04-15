@@ -9,12 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6195843650085260398}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Road Section
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6195843650085260398
 Transform:
@@ -26,8 +26,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 16.692, y: 0, z: -23.364}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.27, y: 1.27, z: 1.27}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4992869137016666913}
   - {fileID: 8940399504805405805}
@@ -48,6 +48,14 @@ PrefabInstance:
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_Name
       value: SM_Env_Sidewalk_Straight_01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_TagString
+      value: Sidewalk
       objectReference: {fileID: 0}
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -116,6 +124,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7440749929226241426}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1237462653115309572}
   m_SourcePrefab: {fileID: 100100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
 --- !u!1 &1683442166029904110 stripped
 GameObject:
@@ -143,6 +154,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.0000076, y: 0.22857894, z: 5.000001}
   m_Center: {x: -2.4999862, y: -0.11600536, z: -2.4999862}
+--- !u!114 &1237462653115309572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683442166029904110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 3
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!4 &1683442166030398670 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
@@ -159,6 +190,14 @@ PrefabInstance:
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_Name
       value: SM_Env_Sidewalk_Straight_01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_TagString
+      value: Sidewalk
       objectReference: {fileID: 0}
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -227,6 +266,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1920555883337142179}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3993577439446377685}
   m_SourcePrefab: {fileID: 100100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
 --- !u!1 &3330678621891409249 stripped
 GameObject:
@@ -254,6 +296,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.000007, y: 0.2355549, z: 5.000001}
   m_Center: {x: -2.500015, y: -0.1125174, z: -2.5000324}
+--- !u!114 &3993577439446377685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3330678621891409249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 3
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!4 &3330678621891504449 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
@@ -270,6 +332,14 @@ PrefabInstance:
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_Name
       value: SM_Env_Sidewalk_Straight_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_TagString
+      value: Sidewalk
       objectReference: {fileID: 0}
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -338,6 +408,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4854310515526059886}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4474756272932363702}
   m_SourcePrefab: {fileID: 100100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
 --- !u!4 &4595555724214423379 stripped
 Transform:
@@ -370,6 +443,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.000007, y: 0.23261918, z: 5.000001}
   m_Center: {x: -2.5000083, y: -0.1139853, z: -2.500032}
+--- !u!114 &4474756272932363702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4595555724214915955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 3
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1001 &4992869137016700623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -381,6 +474,14 @@ PrefabInstance:
     - target: {fileID: 165012, guid: dab5db0c0226560499e1021898aafb64, type: 3}
       propertyPath: m_Name
       value: SM_Env_Road_Bare_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 165012, guid: dab5db0c0226560499e1021898aafb64, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 165012, guid: dab5db0c0226560499e1021898aafb64, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 493038, guid: dab5db0c0226560499e1021898aafb64, type: 3}
       propertyPath: m_LocalScale.x
@@ -453,6 +554,14 @@ PrefabInstance:
       value: SM_Env_Sidewalk_Straight_01 (3)
       objectReference: {fileID: 0}
     - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      propertyPath: m_TagString
+      value: Sidewalk
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -519,6 +628,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8079491252841488908}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8026147914046708661}
   m_SourcePrefab: {fileID: 100100000, guid: c2eac8a3bde6a92458c72830f63d161f, type: 3}
 --- !u!4 &6814919564335944468 stripped
 Transform:
@@ -551,6 +663,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.0000076, y: 0.23109722, z: 5.000001}
   m_Center: {x: -2.4999826, y: -0.11474625, z: -2.4999852}
+--- !u!114 &8026147914046708661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6814919564336107316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SerializedVersion: 0
+  m_OverrideArea: 1
+  m_Area: 3
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1001 &8940399504805745605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -562,6 +694,14 @@ PrefabInstance:
     - target: {fileID: 159042, guid: 1ac8b9099f0c47e41a84ef1f2e41988c, type: 3}
       propertyPath: m_Name
       value: SM_Env_Road_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 159042, guid: 1ac8b9099f0c47e41a84ef1f2e41988c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 159042, guid: 1ac8b9099f0c47e41a84ef1f2e41988c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 489384, guid: 1ac8b9099f0c47e41a84ef1f2e41988c, type: 3}
       propertyPath: m_LocalScale.x
