@@ -166,7 +166,7 @@ public class TimerService : MonoBehaviour
         }
     }
 
-    public void StartPausedTimer(string timerId, float duration, Action onCompleted)
+    public void StartPausedTimer(string timerId, float duration, Action onCompleted = null)
     {
         TimerModel timerModel = new(timerId, duration, onCompleted);
         timerModel.Pause();

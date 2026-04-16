@@ -71,10 +71,10 @@ public class DeliveryGenerator
         {
             delivery.DeliveryItemEffects.Add(new SlowPlayerDeliveryItemEffect());
         }
-        else if (itemType == DeliveryItemType.IceCream)
-        {
-            delivery.DeliveryItemEffects.Add(new CancelAfterDeliveryItemEffect());
-        }
+        // else if (itemType == DeliveryItemType.IceCream)
+        // {
+        //     delivery.DeliveryItemEffects.Add(new CancelAfterDeliveryItemEffect());
+        // }
     }
 
 }

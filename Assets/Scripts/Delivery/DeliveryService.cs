@@ -55,11 +55,21 @@ public class DeliveryService : MonoBehaviour
             _deliveryItemEffectController.AddDeliveryEffect(effect);
         }
 
-        void startStopwatch()
+        // void startStopwatch()
+        // {
+        //     GameContext.Instance.StopwatchService.StartStopwatch(StopwatchKeys.DELIVERY);
+        // }
+
+        void toastAndCancel()
         {
-            GameContext.Instance.StopwatchService.StartStopwatch(StopwatchKeys.DELIVERY);
+            string message = "You failed to deliver item in time.  You're rating decreased by one";
+            if (GameContext.Instance.RatingService.GetRating() == 1)
+                message = "Careful!  If you lose one more rating, no one will hire you";
+            GameContext.Instance.ToastService.Display(message, ToastType.ERROR, 3.0f);
+            CancelDelivery();
         }
-        GameContext.Instance.TimerService.StartPausedTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit, startStopwatch);
+
+        GameContext.Instance.TimerService.StartPausedTimer(TimerKeys.DELIVERY, delivery.InitialTimeLimit, toastAndCancel);
 
         void startTimer()
         {
