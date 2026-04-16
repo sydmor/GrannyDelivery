@@ -14,6 +14,8 @@ public class UprightAfterStabilizing : MonoBehaviour
 
     private Rigidbody _rb;
     private bool _isUprighting = false;
+    private bool _disableUpright = false;
+    private Coroutine _uprightingCoroutine;
 
     void Start()
     {
@@ -24,7 +26,7 @@ public class UprightAfterStabilizing : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (_isUprighting) return;
+        if (_isUprighting || _disableUpright) return;
 
         // Check to see if item has stopped moving...
         if (_rb.linearVelocity.magnitude < VelocityThreshold && _rb.angularVelocity.magnitude < AngularThreshold)
@@ -34,7 +36,7 @@ public class UprightAfterStabilizing : MonoBehaviour
             if (tiltAngle > UprightAngleThreshold)
             {
                 // Invoke coroutine to move item upright
-                StartCoroutine(UprightRoutine());
+                _uprightingCoroutine = StartCoroutine(UprightRoutine());
             }
         }
     }
@@ -59,5 +61,21 @@ public class UprightAfterStabilizing : MonoBehaviour
         _isUprighting = false;
         _rb.isKinematic = false;
         _rb.useGravity = true;
+        yield return null;
+    }
+
+    public void CancelUprightCaroutine()
+    {
+        _disableUpright = true;
+        if (_uprightingCoroutine != null)
+        {
+            StopCoroutine(_uprightingCoroutine);
+            _uprightingCoroutine = null;
+        }
+    }
+
+    public void EnableUpright()
+    {
+        _disableUpright = false;
     }
 }
