@@ -1,4 +1,5 @@
 // Contributor: Sydney Morisoli
+// Contributor: Xi Xia
 using UnityEngine;
 
 public class TrashSearcher : MonoBehaviour
@@ -23,6 +24,10 @@ public class TrashSearcher : MonoBehaviour
     [SerializeField] private int _speedySodaChance = 10;
     [SerializeField] private int _dynamiteChance = 10;
 
+    [Header("Pity System")]
+    [SerializeField] private int pityBonusPerMiss = 5;
+    private static int totalMiss = 0;
+
     private bool hasBeenSearched = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -43,6 +48,8 @@ public class TrashSearcher : MonoBehaviour
     // Soda: 10%
     // Dynamite: 10%
     // Nothing: 40%
+
+    //add pity system to boost unlucky player loot chance
     public void Search()
     {
         string message = "You have already searched this trash can.";
@@ -55,39 +62,46 @@ public class TrashSearcher : MonoBehaviour
         audioSource.PlayOneShot(trashSound);
         int roll = Random.Range(0, 100);
 
-        int threshold1 = _moneyReward1Chance;
-        int threshold2 = threshold1 + _moneyReward2Chance;
-        int threshold3 = threshold2 + _speedySodaChance;
-        int threshold4 = threshold3 + _dynamiteChance;
+        int bonus = totalMiss * pityBonusPerMiss;
+
+        int threshold1 = _moneyReward1Chance + bonus;
+        int threshold2 = threshold1 + _moneyReward2Chance + bonus;
+        int threshold3 = threshold2 + _speedySodaChance + bonus;
+        int threshold4 = threshold3 + _dynamiteChance + bonus;
 
         if (roll < threshold1)
         {
             // Give $_moneyReward1
             message = "You found $" + _moneyReward1 + "!";
             playerInventory.AddMoney(_moneyReward1);
+            totalMiss = 0;
         }
         else if (roll < threshold2)
         {
             // Give $_moneyReward2
             message = "You found $" + _moneyReward2 + "!";
             playerInventory.AddMoney(_moneyReward2);
+            totalMiss = 0;
         }
         else if (roll < threshold3)
         {
             // Give soda
             message = "You found 1 Speedy Soda!";
             playerInventory.TryAddToHotbar(soda);
+            totalMiss = 0;
         }
         else if (roll < threshold4)
         {
             // Give dynamite
             message = "You found 1 stick of dynamite!";
             playerInventory.TryAddToHotbar(dynamite);
+            totalMiss = 0;
         }
         else
         {
             // Nothing happens
             message = "Drats! Nothing in here.";
+            totalMiss++; //increase bonus if player rolled nothing
         }
         GameEventBus.Instance.Emit(new TrashRummagedEvent(gameObject));
         hasBeenSearched = true;
