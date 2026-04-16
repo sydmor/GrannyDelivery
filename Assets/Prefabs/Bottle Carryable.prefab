@@ -73,7 +73,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Bottle
-  HintTemplate: 
+  HintTemplate: Press [BUTTON] to pick up Bottle
 --- !u!54 &3951680947546117223
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -847,6 +847,3 @@ MonoBehaviour:
   icon: {fileID: 5051702993369622985}
   iconHeight: 27
   followPosition: 1
-  smoothSpeed: 15
-  zOffset: 0.01
-  orderIndex: 0
