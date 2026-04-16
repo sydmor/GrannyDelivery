@@ -73,7 +73,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Name: Bottle
-  HintTemplate: 
+  HintTemplate: Press [BUTTON] to pick up Bottle
 --- !u!54 &3951680947546117223
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -763,6 +763,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 64016222045434350, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 648667959788611072, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
       propertyPath: m_SortingLayer
       value: 1
@@ -809,6 +813,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 373547953777027931, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
+    - {fileID: 64016222045434350, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
     m_RemovedGameObjects:
     - {fileID: 4292998340641018255, guid: c7491b2a33df8a944bdcf31ff40103c2, type: 3}
     m_AddedGameObjects: []
@@ -847,6 +852,3 @@ MonoBehaviour:
   icon: {fileID: 5051702993369622985}
   iconHeight: 27
   followPosition: 1
-  smoothSpeed: 15
-  zOffset: 0.01
-  orderIndex: 0

@@ -259,8 +259,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c0c38cb5672840fcbfb450fb48fe36d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Name: 
-  HintTemplate: 
+  Name: Milkshake
+  HintTemplate: Press [BUTTON] to pick up Milkshake
 --- !u!54 &4888637914741132302
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -859,6 +859,3 @@ MonoBehaviour:
   icon: {fileID: 237876327183009487}
   iconHeight: 27
   followPosition: 1
-  smoothSpeed: 15
-  zOffset: 0.01
-  orderIndex: 0
