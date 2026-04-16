@@ -41,6 +41,13 @@ public class DeliveryZonePicker : MonoBehaviour
             .OrderBy(zoneDistancePair => zoneDistancePair.Distance)
             .ToList();
 
+        // If less than 3 zones exist in scene, then just pick one at random.  This is needed for scenes like the tutorial where there will be less than 3 zones.
+        // Otherwise, a out of index exception will be thrown.
+        if (zonesSortedByDistance.Count < 3)
+        {
+            return PickRandomZoneFromList(zonesSortedByDistance.Select(zoneDistancePair => zoneDistancePair.Zone).ToList());
+        }
+
         int oneThird = zonesSortedByDistance.Count / 3;
 
         if (difficulty == Difficulty.EASY)

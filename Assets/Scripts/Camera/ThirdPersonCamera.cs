@@ -14,7 +14,7 @@ using UnityEngine.InputSystem;
 public class ThirdPersonCamera : MonoBehaviour
 {
     [Header("Target")]
-    public Transform target; 
+    public Transform target;
     public Transform followPoint; // optional override for where camera looks
     [Header("View (Offset from target in target-space)")]
     public float distance = 9f;
@@ -186,20 +186,39 @@ public class ThirdPersonCamera : MonoBehaviour
         Vector2 lookDelta = Vector2.zero;
         float scrollDelta = 0f;
 
-        #if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM
         if (Mouse.current != null)
         {
             rightMouseHeld = Mouse.current.rightButton.isPressed;
             lookDelta = Mouse.current.delta.ReadValue();
             scrollDelta = Mouse.current.scroll.ReadValue().y;
         }
-        #elif ENABLE_LEGACY_INPUT_MANAGER
+#elif ENABLE_LEGACY_INPUT_MANAGER
         rightMouseHeld = Input.GetMouseButton(1);
         lookDelta = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 15f;
         scrollDelta = Input.mouseScrollDelta.y;
-        #endif
+#endif
+
+        bool wasRotating = isRotating;
 
         isRotating = rotateOnlyWhileRightMouseHeld ? rightMouseHeld : true;
+
+        if (!wasRotating && isRotating)
+        {
+            Debug.Log("[Camera] Started rotating");
+
+            GameEventBus.Instance.Emit(
+                new CameraRotationStartedEvent(gameObject)
+            );
+        }
+        else if (wasRotating && !isRotating)
+        {
+            Debug.Log("[Camera] Stopped rotating");
+
+            GameEventBus.Instance.Emit(
+                new CameraRotationFinishedEvent(gameObject)
+            );
+        }
 
         if (!IsFinite(lookDelta))
         {

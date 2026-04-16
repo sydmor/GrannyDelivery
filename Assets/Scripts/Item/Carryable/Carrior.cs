@@ -68,8 +68,9 @@ public class Carrior : MonoBehaviour
 
         if (gameObject.CompareTag("Player"))
         {
-            // GameContext.Instance.DeliveryService.ApplyDeliveryItemsEffects();
+            GameContext.Instance.DeliveryService.ApplyDeliveryItemsEffects();
         }
+        GameEventBus.Instance.Emit(new CarryablePickedUpEvent(gameObject));
     }
 
     private void OnPickupFailure()

@@ -12,6 +12,12 @@ public class PlayerInputManager : MonoBehaviour
     [SerializeField] private PlayerInputUIHandler _uiHandler;
     [SerializeField] private PlayerInputMapToggleHander _mapToggleHandler;
 
+    void Start()
+    {
+        Debug.Log("Setting Player Input to PlayMode");
+        EnterPlayMode();
+    }
+
     public void EnterUIMode()
     {
         _playerInput.SwitchCurrentActionMap("UI");

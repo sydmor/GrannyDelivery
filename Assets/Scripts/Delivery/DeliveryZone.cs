@@ -23,6 +23,7 @@ public class DeliveryZone : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
+            GameEventBus.Instance.Emit(new PlayerReachedDeliveryDestinationEvent(gameObject));
             IsPlayerInZone = true;
             //prompt the player to drop
             GameContext.Instance.ToastService.Display("Press E to deliver the package.", ToastType.INFO, 2.0f);

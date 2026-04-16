@@ -30,48 +30,48 @@ public class GameContext : MonoBehaviour
 
         PlayerWallet = GetComponentInChildren<PlayerWallet>();
         if (PlayerWallet == null)
-            Debug.LogError("PlayerWallet was not found.  Be sure there is a PlayerWallet in GameContext.");
+            Debug.LogWarning("PlayerWallet was not found.  Be sure there is a PlayerWallet in GameContext.");
 
         SpriteManager = GetComponentInChildren<SpriteManager>();
         if (SpriteManager == null)
-            Debug.LogError("PlayerWallet was not found.  Be sure there is a PlayerWallet in GameContext.");
+            Debug.LogWarning("PlayerWallet was not found.  Be sure there is a PlayerWallet in GameContext.");
 
         RatingService = GetComponentInChildren<RatingService>();
         if (RatingService == null)
-            Debug.LogError("RatingService was not found.  Be sure there is a RatingService in GameContext.");
+            Debug.LogWarning("RatingService was not found.  Be sure there is a RatingService in GameContext.");
 
         TimerService = GetComponentInChildren<TimerService>();
         if (TimerService == null)
-            Debug.LogError("TimerService was not found.  Be sure there is a TimerService in GameContext.");
+            Debug.LogWarning("TimerService was not found.  Be sure there is a TimerService in GameContext.");
 
         StopwatchService = GetComponentInChildren<StopwatchService>();
         if (StopwatchService == null)
-            Debug.LogError("StopwatchService was not found.  Be sure there is a StopwatchService in GameContext.");
+            Debug.LogWarning("StopwatchService was not found.  Be sure there is a StopwatchService in GameContext.");
 
         PlayerInputManager = GetComponentInChildren<PlayerInputManager>();
         if (PlayerInputManager == null)
-            Debug.LogError("PlayerInputManager was not found.  Be sure there is a PlayerInputManager in GameContext.");
+            Debug.LogWarning("PlayerInputManager was not found.  Be sure there is a PlayerInputManager in GameContext.");
 
         DeliveryService = GetComponentInChildren<DeliveryService>();
         if (DeliveryService == null)
-            Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
+            Debug.LogWarning("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
 
         DialogManager = GetComponentInChildren<DialogManager>();
         if (DialogManager == null)
-            Debug.LogError("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
+            Debug.LogWarning("DeliveryService was not found.  Be sure there is a DeliveryService in GameContext.");
 
         ToastService = GetComponentInChildren<ToastService>();
         if (ToastService == null)
-            Debug.LogError("ToastService was not found.  Be sure there is a ToastService in GameContext.");
+            Debug.LogWarning("ToastService was not found.  Be sure there is a ToastService in GameContext.");
 
         CarouselManager = GetComponentInChildren<CarouselManager>();
         if (CarouselManager == null)
-            Debug.LogError("CarouselManager was not found.  Be sure there is a CarouselManager in GameContext.");
+            Debug.LogWarning("CarouselManager was not found.  Be sure there is a CarouselManager in GameContext.");
 
         ParticleService = GetComponentInChildren<ParticleService>();
         if (ParticleService == null)
-            Debug.LogError("ParticleService was not found.  Be sure there is a ParticleService in GameContext.");
-            
+            Debug.LogWarning("ParticleService was not found.  Be sure there is a ParticleService in GameContext.");
+
         DeliveryHelper = new DeliveryHelper(SpriteManager);
     }
 }

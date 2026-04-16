@@ -74,6 +74,7 @@ public class DeliveryService : MonoBehaviour
         {
             startTimer();
         }
+        GameEventBus.Instance.Emit(new DeliveryStartedEvent(gameObject));
     }
 
     public DeliveryStatus GetCurrentDeliveryStatus()
@@ -125,6 +126,7 @@ public class DeliveryService : MonoBehaviour
         DestroyDeliverable(5);
         GameContext.Instance.TimerService.RemoveTimer(TimerKeys.DELIVERY);
         GameContext.Instance.StopwatchService.RemoveStopwatch(StopwatchKeys.DELIVERY);
+        GameEventBus.Instance.Emit(new DeliveryCompletedEvent(gameObject));
         _deliveryOptions.Clear();
     }
 

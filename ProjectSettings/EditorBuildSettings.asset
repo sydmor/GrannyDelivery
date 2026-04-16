@@ -9,6 +9,15 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 1746f5a2087964bbdb68f8da3286f2ed
   - enabled: 1
+    path: Assets/Scenes/DiaryIntro.unity
+    guid: 1c87ffeec8fdd49d097b58a0e8ef4f4b
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: bc1f788a006b74ce09139fd543577335
+  - enabled: 1
+    path: Assets/Scenes/PostTutorial.unity
+    guid: a42869c967e9046f294a4a4fa06e1e46
+  - enabled: 1
     path: Assets/Scenes/WorldMap.unity
     guid: f4eca8adc208e8b4eb1237f64ce176d5
   m_configObjects:

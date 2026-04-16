@@ -17,7 +17,7 @@ public class Carousel : MonoBehaviour
     private GameObject[] _instances;
     private int _currentIndex;
 
-    public void Build(GameObject[] panelPrefabs, UnityAction close)
+    public void Build(GameObject[] panelPrefabs, UnityAction close, CarouselConfig config)
     {
         _prefabs = panelPrefabs;
         _instances = new GameObject[panelPrefabs.Length];
@@ -33,6 +33,11 @@ public class Carousel : MonoBehaviour
         for (int i = 0; i < _prefabs.Length; i++)
         {
             GameObject instance = Instantiate(_prefabs[i], _contentPanel);
+            RectTransform rt = instance.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
             instance.SetActive(i == 0);
             _instances[i] = instance;
         }
@@ -45,8 +50,16 @@ public class Carousel : MonoBehaviour
         _leftButton.onClick.AddListener(OnSlideLeft);
         _rightButton.onClick.AddListener(OnSlideRight);
 
+
         _closeButton.onClick.RemoveAllListeners();
-        _closeButton.onClick.AddListener(close);
+        if (config.DisplayCloseButton)
+        {
+            _closeButton.onClick.AddListener(close);
+        }
+        else
+        {
+            _closeButton.gameObject.SetActive(false);
+        }
     }
 
     public void OnSlideRight()

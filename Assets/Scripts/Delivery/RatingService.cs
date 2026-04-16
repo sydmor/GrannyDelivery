@@ -38,7 +38,7 @@ public class RatingService : MonoBehaviour
         {
             string title = "You Lose!";
             string message = "Your rating dropped too low and now no one trusts you to deliver their packages!  Start over and try to avoid cancelling or failing too many deliveries.";
-            UIButton button = new("Restart", () => SceneManager.LoadScene("MainMenu"));
+            UIButton button = new("Restart", () => SceneController.Instance.ChangeScene("WorldMap"));
 
             GameContext.Instance.DialogManager.DisplayNotificationDialog(title, message, button);
         }

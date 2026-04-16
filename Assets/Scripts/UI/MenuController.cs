@@ -10,7 +10,8 @@ public class MenuController : MonoBehaviour
     {
         Debug.Log("[DEBUG] Play button pressed");
 
-        SceneManager.LoadScene("WorldMap");
+        //SceneManager.LoadScene("WorldMap");
+        SceneController.Instance.ChangeScene("DiaryIntro");
     }
 
     public void QuitGame()
