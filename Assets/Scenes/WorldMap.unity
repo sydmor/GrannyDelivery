@@ -67607,7 +67607,7 @@ PrefabInstance:
     - target: {fileID: 1318624749416003595, guid: 9aa3e2efdb8204f9dad70841b41562e5, type: 3}
       propertyPath: CloseEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1968364502}
+      objectReference: {fileID: 0}
     - target: {fileID: 1318624749416003595, guid: 9aa3e2efdb8204f9dad70841b41562e5, type: 3}
       propertyPath: Display.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -67619,15 +67619,15 @@ PrefabInstance:
     - target: {fileID: 1318624749416003595, guid: 9aa3e2efdb8204f9dad70841b41562e5, type: 3}
       propertyPath: SubmitEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1968364502}
+      objectReference: {fileID: 0}
     - target: {fileID: 1318624749416003595, guid: 9aa3e2efdb8204f9dad70841b41562e5, type: 3}
       propertyPath: DisplayEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1968364502}
+      objectReference: {fileID: 0}
     - target: {fileID: 1318624749416003595, guid: 9aa3e2efdb8204f9dad70841b41562e5, type: 3}
       propertyPath: NavigateEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1968364502}
+      objectReference: {fileID: 0}
     - target: {fileID: 1318624749416003595, guid: 9aa3e2efdb8204f9dad70841b41562e5, type: 3}
       propertyPath: Display.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: DialogManager, Assembly-CSharp
@@ -91495,6 +91495,9 @@ MonoBehaviour:
   - {fileID: 740709359661394818, guid: 1651221c801eb904e9cee8a1df9ed910, type: 3}
   - {fileID: 740709359661394818, guid: 2bd9f2af3e399e640b48fbed368a3f40, type: 3}
   - {fileID: 740709359661394818, guid: 043d66589cd147245a36ebc2ac8a501d, type: 3}
+  _diaryCarouselPanelPrefabs: []
+  _bullyTutorialPanelPrefabs: []
+  _postTutorialPanelPrefabs: []
   _panelChangeCooldown: 0.3
   _carousel: {fileID: 42084356}
 --- !u!1001 &1452084782
@@ -122815,6 +122818,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1281341949}
     m_Modifications:
+    - target: {fileID: 4306063449993471019, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
+      propertyPath: m_text
+      value: Click Your Next Delivery
+      objectReference: {fileID: 0}
     - target: {fileID: 4356618304265449570, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
       propertyPath: m_Name
       value: DeliveryOptionsDialog
@@ -122934,49 +122941,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4356618304265449570, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1968364502}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
 --- !u!224 &1968364494 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8015720295540958266, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
   m_PrefabInstance: {fileID: 1968364493}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1968364495 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6635675487607264642, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
-  m_PrefabInstance: {fileID: 1968364493}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1968364496 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5169684317652891042, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
-  m_PrefabInstance: {fileID: 1968364493}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 684be80809b734609aa8fdcb8618c978, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1968364497 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1842166739192210110, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
-  m_PrefabInstance: {fileID: 1968364493}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb24a6edf1ca0487786cc39eeaf8c5bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1968364498 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8721625549572993528, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
@@ -122988,51 +122959,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1968364499 stripped
+--- !u!114 &1968364504 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5843366851606828688, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1326850805818185458, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
   m_PrefabInstance: {fileID: 1968364493}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb24a6edf1ca0487786cc39eeaf8c5bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1968364500 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5975621247685371804, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
-  m_PrefabInstance: {fileID: 1968364493}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb24a6edf1ca0487786cc39eeaf8c5bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &1968364501 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4356618304265449570, guid: 86a928d07a6dc4caf8d11fdc2edbd12a, type: 3}
-  m_PrefabInstance: {fileID: 1968364493}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1968364502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1968364501}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: df7c35d996e164ba29986c0544d33582, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _deliveryInfoPanel: {fileID: 1968364496}
-  _deliveryCards:
-  - {fileID: 1968364500}
-  - {fileID: 1968364499}
-  - {fileID: 1968364497}
-  _submitButton: {fileID: 1968364495}
 --- !u!1001 &1970353898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127567,7 +127504,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerInputUIHandler: {fileID: 954754350}
   _yesNoDialog: {fileID: 1079933262}
-  _deliveryOptionsDialog: {fileID: 1968364502}
+  _deliveryOptionsDialog: {fileID: 1968364504}
   _deliveryCompletedDialog: {fileID: 23534237}
   _notificationDialog: {fileID: 1740303542}
   _mapDialog: {fileID: 696891127}
