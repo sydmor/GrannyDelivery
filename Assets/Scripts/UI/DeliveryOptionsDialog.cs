@@ -6,7 +6,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubmittable
+public class DeliveryOptionsDialog : MonoBehaviour, IDialog
+// , INavigatable, ISubmittable
 {
     [SerializeField] private DeliveryInfoPanel _deliveryInfoPanel;
     [SerializeField] private DeliveryOptionCard[] _deliveryCards;
@@ -75,22 +76,22 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog, INavigatable, ISubm
         _submitButton.onClick.RemoveAllListeners();
     }
 
-    public void OnNavigate(Vector2 direction)
-    {
-        if (direction == Vector2.up)
-        {
-            currIndex -= 1;
-        }
-        else if (direction == Vector2.down)
-        {
-            currIndex += 1;
-        }
+    // public void OnNavigate(Vector2 direction)
+    // {
+    //     if (direction == Vector2.up)
+    //     {
+    //         currIndex -= 1;
+    //     }
+    //     else if (direction == Vector2.down)
+    //     {
+    //         currIndex += 1;
+    //     }
 
-        // currIndex is clamped between 0 and 3 because elements 0 - 2 are delivery cards and element 3 is submit button
-        currIndex = Mathf.Clamp(currIndex, 0, _deliveryCards.Length - 1 + 1);
+    //     // currIndex is clamped between 0 and 3 because elements 0 - 2 are delivery cards and element 3 is submit button
+    //     currIndex = Mathf.Clamp(currIndex, 0, _deliveryCards.Length - 1 + 1);
 
-        UpdateSelection();
-    }
+    //     UpdateSelection();
+    // }
 
     public void OnSubmit()
     {
