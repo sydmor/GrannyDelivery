@@ -355,11 +355,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You''re rating is displayed at the top right of your screen.
+  m_text: 'Your rating is displayed at the top right of your screen.
 
 
     Failing
-    to deliver items in time decreates your rating.
+    to deliver items in time decreases your rating.
 
 
     Successfully delivering
