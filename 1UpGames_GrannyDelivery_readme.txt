@@ -96,9 +96,22 @@ Created icons for Speedy Soda and Firecracker items. Added firecracker explosion
 Michael Klein
 
 Scripting Part: 
-- Player Movement : I implemented player movement using root motion.
+- Finite State Machine: I implemented a FSM that is used through the application.
+	- StateManager.cs
+	- IState.cs
+	- StateContext.cs
+
+- Player Movement : I implemented player movement using root motion.  Movement is managed in states.
 	- PlayerMovementRootMotion.cs
 	- PlayerInputMovementHandler.cs
+	- NormalPlayerMovementState.cs
+	- RollPlayerMovementState.cs
+	- SkateboardPlayerMovementState.cs
+	- PlayerAnimatorUtil.cs
+
+- Stamina: I implemented a stamina system
+	- PlayerStamina.cs
+	- StaminaBar.cs
 
 - Item Pickup / drop : I implemented delivery item pickup and drop mechanics.  I was unable to find a free pickup animation that looked good with our character, so I used IK and interpolation to translate and rotate hands for a smooth pickup/drop.  Since pickup consists of a sequence of steps and because I anticipated that this would be used for other entities (such bullies), I implemented a behavior tree.  It is worth noting that pickup for bullies is not currently supported due to time constraints.
 	- ActorBehaviors.cs
@@ -157,10 +170,7 @@ Scripting Part:
 	- PreventPlayerDropDeliveryItemEffect.cs
 	- SlowPlayerDeliveryItemEffect.cs
 
-- Grannies: I created a FSM State Machine to control granny behavior.  Grannies simply alternate between a move to way point state and an idle state.  Grannies move on a 'Granny' navmesh (located in the yards of their house).
-	- StateManager.cs
-	- IState.cs
-	- StateContext.cs
+- Grannies: I leverage a custom FSM State Machine to control granny behavior.  Grannies simply alternate between a move to way point state and an idle state.  Grannies move on a 'Granny' navmesh (located in the yards of their house).
 	- GrannyAI.cs
 	- IdleState.cs
 	- NavigateToWaypointState.cs
@@ -180,6 +190,10 @@ Scripting Part:
 	- Toaster.cs
 	- YesNoDialog.cs
 
+- Full Map: I implemented a map toggle feature that would display the full map to the player.
+	- MapDialog.cs
+	- PlayerInputMaptoggleHandler.cs
+
 - Interactions: Implemented an interaction system.  If interactor approaches interactable, a button hint will be displayed to the player. This is currently used for picking up delivery items and toggle delivery options via the mailbox.
 	- PlayerInputInteractionHandler.cs
 	- Interactable.cs
@@ -190,8 +204,55 @@ Scripting Part:
 	- GameContext.cs => Static singleton that exposes services for easy access throughout project. 
 	- TimerService.cs
 	- StopwatchService.cs
+	- ParticleService.cs
+
+- Events: I implemented a custom event bus (GameEventBus).  I also created all events and emitted them throughout the codebase.
+	- GameEvent.cs
+	- GameEventBus.cs
+	- CameraRotationFinishedEvent.cs
+	- CameraRotationStartedEvent.cs
+	- CarouselClosedEvent.cs
+	- CarryablePickedUpEvent.cs
+	- ClearBoundaryEvent.cs
+	- DeliveryCompletedEvent
+
+- Tutorial: I implemented the tutorial.   The tutorial is an event driven state machine.  
+	- TutorialManager.cs
+	- TutorialStateManager.cs
+	- TutorialBoundary.cs
+	- TargetDestination.cs
+	- TutorialInstructionPanel.cs
+	- ITutorialStep.cs
+		- ConfirmLeaveTutorialStep.cs
+		- DisplayBullyTutorialCarouselStep.cs
+		- DisplayPhaseOneDialogTutorialStep.cs
+		- DisplayPhaseTwoDialogTutorialStep.cs
+		- DisplayPhaseThreeDialogTutorialStep.cs
+		- DropDeliverableInDeliveryZoneStep.cs
+		- EnterGateTutorialStep.cs
+		- InteractWithMailboxStep.cs
+		- MoveToTargetLocationTutorialStep.cs
+		- OpenMapTutorialStep.cs
+		- PickupPackageTutorialStep.cs
+		- PurchaseSodaTutorialStep.cs
+		- RollTutorialStep.cs
+		- RotateCameraTutorialStep.cs
+		- RummageTrashTutorialStep.cs
+		- SprintTutorialStep.cs
+		- TransportDeliverableTutorialStep.cs
+		- UseSodaTutorialStep.cs
+
+- Scene Management and Transitions: I implemented a SceneController that allows for smooth scene transitions.  When the scene is changed, the display will fade out, change scenes, then fade in.
+	- SceneController.cs
+	- SceneFade.cs
 
 Non-Scripting Part:
 - Built/Prefabbed Granny Houses
 - Built Roads and Sidewalks
 - Added WorldMap and Delivery Start and End Pins
+- Scaled UI canvases
+- Built Tutorial scene
+- Built Diary scene
+- Built Post tutorial scene
+- Built Animation Controllers for Player, Scene Fade, Grannies, and multiple UI components.
+- Built Animations for Scene Fade and multiple UI components
