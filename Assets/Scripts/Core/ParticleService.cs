@@ -1,3 +1,4 @@
+// Contributor: Michael Klein
 using UnityEngine;
 
 public class ParticleService : MonoBehaviour

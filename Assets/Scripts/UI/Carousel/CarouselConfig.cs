@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public class CarouselConfig
 {
     public bool DisplayCloseButton { get; private set; } = true;

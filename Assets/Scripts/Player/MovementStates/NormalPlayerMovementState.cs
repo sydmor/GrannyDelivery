@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 using UnityEngine;
 
 public class NormalPlayerMovementState : IState, IFixedUpdate, IOnAnimatorMove
