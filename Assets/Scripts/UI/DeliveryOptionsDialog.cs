@@ -66,6 +66,10 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog
 
     public void Reset()
     {
+        DeliveryModel activeDelivery = GameContext.Instance.DeliveryService.GetActiveDelivery();
+        if (_displayedDelivery != null && _displayedDelivery != activeDelivery)
+            _displayedDelivery.DeliveryLocation.HideFullMapMarker();
+
         gameObject.SetActive(false);
         for (int i = 0; i < _deliveryCards.Length; i++)
         {
