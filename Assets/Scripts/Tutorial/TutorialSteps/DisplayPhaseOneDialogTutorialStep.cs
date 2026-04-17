@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 using System;
 
 public class DisplayPhaseOneDialogTutorialStep : ITutorialStep

@@ -1,3 +1,5 @@
+// Contributor: Michael Klein
+
 public class EnterGateTutorialStep : ITutorialStep
 {
     public bool CanAdvance(GameEvent e)
