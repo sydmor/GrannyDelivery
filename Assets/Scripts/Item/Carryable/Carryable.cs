@@ -28,6 +28,7 @@ public class Carryable : MonoBehaviour
     // To be invoked when Carrior successfully grabs Carryable
     public void OnGrab()
     {
+        GetComponent<UprightAfterStabilizing>().CancelUprightCaroutine();
         _rb.isKinematic = true;
         _rb.useGravity = false;
         _collider.enabled = false;
@@ -45,6 +46,7 @@ public class Carryable : MonoBehaviour
     // To be invoked when Carrior releases Carryable.
     public void OnRelease()
     {
+        GetComponent<UprightAfterStabilizing>().EnableUpright();
         transform.SetParent(null);
         PreferredCarryPose = null;
         _rb.isKinematic = false;
