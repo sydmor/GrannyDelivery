@@ -66,7 +66,8 @@ public class DeliveryOptionsDialog : MonoBehaviour, IDialog
 
     public void Reset()
     {
-        if (_displayedDelivery != null)
+        DeliveryModel activeDelivery = GameContext.Instance.DeliveryService.GetActiveDelivery();
+        if (_displayedDelivery != null && _displayedDelivery != activeDelivery)
             _displayedDelivery.DeliveryLocation.HideFullMapMarker();
 
         gameObject.SetActive(false);

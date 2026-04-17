@@ -33,6 +33,16 @@ public class DeliveryService : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        DeliveryModel activeDelivery = GetActiveDelivery();
+        if (activeDelivery != null)
+        {
+            activeDelivery.DeliveryLocation.DisplayFullMapMarker();
+        }
+
+    }
+
     public List<DeliveryModel> GetOptionsForNextDelivery()
     {
         if (_deliveryOptions.Count == 0)
@@ -85,6 +95,11 @@ public class DeliveryService : MonoBehaviour
             startTimer();
         }
         GameEventBus.Instance.Emit(new DeliveryStartedEvent(gameObject));
+    }
+
+    public DeliveryModel GetActiveDelivery()
+    {
+        return _currentSession.Get();
     }
 
     public DeliveryStatus GetCurrentDeliveryStatus()
