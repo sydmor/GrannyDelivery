@@ -55,9 +55,10 @@ Scripting part:
 BullyAI:
 Variables definition;
 Start(); 
-State machine for patrol, intercept, and flee; 
+State machine for patrol, intercept, flee, and Search; 
 All update functions related to each state; 
-Helper functions(setNextWaypoint and Brake)
+SuperBully-related;
+Helper functions(setNextWaypoint, Brake, and StealBack)
 
 BullyMusicManager:Everything
 
@@ -65,11 +66,23 @@ FieldOfView:Everything
 
 PlayerWallet:LoseMoney function
 
+TrashSearcher: Pity system to boost unlucky player loot chance
+
+DeliveryRewardCalculator: Rewrite game economy
+
+DeliveryZones: Player prompt to drop the package
+
+DeliveryService: grace period after completing a delivery
+
 Non-Scripting part:
-Bully NavMesh Agent setting and Animation, 
-Bully character, 
+Bully and SuperBullyNavMesh Agent setting and Animation, 
+Bully and SuperBully characters, 
 Bully detection music, 
-Parked cars and Trees
+Parked cars and Trees,
+Bug fix for all toe-stubbing tiles,
+Balance game economy,
+Bully-related carousel,
+Code review, testing and debugging.
 
 
 Dev Patel
