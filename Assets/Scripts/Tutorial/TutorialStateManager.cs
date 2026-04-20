@@ -22,6 +22,7 @@ public class TutorialStateManager : StateManager
         new RummageTrashTutorialStep(),
         new PurchaseSodaTutorialStep(),
         new UseSodaTutorialStep(),
+        new SearchGiftBoxTutorialStep(),
         new MoveToTargetLocationTutorialStep(),
         new DisplayPhaseThreeDialogTutorialStep(),
         new DisplayBullyTutorialCarouselTutorialStep(),

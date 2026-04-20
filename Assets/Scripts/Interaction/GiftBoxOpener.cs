@@ -30,5 +30,6 @@ public class GiftBoxOpener : MonoBehaviour
         GameContext.Instance.ToastService.Display(message, ToastType.INFO, 2.0f, true);
         gameObject.SetActive(false);
         Destroy(gameObject);
+        GameEventBus.Instance.Emit(new GiftBoxSearchedEvent(gameObject));
     }
 }
