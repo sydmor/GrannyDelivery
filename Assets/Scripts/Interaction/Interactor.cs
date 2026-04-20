@@ -35,6 +35,8 @@ public class Interactor : MonoBehaviour
             IDisplayable displayable = Interactable.GetComponent<IDisplayable>();
 
             TrashSearcher searcher = Interactable.GetComponent<TrashSearcher>();
+            GiftBoxOpener giftBox = Interactable.GetComponent<GiftBoxOpener>();
+
             if (carryable != null && carrior != null)
             {
                 ClearInteractable();
@@ -53,6 +55,13 @@ public class Interactor : MonoBehaviour
             {
                 ClearInteractable();
                 searcher.Search();
+                return;
+            }
+
+            if (giftBox != null)
+            {
+                ClearInteractable();
+                giftBox.Open();
                 return;
             }
         }
