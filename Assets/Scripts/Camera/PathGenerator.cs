@@ -47,8 +47,15 @@ public class PathGenerator : MonoBehaviour
         Vector3 targetPos = target.position;
         targetPos.y = 0f;
 
-        NavMesh.SamplePosition(playerPos, out NavMeshHit playerHit, 20f, NavMesh.AllAreas);
-        NavMesh.SamplePosition(targetPos, out NavMeshHit targetHit, 20f, NavMesh.AllAreas);
+        bool playerValid = NavMesh.SamplePosition(playerPos, out NavMeshHit playerHit, 50f, NavMesh.AllAreas);
+        bool targetValid = NavMesh.SamplePosition(targetPos, out NavMeshHit targetHit, 50f, NavMesh.AllAreas);
+
+        // back out if the nearest nav mesh is too far away
+        if (!playerValid || !targetValid)
+        {
+            line.positionCount = 0;
+            return;
+        }
 
         NavMesh.CalculatePath(
             playerHit.position,
