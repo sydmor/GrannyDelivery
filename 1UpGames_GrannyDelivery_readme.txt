@@ -10,23 +10,35 @@ Some minor bugs with the grannies' canes not following them. Still need to smoot
 4. Contribution:
 Michael Halpin
 Scripting part:
-NPCS functionality -
+NPCS functionality
 	- Skinner.cs
 	- Spawnser.cs
 	- Wanderer.cs
-Menus/UI -
+Menus/UI
 	- MainMenuParralax.cs
 	- MenuController.cs
 	- Pause.cs
-Minimap functionality -
+Minimap functionality
 	- MinimapCam.cs
 	- MinimapFollow.cs
 	- MinimapIcon.cs
+Full map functionality
+	- PathGenerator.cs
+Player Controller
+	- PlayerFootstepsHandler.cs
+	- BaseHumanoid.cs
 
 Non-Scripting Part:
 Added all pixel art items/assets, including icons to display on the minimap for all targets, player,
 enemies, and delivery types. Also included and created basic shapes that server as containers/outlines
-for our UI components - for example the main menu, pause menu, delivery complete popup.
+for our UI components - for example the main menu, pause menu, delivery complete popup. Added the legend
+to the full map. Added the path to the delivery target on the full map when a delivery is in progress.
+Added player movement sounds including different sounds based on the surface. Added the UI button animation
+and the states between them. Created prefabs for sidewalks NPCs use to move throughout the map more
+effectively. Updated scaling with some UI screens and the map displays. Adjusted the navmesh and layers
+so enemies, NPCs, and the player can all use them appropriately. Created multiple layers and orders for
+the full map and minimap to display icons and markers to the user simultaneously. Added icons for
+the fullmap to go with the minimap markers on each pre fab.
 
 Sydney Morisoli
 Scripting part:
