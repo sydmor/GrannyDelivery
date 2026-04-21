@@ -4,29 +4,39 @@ Readme
 2. How to Play:
 The player is spawned outside of their house. The object of the game is to deliver various packages to the town's grannies and use the earned money to purchase a puppy. The player moves around with WASD keys (or controller movement) and initiates a pickup by walking up to a pickup point (mailbox) and hitting 'E'. This brings up a map that allows the user to select a delivery option and location. Once the user selects which delivery to begin, they are directed towards the proper granny's house. The deliverable appears by the pickup point, and the delivery is started by pressing 'E'. To complete the delivery, the player hits 'E' to drop the deliverable in the granny's front yard, and is rewarded a certain amount of money based on the timing and quality of the delivery. The player may encounter bullies along their route, who will chase the player down and steal their money if they are reached. To avoid the bullies, the player should stay out of their field of vision and try to outrun the bullies or hide from them. To assist the player in their deliveries, there are some shops the player can purchase temporary and permanent powerups from. 
 
-3. Known Problem areas:
-Some minor bugs with the grannies' canes not following them. Still need to smooth out some of the UI screens and create win/lose condition UI popups.
 
-4. Contribution:
+3. Contribution:
 Michael Halpin
 Scripting part:
-NPCS functionality -
+NPCS functionality
 	- Skinner.cs
 	- Spawnser.cs
 	- Wanderer.cs
-Menus/UI -
+Menus/UI
 	- MainMenuParralax.cs
 	- MenuController.cs
 	- Pause.cs
-Minimap functionality -
+Minimap functionality
 	- MinimapCam.cs
 	- MinimapFollow.cs
 	- MinimapIcon.cs
+Full map functionality
+	- PathGenerator.cs
+Player Controller
+	- PlayerFootstepsHandler.cs
+	- BaseHumanoid.cs
 
 Non-Scripting Part:
 Added all pixel art items/assets, including icons to display on the minimap for all targets, player,
 enemies, and delivery types. Also included and created basic shapes that server as containers/outlines
-for our UI components - for example the main menu, pause menu, delivery complete popup.
+for our UI components - for example the main menu, pause menu, delivery complete popup. Added the legend
+to the full map. Added the path to the delivery target on the full map when a delivery is in progress.
+Added player movement sounds including different sounds based on the surface. Added the UI button animation
+and the states between them. Created prefabs for sidewalks NPCs use to move throughout the map more
+effectively. Updated scaling with some UI screens and the map displays. Adjusted the navmesh and layers
+so enemies, NPCs, and the player can all use them appropriately. Created multiple layers and orders for
+the full map and minimap to display icons and markers to the user simultaneously. Added icons for
+the fullmap to go with the minimap markers on each pre fab.
 
 Sydney Morisoli
 Scripting part:
@@ -44,9 +54,19 @@ Added purchase functionality to PlayerWallet and implemented item functionality 
 	- PlayerMovementRootMotion.cs
 Created initial script for triggering item pickup from mailbox - 
 	- DeliverablePickup.cs
+Created dumpster prefab and scripting for digging through trash for items/money
+	- TrashSearcher.cs
+	- Interactor.cs (edited)
+Created overworld music, edited bully audio to fade out when the overworld music starts up
+	- BullyMusicManager.cs (edited)
+	- BullyAI.cs (edited)
 
 Non-Scripting Part:
-Created initial WorldMap scene/layout and scaled as needed. Created Prefabs for PickupPoint, the shop buildings (PetShop, WeaponsShop, PowerUpShop). Created UI shop popups when trigger point was reached (door of each store).
+- Created initial WorldMap scene/layout and scaled as needed.
+- Filled out WorldMap as we progressed, added parks, more city buildings, and bus stops to make the world more populated
+- Created Prefabs for PickupPoint, the shop buildings (PetShop, WeaponsShop, PowerUpShop). 
+- Created UI shop popups when trigger point was reached (door of each store).
+- Composed Overworld theme via Ableton Live, integrated into WorldMap scene to loop constantly 
 
 
 Xi Xia
