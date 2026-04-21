@@ -109,22 +109,28 @@ Dev Patel
 Scripting part:
 - ThirdPersonCamera.cs 
 	- built orbit camera system inspired by a Roblox-style camera StackOverflow reference. Added wall collision via spherecast, vertical smoothing to prevent bobbing, and right-click to rotate controls
+	- added logic to rotate camera toward active delivery target on spawn
 - Hotbar and Items
-    - InventoryHotbarHUD.cs - hotbar UI which allows players to switch and use itesms from hotbar 
+    - InventoryHotbarHUD.cs - hotbar UI which allows players to switch and use itesms from hotbar, also updated to scale dynamically with screen size 
     - FirecrackerDeployed.cs - handles firecracker throw behavior and scares nearby bullies on explosion
     - ShopItem.cs - edited to support item usage through hotbar
     - ShopManager.cs - edited to connect shop purchases to hotbar inventory
 - Player
     - PlayerWallet.cs
     - PlayerMovementRootMotion.cs - edited to support item usage and camera orbit input
+	- PlayerCameraController.cs - handles the camera-relative player movement direction (refactored out of PlayerMovementRootMotion)
     - PlayerSpawn.cs - edited to support camera and player initialization
 - AI
     - BullyAI.cs - added scared state implementation for bullies
 - DeliverySession.cs - connected delivery completion to wallet reward and updated HUD to display money amount
 - DeveloperMenu.cs - added in-game developer menu to adjust money and speed for testing
+- VendingMachine.cs - implemented vending machine interactable that hooks into the existing shop system to display purchaseable items
+- GiftBoxOpener.cs - created gift box prefab system that randomly awards either a Speedy Soda or Firecracker to the player on interaction, then it destroys itself
+- Interactor.cs - edited to extend interaction system to support GiftBoxOpener
 
 Non-Scripting Part:
-Created icons for Speedy Soda and Firecracker items. Added firecracker explosion animation and sound effect. Added money amount to HUD and created developer menu panel.
+- Created icons for Speedy Soda and Firecracker items. Added firecracker explosion animation and sound effect. Added money amount to HUD and created developer menu panel.
+- Placed vending machines and gift boxes throughout the WorldMap. Imported and configured gift box 3D assets as prefabs with the right colliders and interaction components
 
 Michael Klein
 
