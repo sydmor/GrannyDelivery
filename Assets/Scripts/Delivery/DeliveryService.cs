@@ -72,7 +72,7 @@ public class DeliveryService : MonoBehaviour
 
         void toastAndCancel()
         {
-            string message = "You failed to deliver item in time.  You're rating decreased by one";
+            string message = "You failed to deliver item in time.  Your rating decreased by one.";
             if (GameContext.Instance.RatingService.GetRating() == 1)
                 message = "Careful!  If you lose one more rating, no one will hire you";
             GameContext.Instance.ToastService.Display(message, ToastType.ERROR, 3.0f);
