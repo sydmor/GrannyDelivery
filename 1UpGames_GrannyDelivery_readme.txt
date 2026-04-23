@@ -1,9 +1,8 @@
 Readme
-1. Main Scene: WorldMap
+1. Starting Scene: MainMenu
 
 2. How to Play:
 The player is spawned outside of their house. The object of the game is to deliver various packages to the town's grannies and use the earned money to purchase a puppy. The player moves around with WASD keys (or controller movement) and initiates a pickup by walking up to a pickup point (mailbox) and hitting 'E'. This brings up a map that allows the user to select a delivery option and location. Once the user selects which delivery to begin, they are directed towards the proper granny's house. The deliverable appears by the pickup point, and the delivery is started by pressing 'E'. To complete the delivery, the player hits 'E' to drop the deliverable in the granny's front yard, and is rewarded a certain amount of money based on the timing and quality of the delivery. The player may encounter bullies along their route, who will chase the player down and steal their money if they are reached. To avoid the bullies, the player should stay out of their field of vision and try to outrun the bullies or hide from them. To assist the player in their deliveries, there are some shops the player can purchase temporary and permanent powerups from. 
-
 
 3. Contribution:
 Michael Halpin
@@ -295,3 +294,103 @@ Non-Scripting Part:
 - Built Post tutorial scene
 - Built Animation Controllers for Player, Scene Fade, Grannies, and multiple UI components.
 - Built Animations for Scene Fade and multiple UI components
+
+4. External Assets:
+
+World Building Assets
+- POLYGON - Sampler Pack - Art by Synty
+	- Creator: Synty Studios
+	- Link: https://assetstore.unity.com/packages/3d/environments/polygon-sampler-pack-art-by-synty-207048
+	- Assets: Buildings, Roads, Granny Houses and Yards, Mailbox, Cars, Vegetation, Trash Cans, Wagons, Bus Stops, Fencing, Milkshake Deliverable, Bottle Deliverable, Fruit Basket Deliverable
+- Low Poly Wooden Crate
+	- Creator: Aegis
+	- Link: https://assetstore.unity.com/packages/3d/props/industrial/low-poly-wooden-crate-308305
+	- Assets: Wooden Crate Deliverable
+- Vending Machines - Lowpoly 3D Pixel Art Pack
+	- Creator: F____ Up Design
+	- Link: https://assetstore.unity.com/packages/3d/props/vending-machines-lowpoly-3d-pixel-art-pack-308759
+	- Assets: Vending Machine
+- Christmas Pack
+	- Creator: ithappy
+	- Link: https://assetstore.unity.com/packages/3d/environments/fantasy/christmas-pack-free-low-poly-3d-models-pack-348354
+	- Assets: Gift Boxes
+- Cartoon FX Remaster Free
+	- Creator: Jean Moreno
+	- Link: https://assetstore.unity.com/packages/vfx/particles/cartoon-fx-remaster-free-109565
+	- Assets: Magic Poof Particle Effect
+	- Notes: This has been disabled in the final build.
+- Skateboard Animated (Cartoonic)
+	- Creator: SR Studios Kerala
+	- Link: https://assetstore.unity.com/packages/3d/vehicles/skateboard-animated-cartoonic-225277
+	- Assets: Magic Poof Particle Effect
+	- Notes: This has been disabled in the final build.
+
+Character Assets
+- Kids characters for Survival
+	- Creator: Sigmoid Button Assets
+	- Link: https://assetstore.unity.com/packages/3d/characters/kids-characters-for-survival-241811
+	- Assets: Player, Bully, Super Bully
+- 3D Character #010 - Old Woman - Animated - Low Poly - FBX
+	- Creator: Puxxe Studio
+	- Link: https://assetstore.unity.com/packages/3d/characters/3d-character-010-old-woman-animated-low-poly-fbx-210140
+	- Assets: Granny
+- POLYGON - Sampler Pack - Art by Synty
+	- Creator: Synty Studios
+	- Link: https://assetstore.unity.com/packages/3d/environments/polygon-sampler-pack-art-by-synty-207048
+	- Assets: Sidewalk NPCs
+
+Animation Assets
+- Kids characters for Survival
+	- Creator: Sigmoid Button Assets
+	- Link: https://assetstore.unity.com/packages/3d/characters/kids-characters-for-survival-241811
+	- Assets: Bully Animations (Walk, Slow Run, Fast Run), Player Animations (T-Pose, Walking, Running, Happy Idle, Sprinting Forward Roll, Stand to Roll), NPC Animations (Idle, Walking, T-Pose)
+- Kids characters for Survival
+	- Creator: Sigmoid Button Assets
+	- Link: https://assetstore.unity.com/packages/3d/characters/kids-characters-for-survival-241811
+	- Assets: Bully Animations (T-Pose, Idle)
+- 3D Character #010 - Old Woman - Animated - Low Poly - FBX
+	- Creator: Puxxe Studio
+	- Link: https://assetstore.unity.com/packages/3d/characters/3d-character-010-old-woman-animated-low-poly-fbx-210140
+	- Assets: Granny Animations (Idle, Walking, T-Pose)
+
+UI Assets
+- VT323
+	- Creator: Peter Hull
+	- Link: https://fonts.google.com/specimen/VT323?preview.script=Latn
+	- Assets: VT323-Regular SDF
+- Pixel Town Parallax Background
+	- Creator: Digital Moons
+	- Link: https://digitalmoons.itch.io/pixel-town
+	- Assets: Main Menu Background
+- Map Icons
+	- Creator: Michael Halpin
+	- Link: n/a
+	- Assets: Map Icons
+
+Sound Assets
+- Overworld Theme
+	- Creator: Sydney Morisoli
+	- Link: n/a
+	- Assets: Overworld Music
+- Anime Encounter #2
+	- Creator: Sirkoto51
+	- Link: https://freesound.org/people/Sirkoto51/sounds/347814/
+	- Assets: Bully Encounter Music
+- Crumble Paper SFX
+	- Creator: Mrstokes302
+	- Link: https://pixabay.com/sound-effects/film-special-effects-crumble-paper-sfx-429190/
+	- Assets: Trash crumble sound
+	- Notes: Shortened via Audacity
+- Footsteps Mini Sound Pack
+	- Creator: MGWSoundDesign
+	- Link: https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-mini-sound-pack-307682#description
+	- Assets: Footsteps
+- Simple Whoosh
+	- Creator: DRAGON-STUDIO
+	- Link: https://pixabay.com/sound-effects/film-special-effects-simple-whoosh-382724/
+	- Assets: Player roll sound
+	- Notes: Shortened via Audacity
+- Firecracker (Corsair 4)
+	- Creator: freesound_community
+	- Link: https://pixabay.com/sound-effects/film-special-effects-firecracker-corsair-4-95046/
+	- Assets: Firecracker sound
